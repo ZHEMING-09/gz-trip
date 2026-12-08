@@ -5,396 +5,509 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="广佛顺之旅">
-<meta name="theme-color" content="#17365D">
-  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#F6EEDF">
+<link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>广州·佛山·顺德 9天8夜</title>
+<title>广佛顺之旅</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-:root{--navy:#17365D;--blue:#2F75B5;--light:#EAF2FA;--green:#2E7D32;--red:#C62828;--bg:#F4F6F9;--muted:#6B7785}
-body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:#1F2933;padding-bottom:calc(72px + env(safe-area-inset-bottom));font-size:15px}
-header{background:linear-gradient(135deg,#17365D,#2F75B5);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 16px 14px;position:sticky;top:0;z-index:10}
-header h1{font-size:18px}header p{font-size:12px;opacity:.85;margin-top:3px}
-.cd{margin-top:8px;font-size:12px;background:rgba(255,255,255,.16);display:inline-block;padding:4px 10px;border-radius:12px}
-main{padding:12px}.page{display:none}.page.active{display:block}
-.days{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.days::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;border:none;background:#fff;border-radius:14px;padding:7px 12px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.08);font-size:11px;color:var(--muted)}
-.chip b{display:block;font-size:17px;color:#1F2933}.chip.on{background:var(--navy);color:#fff}.chip.on b{color:#fff}
-.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-.dh h2{font-size:17px;color:var(--navy)}.dh .meta{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
-.bar{height:7px;background:#E3E9F0;border-radius:4px;overflow:hidden;margin-top:8px}.bar div{height:100%;background:var(--green)}
-.tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:9px;margin:0 4px 3px 0;background:var(--light);color:var(--blue);white-space:nowrap}
-.t-food{background:#FFF1E6;color:#C25E00}.t-spot{background:#E8F5E9;color:var(--green)}.t-trans{background:#EEEEFB;color:#4B4BA8}.t-shop{background:#FCE4EC;color:#AD1457}.t-night{background:#EDE7F6;color:#5E35B1}.t-flight{background:#E1F5FE;color:#0277BD}.t-hotel{background:#F3E5F5;color:#7B1FA2}.t-free{background:#F1F8E9;color:#558B2F}
-.t-must{background:#FFEBEE;color:var(--red);font-weight:700}.t-ok{background:#E8F5E9;color:var(--green);font-weight:700}
-.tl{position:relative;padding-left:16px}.tl:before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:2px;background:#D6E2EE}
-.it{position:relative;padding:9px 0;display:flex;gap:10px;align-items:flex-start;border-bottom:1px dashed #EEF2F6}.it:last-child{border:none}
-.it:before{content:"";position:absolute;left:-16px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--blue);border:2px solid #fff;box-shadow:0 0 0 1px var(--blue)}
-.it.done:before{background:var(--green);box-shadow:0 0 0 1px var(--green)}.it.done .ti{text-decoration:line-through;color:var(--muted)}
-.tm{font-size:12px;color:var(--blue);font-weight:700;min-width:46px;padding-top:2px;line-height:1.3}.tm small{display:block;color:var(--muted);font-weight:400}
-.bd{flex:1;min-width:0}.ti{font-size:15px;font-weight:600;line-height:1.35}
-.tr{font-size:12px;color:#4B4BA8;margin-top:3px}.nt{font-size:12.5px;color:#4A5563;margin-top:4px;line-height:1.55;display:none}.it.open .nt{display:block}
-.more{font-size:11px;color:var(--blue);margin-top:3px}
-.chk{width:26px;height:26px;border-radius:50%;border:2px solid #C5D3E0;background:#fff;flex:0 0 26px;font-size:14px;color:#fff;font-weight:700}
-.done>.chk,.chk.on{background:var(--green);border-color:var(--green)}
-.search{width:100%;padding:11px 14px;border-radius:12px;border:1px solid #D6E2EE;font-size:15px;margin-bottom:10px;background:#fff}
-.filters{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}
-.filters button{flex:0 0 auto;border:1px solid #D6E2EE;background:#fff;border-radius:16px;padding:6px 12px;font-size:13px}
-.filters button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.ft h3{font-size:16px;margin:6px 0 2px;line-height:1.35}.sub{font-size:12px;color:var(--muted)}
-.price{font-weight:700;color:#C25E00;white-space:nowrap}.free{font-weight:700;color:var(--green);white-space:nowrap}
-.kv{font-size:13px;margin-top:6px;line-height:1.55}.kv span{color:var(--muted)}
-.btns{display:flex;gap:8px;margin-top:10px}.btns a{flex:1;text-align:center;text-decoration:none;font-size:13px;padding:8px;border-radius:10px;background:var(--light);color:var(--navy);font-weight:600}
-.sec{font-size:13px;color:var(--muted);margin:16px 4px 8px;font-weight:700}
-.tk{border-radius:14px;padding:14px;margin-bottom:10px;color:#fff}
-.tk.fl{background:linear-gradient(135deg,#0B5394,#2F75B5)}.tk.rl{background:linear-gradient(135deg,#00695C,#26A69A)}
-.tk .fr{display:flex;justify-content:space-between;align-items:center}.tk .big{font-size:22px;font-weight:700}
-.tk small{opacity:.85;font-size:11px;display:block}.tk .ln{flex:1;text-align:center;font-size:12px;line-height:1.5;padding:0 6px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px;background:rgba(255,255,255,.15);border-radius:10px;padding:8px;font-size:11px;text-align:center}
-.grid b{display:block;font-size:13px;margin-top:2px}
-.tk .nb{font-size:12px;margin-top:8px;opacity:.95;line-height:1.5}
-table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:6px 3px;border-bottom:1px solid #EEF2F6;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600}
-.copy{border:none;background:var(--light);color:var(--navy);border-radius:8px;padding:2px 8px;font-size:12px;margin-left:6px}
-.steps{list-style:none;counter-reset:s}.steps li{counter-increment:s;display:flex;gap:10px;padding:8px 0;font-size:13px;border-bottom:1px dashed #EEF2F6;align-items:center}
-.steps li:before{content:counter(s);flex:0 0 22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;text-align:center;line-height:22px}
+:root{--cream:#F6EEDF;--cream2:#EFE3CC;--brown:#5A3418;--brown2:#8B5A33;--tan:#C9935A;--line:#E6D7BD;--muted:#9C8670;--white:#FFFFFF;--red:#B5452B;--green:#5E7B3A}
+html,body{background:var(--cream)}
+body{font-family:"PingFang SC","Hiragino Maru Gothic ProN","Microsoft YaHei",-apple-system,sans-serif;color:var(--brown);font-size:15px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.page{display:none;padding:calc(14px + env(safe-area-inset-top)) 16px 10px;animation:fade .25s}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+svg.i{width:46px;height:46px;stroke:var(--brown);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+svg.s{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== HOME ===== */
+.hero{text-align:center;padding:8px 0 4px}
+.hero .wel{font-size:40px;font-weight:900;letter-spacing:4px;color:var(--brown);transform:rotate(-2deg);display:inline-block;text-shadow:2px 2px 0 var(--cream2)}
+.hero .pill{display:inline-block;border:1.5px solid var(--brown2);border-radius:20px;padding:2px 12px;font-size:11px;letter-spacing:2px;margin:6px 0 2px;color:var(--brown2)}
+.hero img{width:190px;height:190px;object-fit:contain;display:block;margin:4px auto 0;animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.hero h1{font-size:24px;font-weight:900;letter-spacing:3px;margin-top:2px}
+.hero .en{font-size:12px;color:var(--muted);letter-spacing:2px;font-style:italic;margin-top:2px}
+.cd{display:inline-block;margin-top:10px;background:var(--white);border-radius:20px;padding:6px 16px;font-size:13px;font-weight:700;box-shadow:0 2px 8px rgba(90,52,24,.06)}
+.cd b{font-size:20px;margin:0 3px}
+.duo{display:flex;align-items:stretch;margin:22px 0 16px}
+.duo a{flex:1;text-align:center;text-decoration:none;color:var(--brown)}
+.duo .sep{width:1.5px;background:var(--line);margin:8px 0}
+.duo b{display:block;font-size:17px;letter-spacing:3px;margin-top:6px}
+.duo small{display:block;font-size:10px;font-style:italic;letter-spacing:1px;color:var(--brown2)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.tile{background:var(--white);border-radius:14px;padding:14px 6px 10px;text-align:center;box-shadow:0 2px 8px rgba(90,52,24,.06);border:none;color:var(--brown);font-family:inherit}
+.tile b{display:block;font-size:14px;margin-top:6px}.tile small{font-size:9px;color:var(--muted);letter-spacing:1px}
+.banner{background:var(--brown);color:var(--cream);border-radius:18px;padding:18px;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;border:none;width:100%;text-align:left;font-family:inherit}
+.banner h3{font-size:18px;letter-spacing:2px}.banner .it2{font-style:italic;font-weight:800;font-size:15px;margin-top:2px}
+.banner p{font-size:12px;opacity:.85;margin-top:4px}
+.banner svg{stroke:var(--cream);width:58px;height:58px}
+.wcard{background:var(--white);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(90,52,24,.06)}
+.wrow{display:flex;justify-content:space-between;align-items:center}
+.wcard h4{font-size:16px}.wcard .sub{font-size:11px;color:var(--muted);margin-top:2px}
+.btn{background:var(--brown);color:var(--cream);border:none;border-radius:20px;padding:7px 14px;font-size:13px;font-weight:700;font-family:inherit}
+.dash2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.dash{border:1.5px dashed var(--tan);border-radius:12px;padding:12px;background:var(--white);position:relative}
+.dash .t{font-size:13px;font-weight:700}.dash .n{font-size:22px;font-weight:900;margin-top:4px}.dash .h{font-size:11px;color:var(--muted);margin-top:2px}
+.dash svg{position:absolute;right:10px;top:12px;width:34px;height:34px;stroke:var(--brown2)}
+.strip{background:var(--brown2);color:var(--cream);border-radius:0 0 14px 14px;padding:10px 16px;font-size:13px;display:flex;justify-content:space-between;margin:-14px 0 12px;position:relative;z-index:0}
+.tips{font-size:12.5px;line-height:1.8;color:var(--brown2)}
+
+/* ===== COMMON ===== */
+.ptitle{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
+.ptitle img{width:44px;height:44px}
+.ptitle h2{font-size:22px;font-weight:900;letter-spacing:2px}.ptitle small{display:block;font-size:11px;color:var(--muted);font-style:italic;letter-spacing:1px;font-weight:400}
+.card{background:var(--white);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(90,52,24,.06)}
+.sec{font-size:14px;font-weight:900;letter-spacing:2px;margin:18px 2px 10px;display:flex;align-items:center;gap:6px}
+.sec:before{content:"";width:6px;height:16px;background:var(--brown);border-radius:3px}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;margin:0 4px 3px 0;background:var(--cream);color:var(--brown2);font-weight:700}
+.tag.must{background:var(--brown);color:var(--cream)}.tag.ok{background:#E7EEDD;color:var(--green)}
+.kv{font-size:13px;margin-top:6px;line-height:1.6}.kv span{color:var(--muted)}
+.copy{border:1.5px solid var(--brown);background:transparent;color:var(--brown);border-radius:12px;padding:1px 9px;font-size:11px;margin-left:6px;font-weight:700;font-family:inherit}
+.chk{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:var(--white);flex:0 0 26px;font-size:14px;color:var(--white);font-weight:900;font-family:inherit}
+.chk.on{background:var(--brown);border-color:var(--brown)}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:7px 4px;border-bottom:1px dashed var(--line);text-align:left;vertical-align:top}th{color:var(--muted);font-weight:700}
+details.card summary{font-weight:900;font-size:15px;list-style:none;cursor:pointer}details.card summary::-webkit-details-marker{display:none}
+details.card summary::after{content:"＋";float:right;color:var(--muted)}details.card[open] summary::after{content:"－"}
+.steps{list-style:none;counter-reset:s;margin-top:8px}.steps li{counter-increment:s;display:flex;gap:10px;padding:8px 0;font-size:13px;border-bottom:1px dashed var(--line);align-items:center;line-height:1.5}
+.steps li:last-child{border:none}
+.steps li:before{content:counter(s);flex:0 0 22px;height:22px;border-radius:50%;background:var(--cream);color:var(--brown);font-size:12px;font-weight:900;text-align:center;line-height:22px}
 .steps li span{flex:1}
-.check{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #EEF2F6}.check:last-child{border:none}
-.check.done .ct{text-decoration:line-through;color:var(--muted)}.ct{font-size:14px;flex:1}.ct small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
-.note{font-size:12.5px;color:#7F6000;background:#FFF7E6;border-radius:10px;padding:10px;line-height:1.6;margin-bottom:10px}
-details.card summary{font-weight:700;font-size:15px;list-style:none;cursor:pointer;color:var(--navy)}details.card summary::after{content:" ▾";color:var(--muted)}
-.pin{filter:blur(5px)}.pin.show{filter:none}
-.ov td:first-child{white-space:nowrap;font-weight:700;color:var(--navy)}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #E3E9F0;padding-bottom:env(safe-area-inset-bottom);z-index:20}
-nav button{flex:1;border:none;background:none;padding:7px 0 6px;font-size:11px;color:var(--muted)}nav button i{display:block;font-style:normal;font-size:20px}
-nav button.on{color:var(--navy);font-weight:700}
+.note{font-size:12.5px;background:var(--cream);border-radius:12px;padding:10px 12px;line-height:1.7;color:var(--brown2);margin-top:8px}
+
+/* ===== DAY ===== */
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}.days::-webkit-scrollbar{display:none}
+.chip{flex:0 0 58px;border:none;background:var(--white);border-radius:16px;padding:8px 0;text-align:center;font-size:10px;color:var(--muted);box-shadow:0 2px 6px rgba(90,52,24,.06);font-family:inherit}
+.chip b{display:block;font-size:20px;color:var(--brown);line-height:1.2}
+.chip.on{background:var(--brown);color:var(--cream)}.chip.on b{color:var(--cream)}
+.dayhead{background:var(--brown);color:var(--cream);border-radius:18px;padding:16px;margin-bottom:12px;position:relative;overflow:hidden}
+.dayhead h3{font-size:19px;letter-spacing:1px}.dayhead p{font-size:12px;opacity:.85;margin-top:4px}
+.dayhead img{position:absolute;right:-6px;bottom:-14px;width:84px;opacity:.95}
+.bar{height:6px;background:rgba(246,238,223,.25);border-radius:4px;overflow:hidden;margin-top:10px;width:70%}.bar div{height:100%;background:var(--cream)}
+.it{display:flex;gap:10px;background:var(--white);border-radius:14px;padding:12px;margin-bottom:8px;box-shadow:0 2px 6px rgba(90,52,24,.05);align-items:flex-start}
+.it .tm{flex:0 0 50px;text-align:center;font-weight:900;font-size:13px;border-right:1.5px dashed var(--line);padding-right:8px;line-height:1.3}
+.it .tm small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+.it .bd{flex:1;min-width:0}.it .ti{font-size:14.5px;font-weight:800;line-height:1.4}
+.it .tr{font-size:12px;color:var(--brown2);margin-top:3px}
+.it .nt{font-size:12.5px;color:#6E5440;margin-top:6px;line-height:1.65;display:none;background:var(--cream);border-radius:10px;padding:8px 10px}
+.it.open .nt{display:block}.it .more{font-size:11px;color:var(--tan);margin-top:3px;font-weight:700}
+.it.done{opacity:.55}.it.done .ti{text-decoration:line-through}
+
+/* ===== FOOD ===== */
+.search{width:100%;padding:12px 16px;border-radius:22px;border:none;font-size:14px;margin-bottom:10px;background:var(--white);color:var(--brown);box-shadow:0 2px 6px rgba(90,52,24,.06);font-family:inherit}
+.filters{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}
+.filters button{flex:0 0 auto;border:1.5px solid var(--brown);background:transparent;color:var(--brown);border-radius:16px;padding:5px 12px;font-size:12px;font-weight:700;font-family:inherit}
+.filters button.on{background:var(--brown);color:var(--cream)}
+.fc h3{font-size:16px;margin:6px 0 2px;line-height:1.4}
+.price{font-weight:900;font-size:15px;white-space:nowrap}.free{font-weight:900;color:var(--green);white-space:nowrap;font-size:13px}
+.fbtns{display:flex;gap:8px;margin-top:10px}.fbtns a{flex:1;text-align:center;text-decoration:none;font-size:12.5px;padding:8px;border-radius:20px;background:var(--cream);color:var(--brown);font-weight:800}
+
+/* ===== TICKETS ===== */
+.tk{background:var(--brown);color:var(--cream);border-radius:18px;padding:16px;margin-bottom:12px;position:relative}
+.tk.rail{background:var(--white);color:var(--brown);border:1.5px dashed var(--tan)}
+.tk .fr{display:flex;justify-content:space-between;align-items:center}
+.tk .big{font-size:24px;font-weight:900;letter-spacing:1px}.tk small{font-size:11px;opacity:.8;display:block}
+.tk .mid{flex:1;text-align:center;font-size:12px;line-height:1.5}.tk .mid b{font-size:15px;display:block}
+.tk .mid .ln{border-top:1.5px dashed currentColor;opacity:.5;margin:4px 14px}
+.tk .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:12px;text-align:center;font-size:11px;border-top:1.5px dashed rgba(246,238,223,.35);padding-top:10px}
+.tk.rail .g3{border-top-color:var(--line)}
+.tk .g3 b{display:block;font-size:13px;margin-top:2px}
+.tk .nb{font-size:12px;margin-top:8px;opacity:.9;line-height:1.5}
+.pin{filter:blur(5px);cursor:pointer}.pin.show{filter:none}
+.check{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}.check:last-child{border:none}
+.check.done .ct{text-decoration:line-through;color:var(--muted)}.ct{font-size:14px;flex:1;font-weight:700}.ct small{display:block;color:var(--muted);font-size:12px;margin-top:2px;font-weight:400}
+
+/* ===== NAV ===== */
+nav{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));background:var(--white);display:flex;border-radius:26px;box-shadow:0 6px 20px rgba(90,52,24,.15);z-index:20;padding:6px 4px}
+nav button{flex:1;border:none;background:none;padding:6px 0 4px;font-size:11px;color:#B9A896;font-family:inherit;font-weight:700}
+nav button svg{display:block;margin:0 auto 2px}
+nav button.on{color:var(--brown)}
 </style>
 </head>
 <body>
-<header>
-  <h1>🇨🇳 广州·佛山·顺德 9天8夜</h1>
-  <p>2026.12.12 – 12.20｜广州 → 佛山 → 广州 → 顺德 → 广州</p>
-  <div class="cd" id="cd"></div>
-</header>
+
+<!-- ICON SPRITES -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="i-cal" viewBox="0 0 48 48"><rect x="7" y="10" width="34" height="31" rx="5"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M15 27h4M22 27h4M29 27h4M15 33h4M22 33h4"/></symbol>
+ <symbol id="i-bowl" viewBox="0 0 48 48"><path d="M6 24h36c0 9-8 16-18 16S6 33 6 24z"/><path d="M17 40h14"/><path d="M30 6l-10 16M36 8l-12 14"/><path d="M14 18c0-3 2-3 2-6M20 18c0-3 2-3 2-6"/></symbol>
+ <symbol id="i-ticket" viewBox="0 0 48 48"><path d="M6 15a3 3 0 013-3h30a3 3 0 013 3v4a5 5 0 000 10v4a3 3 0 01-3 3H9a3 3 0 01-3-3v-4a5 5 0 000-10z"/><path d="M30 13v4M30 22v4M30 31v4"/></symbol>
+ <symbol id="i-plane" viewBox="0 0 48 48"><path d="M42 8L6 22l12 5 4 13 6-9 9 6z"/><path d="M18 27l24-19"/></symbol>
+ <symbol id="i-train" viewBox="0 0 48 48"><rect x="11" y="6" width="26" height="30" rx="8"/><path d="M11 22h26"/><circle cx="18" cy="29" r="2"/><circle cx="30" cy="29" r="2"/><path d="M16 36l-5 6M32 36l5 6M17 13h14"/></symbol>
+ <symbol id="i-bed" viewBox="0 0 48 48"><path d="M5 38V12M5 28h38v10M43 28v-4a6 6 0 00-6-6H21v10"/><circle cx="13" cy="21" r="4"/></symbol>
+ <symbol id="i-list" viewBox="0 0 48 48"><rect x="10" y="8" width="28" height="34" rx="4"/><path d="M18 5h12v6H18z"/><path d="M16 21l3 3 5-6M27 22h6M16 32l3 3 5-6M27 33h6"/></symbol>
+ <symbol id="i-map" viewBox="0 0 48 48"><path d="M24 43s-13-12-13-22a13 13 0 0126 0c0 10-13 22-13 22z"/><circle cx="24" cy="20" r="5"/></symbol>
+ <symbol id="i-bag" viewBox="0 0 48 48"><path d="M9 16h30l-2 26H11z"/><path d="M17 16v-3a7 7 0 0114 0v3"/><path d="M20 28c0-3 4-3 4 0 0-3 4-3 4 0s-4 5-4 5-4-2-4-5z"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 48 48"><circle cx="24" cy="24" r="8"/><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11 11l3 3M34 34l3 3M37 11l-3 3M14 34l-3 3"/></symbol>
+</svg>
+
 <main>
-  <section class="page active" id="p-plan"><div class="days" id="days"></div><div id="dayview"></div></section>
-  <section class="page" id="p-food"><input class="search" id="q" placeholder="🔍 搜索店名 / 景点 / 菜名"><div class="filters" id="ff"></div><div id="foodlist"></div></section>
-  <section class="page" id="p-ticket"><div id="tickets"></div></section>
-  <section class="page" id="p-list"><div id="lists"></div></section>
+<!-- HOME -->
+<section class="page active" id="p-home">
+ <div class="hero">
+  <div class="wel">WELCOME</div><br>
+  <span class="pill">GUANGZHOU · FOSHAN · SHUNDE</span>
+  <img src="logo.png" alt="柴犬">
+  <h1>广佛顺之旅</h1>
+  <div class="en">9 Days 8 Nights · 12.12 – 12.20</div>
+  <div class="cd" id="cd"></div>
+ </div>
+
+ <div class="duo">
+  <a onclick="go('plan')"><svg class="i"><use href="#i-cal"/></svg><b>每日行程</b><small>Daily Plan</small></a>
+  <div class="sep"></div>
+  <a onclick="go('food')"><svg class="i"><use href="#i-bowl"/></svg><b>美食门票</b><small>Food & Tickets</small></a>
+ </div>
+
+ <button class="banner" onclick="goToday()">
+  <div><h3>今日行程</h3><div class="it2">Today's Plan</div><p id="todayTxt">&lt;点击查看今天的安排&gt;</p></div>
+  <svg class="i"><use href="#i-sun"/></svg>
+ </button>
+
+ <div class="grid3">
+  <button class="tile" onclick="go('trip');jump('s-flight')"><svg class="i"><use href="#i-plane"/></svg><b>机票</b><small>FLIGHT</small></button>
+  <button class="tile" onclick="go('trip');jump('s-rail')"><svg class="i"><use href="#i-train"/></svg><b>高铁</b><small>TRAIN</small></button>
+  <button class="tile" onclick="go('trip');jump('s-hotel')"><svg class="i"><use href="#i-bed"/></svg><b>酒店</b><small>HOTEL</small></button>
+ </div>
+
+ <div class="wcard" style="position:relative;z-index:1">
+  <div class="wrow"><div><h4>欢迎来到广佛顺 🐾</h4><div class="sub">广州 → 佛山 → 广州 → 顺德 → 广州</div></div>
+  <button class="btn" onclick="go('plan')">看行程</button></div>
+ </div>
+ <div class="strip" onclick="go('trip');jump('s-check')"><span>出发前检查清单</span><span id="ckTxt">点击查看 &gt;</span></div>
+
+ <div class="dash2">
+  <div class="dash" onclick="go('plan')"><div class="t">行程完成</div><div class="n" id="dDone">0</div><div class="h">项已打勾</div><svg class="s"><use href="#i-list"/></svg></div>
+  <div class="dash" onclick="go('food')"><div class="t">美食景点</div><div class="n" id="dFood">0</div><div class="h">家店 / 景点</div><svg class="s"><use href="#i-bowl"/></svg></div>
+ </div>
+
+ <div class="sec">9天行程总览</div>
+ <div class="card"><table id="ovTable"></table></div>
+ <div class="card tips">🐾 12/12 21:25 抵达，先吃宵夜再休息<br>🐾 佛山、顺德之间隔一天广州，不连续赶车<br>🐾 12/19 购物＋整理行李，20号早班机</div>
+</section>
+
+<!-- PLAN -->
+<section class="page" id="p-plan">
+ <div class="ptitle"><img src="logo.png" alt=""><h2>每日行程<small>Daily Plan</small></h2></div>
+ <div class="days" id="days"></div>
+ <div id="dayview"></div>
+</section>
+
+<!-- FOOD -->
+<section class="page" id="p-food">
+ <div class="ptitle"><img src="logo.png" alt=""><h2>美食门票<small>Food & Tickets</small></h2></div>
+ <input class="search" id="q" placeholder="🔍 搜索店名 / 景点 / 菜名">
+ <div class="filters" id="ff"></div>
+ <div class="filters" id="fd"></div>
+ <div id="foodlist"></div>
+</section>
+
+<!-- TRIP -->
+<section class="page" id="p-trip">
+ <div class="ptitle"><img src="logo.png" alt=""><h2>出行资料<small>Flight · Train · Hotel</small></h2></div>
+ <div id="tickets"></div>
+</section>
 </main>
+
 <nav>
-  <button class="on" data-p="plan"><i>🗓️</i>每日行程</button>
-  <button data-p="food"><i>🍜</i>美食门票</button>
-  <button data-p="ticket"><i>🎫</i>机票高铁酒店</button>
-  <button data-p="list"><i>✅</i>交通清单</button>
+ <button class="on" data-p="home"><svg class="s"><use href="#i-home"/></svg>首页</button>
+ <button data-p="plan"><svg class="s"><use href="#i-cal"/></svg>行程</button>
+ <button data-p="food"><svg class="s"><use href="#i-bowl"/></svg>美食</button>
+ <button data-p="trip"><svg class="s"><use href="#i-ticket"/></svg>出行</button>
 </nav>
+
 <script>
 const OVERVIEW=[
 ["12/12","六","广州","抵达＋宵夜","轻松","CZ8348 KLIA T1 17:15 → 白云机场 T2 21:25、亚朵酒店（东山口）、附近宵夜"],
-["12/13","日","广州","北京路＋老城区","适中","成记拉肠＋银记肠粉早餐、北京路（上午3小时）、民记午餐、圣心大教堂、文明路老字号晚餐、大佛古寺夜景、海珠广场观景台"],
-["12/14","一","广州","西关文化＋沙面","适中","陈家祠＋杨韬广场、劲揪大排档（马冈烧鹅）、永庆坊、荔枝湾、沙面岛、吴财记面家晚餐、珠江渡轮＋白鹅潭万象城夜景"],
-["12/15","二","佛山","祖庙＋岭南天地","较满","嘉香源早餐、辉记甜品、岭南天地、祖庙（叶问堂、黄飞鸿纪念馆、醒狮武术、古建筑群、孔庙）、良爷海鲜码头、千灯湖夜景"],
-["12/16","三","广州","历史景点＋服装市场","较满","芸香居早茶、中山纪念堂、南越王博物院、铭少午餐、白马服装市场、红棉国际时装城、越秀公园、超记煲仔饭晚餐"],
-["12/17","四","顺德","清晖园＋美食","较满","顺顺得早餐、清晖园、华盖路、金榜上街、银记老铺糖水、顺仙烧鹅"],
+["12/13","日","广州","北京路＋老城区","适中","成记拉肠＋银记肠粉早餐、北京路、民记午餐、圣心大教堂、文明路老字号晚餐、大佛古寺夜景、海珠广场观景台"],
+["12/14","一","广州","西关文化＋沙面","适中","陈家祠＋杨韬广场、劲揪大排档（马冈烧鹅）、永庆坊、荔枝湾、沙面岛、吴财记面家、珠江渡轮＋白鹅潭万象城"],
+["12/15","二","佛山","祖庙＋岭南天地","较满","嘉香源早餐、辉记甜品、岭南天地、祖庙（叶问堂、黄飞鸿纪念馆、醒狮武术、孔庙）、良爷海鲜码头、千灯湖"],
+["12/16","三","广州","历史景点＋服装市场","较满","芸香居早茶、中山纪念堂、南越王博物院、铭少午餐、白马、红棉、越秀公园、超记煲仔饭"],
+["12/17","四","顺德","清晖园＋美食","较满","顺顺得早餐、清晖园、华盖路、粤品记、金榜上街、银记老铺糖水、顺仙烧鹅"],
 ["12/18","五","广州","现代广州＋夜景","适中","广东省博物馆、大鸽饭、花城广场、海心沙、海心桥、有轨电车、广州塔、大良毋米粥"],
 ["12/19","六","广州","服装批发＋自由活动","适中","点都德早茶、沙河批发、五谷渔粉午餐；下午和晚餐自由安排"],
-["12/20","日","回马来西亚","早班飞机","赶飞机","CZ349 白云机场 T2 08:15 → KLIA 12:20；04:30–05:00 酒店出发"]
+["12/20","日","回家","早班飞机","赶飞机","CZ349 白云机场 T2 08:15 → KLIA 12:20；04:30–05:00 酒店出发"]
 ];
+// [日,开始,结束,项目,类别,交通,备注,预订]
 const S=[
-["12","17:15","21:25","✈️ CZ8348 KLIA T1 → 广州白云机场 T2","航班","飞机","中国南方航空｜座位31ABCH｜订位号PCHHXP｜详见「机票高铁酒店」","确认"],
+["12","17:15","21:25","✈️ CZ8348 KLIA T1 → 广州白云机场 T2","航班","飞机","中国南方航空｜座位31ABCH｜订位号PCHHXP｜详见「出行」","确认"],
 ["12","21:25","22:30","T2 入境＋拿行李","交通","步行","预留约65分钟",""],
-["12","22:30","23:30","前往亚朵酒店（北京路步行街东山口地铁站店）","交通","地铁 或 滴滴","地铁：机场北3号线→体育西路转1号线→东山口，约¥8/人；滴滴¥80–120/车。地铁末班23:15，22:45前进站，否则直接滴滴。详见「交通清单」","待定"],
+["12","22:30","23:30","前往亚朵酒店（北京路步行街东山口地铁站店）","交通","地铁 或 滴滴","地铁：机场北3号线→体育西路转1号线→东山口，约¥8/人；滴滴¥80–120/车。地铁末班23:15，22:45前进站，否则直接滴滴","待定"],
 ["12","23:30","23:45","Check-in 亚朵酒店（东山口）","住宿","—","确认编号4401073_1000597077175｜可问前台送的深夜粥自助宵夜","确认"],
-["12","23:45","","酒店附近宵夜：才福面家","美食","步行/短程打车","鲜虾云吞面，约¥16/人；如时间赶不上（如23:15后才出机场），途中先用美团/饿了么叫才福面家外卖送到酒店（东华南路163号）；备选穗银肠粉店、美荣汤粉店；酒店送的深夜粥作最后备用",""],
-["13","08:30","09:00","早餐①：成记拉肠（庆寿巷木排头50号）","美食","地铁6号线 或 滴滴","北京路站A口附近，往西横街方向的小巷；肠粉只供应到11:00前，越早去越好（牛肉肠容易卖完）；约¥6–7/份，大多打包；点牛肉肠/鲜虾肠/鸡蛋肠，避开内脏",""],
-["13","09:15","09:45","早餐②：银记肠粉（北京路店）","美食","步行约11分钟 或 滴滴约4分钟","惠福东路519号，06:30开门；推荐荔湾艇仔粥、鲜虾拼牛肉肠、叉烧肠；避开猪肝/猪腰/牛腩类；吃完直接逛北京路",""],
-["13","09:45","12:00","北京路步行街","购物","步行","银记就在北京路南端，吃完直接走过去；上午一次逛完，傍晚不再回来",""],
+["12","23:45","","酒店附近宵夜：才福面家","美食","步行/短程打车","鲜虾云吞面，约¥16/人；赶不上就途中用美团/饿了么叫外卖送到酒店（东华南路163号）；备选穗银肠粉店、美荣汤粉店；酒店送的深夜粥作最后备用",""],
+["13","08:30","09:00","早餐①：成记拉肠（庆寿巷木排头50号）","美食","地铁6号线 或 滴滴","北京路站A口附近小巷；肠粉只供应到11:00前，越早越好（牛肉肠容易卖完）；约¥6–7/份，大多打包；点牛肉肠/鲜虾肠/鸡蛋肠，避开内脏",""],
+["13","09:15","09:45","早餐②：银记肠粉（北京路店）","美食","步行约11分钟 或 滴滴约4分钟","惠福东路519号，06:30开门；推荐荔湾艇仔粥、鲜虾拼牛肉肠、叉烧肠；避开猪肝/猪腰/牛腩类",""],
+["13","09:45","12:00","北京路步行街","购物","步行","银记就在北京路南端，吃完直接走过去；上午一次逛完",""],
 ["13","12:00","12:45","午餐：民记煲仔饭（惠福东路）","美食","步行","10:30–21:00；12点前到较少排队；牛肉窝蛋/腊味煲仔饭约¥30/人；备选朝街美食、靓米饭",""],
 ["13","13:00","14:30","石室圣心大教堂","景点","步行/短程滴滴","⚠️ 周日只开放13:00–14:30，务必13:00准时到；一德路；免费","必须准时"],
-["13","14:30","17:30","一德路逛街：德宝交易广场 → 万菱批发市场","购物","步行","教堂 → 德宝交易广场 步行约10分钟；德宝 → 万菱批发市场 步行约5分钟；累了可回酒店休息",""],
-["13","17:30","19:15","晚餐：文明路老字号串吃（周生记 → 达扬炖品 → 玫瑰甜品）","美食","步行","周生记太爷鸡（文明路37号，08:30–19:00）先去，19:00关门 → 沿文明路往东步行约10分钟到达扬炖品（文明路160-1号，11:00–24:00）喝椰子炖竹丝鸡 → 玫瑰甜品（文明路217号，12:00–23:30）凤凰奶糊/双皮奶 → 步行约15分钟回北京路去大佛古寺。避开周生记的猪肠、鸡肝、猪利",""],
+["13","14:30","17:30","一德路逛街：德宝交易广场 → 万菱批发市场","购物","步行","教堂 → 德宝 步行约10分钟；德宝 → 万菱 步行约5分钟；累了可回酒店休息",""],
+["13","17:30","19:15","晚餐：文明路老字号串吃（周生记 → 达扬炖品 → 玫瑰甜品）","美食","步行","周生记太爷鸡（文明路37号，08:30–19:00）先去 → 达扬炖品（文明路160-1号，11:00–24:00）椰子炖竹丝鸡 → 玫瑰甜品（文明路217号，12:00–23:30）凤凰奶糊/双皮奶 → 步行回北京路去大佛古寺。避开猪肠、鸡肝、猪利",""],
 ["13","19:15","20:15","🏮 大佛古寺夜景（19:00亮灯）","景点","步行","惠新中街21号；免费无需预约；北门广场拍亮灯全景；殿内勿拍佛像",""],
-["13","20:30","21:15","🌃 海珠广场夜景（星寰国际7楼免费观景台）→ 回酒店","夜景","地铁/步行","2号线海珠广场站D口出 → 出门左手边星寰国际 → 坐电梯到7楼 → 免费观景台（19:00后开灯）；另一个观景点：海珠广场地铁站A口；看完回酒店休息","建议"],
-["14","08:00","08:45","早餐：恩宁刘福记（东华东路547号）","美食","步行","鲜虾云吞面＋炸鱼皮，约¥18/人；08:00开门；酒店附近，离东山口站约570米；吃完坐地铁去陈家祠",""],
-["14","09:15","12:00","陈家祠＋周边逛街","景点","地铁1号线","东山口→陈家祠，1号线往西塱方向直达；B出口出 → 杨韬广场开始逛街 → 顽聚士多店 → 走走逛逛 → 杨韬广场4楼连廊 → 陈家祠参观（门票约¥10，建议预约）","建议"],
-["14","12:00","13:15","午餐：劲揪大排档","美食","步行","必吃：马冈烧鹅；人均未核实，到店为准",""],
-["14","13:30","14:45","永庆坊","景点","滴滴（约10分钟）","劲揪大排档 → 永庆坊 坐滴滴约10分钟；岭南街区，免费；可顺路吃南信双皮奶",""],
-["14","14:45","15:45","荔枝湾","景点","步行","就在永庆坊旁边，走过去慢游",""],
+["13","20:30","21:15","🌃 海珠广场夜景 → 回酒店","夜景","地铁/步行","2号线海珠广场站D口出 → 左手边星寰国际 → 电梯到7楼免费观景台（19:00后开灯）；另一个观景点：海珠广场站A口","建议"],
+["14","08:00","08:45","早餐：恩宁刘福记（东华东路547号）","美食","步行","鲜虾云吞面＋炸鱼皮，约¥18/人；08:00开门；吃完坐地铁去陈家祠",""],
+["14","09:15","12:00","陈家祠＋周边逛街","景点","地铁1号线","东山口→陈家祠，1号线往西塱直达；B出口出 → 杨韬广场开始逛 → 顽聚士多店 → 杨韬广场4楼连廊 → 陈家祠参观（约¥10，建议预约）","建议"],
+["14","12:00","13:15","午餐：劲揪大排档","美食","步行","必吃：马冈烧鹅",""],
+["14","13:30","14:45","永庆坊","景点","滴滴（约10分钟）","岭南街区，免费；可顺路吃南信双皮奶",""],
+["14","14:45","15:45","荔枝湾","景点","步行","就在永庆坊旁边，慢游",""],
 ["14","16:00","17:30","沙面岛","景点","短程滴滴","欧陆建筑，拍照，免费",""],
-["14","17:45","18:45","晚餐：吴财记面家（大同路和隆里20号）","美食","短程滴滴/步行","老字号云吞面，人均约¥24；必点云吞面、怀旧锦卤云吞（炸云吞）、牛腩捞面；在小巷内，用高德导航；饭点要排队；带少量现金备用",""],
-["14","19:00","19:20","⛴️ 珠江渡轮：黄沙（沙面）旅游码头 → 白鹅潭艺术中心","夜景","滴滴（18:45从吴财记出发）","渡轮往返约¥4；06:00–22:00，约每15分钟一班；上船后站在上船那一边，不要走去对面（船会掉头，下船在同一边）",""],
-["14","19:20","21:15","🌃 白鹅潭万象城：4楼城市舞台＋7楼观景舞台（免费）→ 坐渡轮回黄沙码头","夜景","步行＋渡轮","4楼城市舞台、7楼观景舞台免费看江景夜景；⚠️ 渡轮末班约22:00，最晚21:30前回到码头",""],
-["14","21:00","22:00","🌟（可选）花城广场看灯光节最后一轮亮灯","夜景","地铁（珠江新城站）","有体力才去；灯光节到22:00结束，每次亮灯约10分钟；人多注意安全",""],
+["14","17:45","18:45","晚餐：吴财记面家（大同路和隆里20号）","美食","短程滴滴/步行","人均约¥24；云吞面、怀旧锦卤云吞、牛腩捞面；在小巷内，用高德导航；带少量现金",""],
+["14","19:00","19:20","⛴️ 珠江渡轮：黄沙旅游码头 → 白鹅潭艺术中心","夜景","滴滴（18:45出发）","往返约¥4；06:00–22:00，约每15分钟一班；上船后站在上船那一边（船会掉头）",""],
+["14","19:20","21:15","🌃 白鹅潭万象城 4楼城市舞台＋7楼观景舞台 → 坐渡轮回","夜景","步行＋渡轮","免费看江景夜景；⚠️ 渡轮末班约22:00，21:30前回码头",""],
+["14","21:00","22:00","🌟（可选）花城广场灯光节最后一轮","夜景","地铁","有体力才去；灯光节到22:00，每次亮灯约10分钟",""],
 ["15","07:45","08:00","🚕 滴滴：酒店 → 广州站","交通","滴滴","约15分钟，约¥20/车",""],
-["15","08:32","08:51","🚄 C7125 广州站 → 佛山站","交通","高铁","✅ 已买票｜验票口：2号门｜座位：017 ABCD；08:15前到广州站；到佛山站后滴滴去嘉香源","已订"],
-["15","09:00","09:15","🚕 滴滴：佛山站 → 嘉香源","交通","滴滴","车程以高德为准",""],
-["15","09:15","10:00","早餐：嘉香源·石磨肠粉與点心（彩虹旗舰店）","美食","—","禅城区彩虹路82-92号鸿翔湖景苑；+86 199 2413 2486；06:30–20:30；点鲜虾肠/牛肉肠/鸡蛋肉肠，避开猪红、猪杂",""],
-["15","10:00","10:15","🚕 滴滴：嘉香源 → 辉记甜品店（禅城店）","交通","滴滴","车程以高德为准",""],
+["15","08:32","08:51","🚄 C7125 广州站 → 佛山站","交通","高铁","✅ 验票口：2号门｜座位：017 ABCD；08:15前到广州站","已订"],
+["15","09:00","09:15","🚕 滴滴：佛山站 → 嘉香源","交通","滴滴","",""],
+["15","09:15","10:00","早餐：嘉香源·石磨肠粉與点心（彩虹旗舰店）","美食","—","禅城区彩虹路82-92号；06:30–20:30；鲜虾/牛肉/鸡蛋肉肠，避开猪红、猪杂",""],
+["15","10:00","10:15","🚕 滴滴：嘉香源 → 辉记甜品店（禅城店）","交通","滴滴","",""],
 ["15","10:15","10:45","甜品：辉记甜品店（禅城店）","美食","—","双皮奶、姜撞奶、芝麻糊，约¥25/人；4人可分吃",""],
-["15","10:45","12:00","岭南天地 City Walk","景点","步行","镬耳屋、历史街区、商店；免费；逛到约12:00",""],
-["15","12:00","12:45","祖庙广场（祖庙牌坊）买票入场 → 叶问堂","景点","步行","门票¥20/人（叶问堂、黄飞鸿纪念馆、醒狮表演都在里面）；入场先去叶问堂","建议"],
-["15","12:45","13:50","黄飞鸿纪念馆","景点","步行","祖庙景区内；13:50前去表演场地占位",""],
-["15","14:00","14:30","醒狮＋武术表演","表演","步行","⚠️ 14:00开始，13:50前到场占位","准时"],
-["15","14:30","16:30","古建筑群 → 藏珍阁临展厅 → 茶庄 → 岭南圣地 → 三元亭 → 孔庙","景点","步行","按此顺序在景区内慢慢逛；16:30离开去良爷海鲜",""],
-["15","16:30","17:00","🚕 滴滴：祖庙 → 良爷海鲜码头（岭南大道店）","交通","滴滴（约30分钟）","避开晚高峰",""],
-["15","17:00","18:30","晚餐：良爷海鲜码头（岭南大道店）","美食","—","海鲜按时价，先问重量和加工费；参考人均约¥100–180","建议"],
+["15","10:45","12:00","岭南天地 City Walk","景点","步行","镬耳屋、历史街区；免费",""],
+["15","12:00","12:45","祖庙牌坊入场 → 叶问堂","景点","步行","门票¥20/人（叶问堂、黄飞鸿纪念馆、醒狮表演都在里面）","建议"],
+["15","12:45","13:50","黄飞鸿纪念馆","景点","步行","13:50前去表演场地占位",""],
+["15","14:00","14:30","醒狮＋武术表演","表演","步行","⚠️ 14:00开始，13:50前到场","准时"],
+["15","14:30","16:30","古建筑群 → 藏珍阁 → 茶庄 → 岭南圣地 → 三元亭 → 孔庙","景点","步行","按顺序慢慢逛；16:30离开",""],
+["15","16:30","17:00","🚕 滴滴：祖庙 → 良爷海鲜码头（岭南大道店）","交通","滴滴（约30分钟）","",""],
+["15","17:00","18:30","晚餐：良爷海鲜码头（岭南大道店）","美食","—","海鲜按时价，先问重量和加工费；约¥100–180/人","建议"],
 ["15","18:30","19:00","🚕 滴滴：良爷 → 千灯湖","交通","滴滴（约30分钟）","目的地输入：佛山南海千灯湖·灯湖西街",""],
-["15","19:00","20:15","千灯湖夜景","夜景","—","湖边散步看夜景；免费；⚠️ 最晚20:15离开去佛山站",""],
-["15","21:25","21:44","🚄 G5694 佛山站 → 广州站","交通","滴滴＋高铁","✅ 已买票｜验票口：3A｜座位：004 ABCD；21:05前到佛山站；到广州站后滴滴回酒店约¥20","已订"],
-["16","08:00","09:15","早茶：芸香居·老广茶楼（东川路分店）","美食","步行/短程滴滴","东华东路342号3楼301室（认准3楼）；约07:00–21:00；人均约¥54；推荐避风塘虾饺皇、排骨拼凤爪、牛肉拉肠、蜜汁叉烧肠、马蹄糕、叉烧酥；避开猪杂粥",""],
-["16","09:15","09:30","🚕 滴滴：芸香居 → 中山纪念堂","交通","滴滴","车程以高德为准",""],
-["16","09:30","10:45","中山纪念堂","景点","—","园区免费；进入建筑内参观需现场买票¥10/人",""],
+["15","19:00","20:15","千灯湖夜景","夜景","—","免费；⚠️ 最晚20:15离开去佛山站",""],
+["15","21:25","21:44","🚄 G5694 佛山站 → 广州站","交通","滴滴＋高铁","✅ 验票口：3A｜座位：004 ABCD；21:05前到站；到广州站滴滴回酒店约¥20","已订"],
+["16","08:00","09:15","早茶：芸香居·老广茶楼（东川路分店）","美食","步行/短程滴滴","东华东路342号3楼（认准3楼）；人均约¥54；避风塘虾饺皇、排骨拼凤爪、牛肉拉肠、蜜汁叉烧肠、马蹄糕、叉烧酥；避开猪杂粥",""],
+["16","09:15","09:30","🚕 滴滴：芸香居 → 中山纪念堂","交通","滴滴","",""],
+["16","09:30","10:45","中山纪念堂","景点","—","园区免费；进建筑内需现场买票¥10/人",""],
 ["16","10:45","12:00","南越王博物院（王墓展区）","博物馆","步行/短程滴滴","当天免费，不用买票",""],
-["16","12:00","13:00","午餐：铭少·食鸡专门店·24年粤菜馆（盘福路店）","美食","步行","就在南越王博物院隔壁；11:00–14:00、17:00–21:00（14:00前要吃完）",""],
-["16","13:15","15:30","白马服装市场（站南路16号）","购物","滴滴","营业08:30–18:00；主打中高端女装；先问零售价，再问拿货价和起订量；15:30走去红棉",""],
-["16","15:30","17:00","红棉国际时装城（环市西路184号）","购物","步行","白马附近；周一至周五08:30–19:00；比较款式和价格",""],
-["16","17:15","18:30","越秀公园走走（五羊石像）","景点","滴滴","营业06:00–22:00；免费，无需预约",""],
-["16","18:45","20:00","晚餐：超记煲仔饭（北京路店）","美食","滴滴","营业10:00–21:30；腊味/窝蛋牛肉煲仔饭，约¥30/人；锅巴趁热吃",""],
-["16","20:00","","🏨 回酒店休息","交通","滴滴/地铁","明天17号一早出发去顺德，早点休息",""],
-["17","08:30","09:00","🚕 前往广州南站（推荐滴滴）","交通","滴滴 或 地铁","滴滴约30分钟，约¥30/车；地铁：东山口1号线往西塱2站到公园前 → 换2号线往广州南站坐12站到终点；约¥6/人，全程约1小时以上",""],
-["17","09:29","09:40","🚄 C7627 广州南站 → 顺德","交通","高铁/城际","✅ 已买票｜验票口：3号门/A3｜座位：009A、008F、008C、009C；09:00前到广州南站；到站后滴滴去顺顺得","已订"],
-["17","09:50","10:40","早餐：顺顺得·地道顺德茶餐廳·顺德烧鹅（清晖园店）","美食","滴滴","营业09:00–21:00；就在清晖园附近",""],
-["17","10:45","11:45","清晖园","景点","步行","⚠️ 门票¥15/人，提前一天（16号）买票；岭南园林","必须"],
-["17","11:45","13:00","华盖路步行街","景点","步行约8分钟","小吃很多，推荐鱼生、双皮奶；边走边吃",""],
-["17","13:00","14:00","午餐：粤品记金牌煲仔饭","美食","步行/短程滴滴","营业10:00–21:00；黄鳝/腊味煲仔饭；人均约¥50",""],
+["16","12:00","13:00","午餐：铭少·食鸡专门店（盘福路店）","美食","步行","南越王博物院隔壁；11:00–14:00、17:00–21:00",""],
+["16","13:15","15:30","白马服装市场（站南路16号）","购物","滴滴","08:30–18:00；先问零售价，再问拿货价和起订量",""],
+["16","15:30","17:00","红棉国际时装城","购物","步行","白马附近；比较款式和价格",""],
+["16","17:15","18:30","越秀公园走走（五羊石像）","景点","滴滴","06:00–22:00；免费",""],
+["16","18:45","20:00","晚餐：超记煲仔饭（北京路店）","美食","滴滴","10:00–21:30；腊味/窝蛋牛肉煲仔饭，约¥30/人",""],
+["16","20:00","","🏨 回酒店休息","交通","滴滴/地铁","⚠️ 记得买明天的清晖园门票！",""],
+["17","08:30","09:00","🚕 前往广州南站","交通","滴滴（推荐）或 地铁","滴滴约30分钟，约¥30/车；地铁：东山口1号线→公园前转2号线→广州南站，约¥6/人",""],
+["17","09:29","09:40","🚄 C7627 广州南站 → 顺德","交通","高铁","✅ 验票口：3号门/A3｜座位：009A、008F、008C、009C；09:00前到站","已订"],
+["17","09:50","10:40","早餐：顺顺得·顺德茶餐廳·顺德烧鹅（清晖园店）","美食","滴滴","09:00–21:00；就在清晖园附近",""],
+["17","10:45","11:45","清晖园","景点","步行","⚠️ 门票¥15/人，提前一天（16号）买票","必须"],
+["17","11:45","13:00","华盖路步行街","景点","步行约8分钟","小吃很多，推荐鱼生、双皮奶",""],
+["17","13:00","14:00","午餐：粤品记金牌煲仔饭","美食","步行/短程滴滴","10:00–21:00；黄鳝/腊味煲仔饭，约¥50/人",""],
 ["17","14:10","17:00","金榜上街（逛逛吃吃）","美食","滴滴约6分钟","边逛边吃顺德小吃",""],
-["17","17:00","17:45","糖水：银记老铺糖水（金榜上街内）","美食","步行","逛完坐下吃糖水",""],
-["17","18:00","19:30","晚餐：顺仙烧鹅","美食","网约车","营业10:30–21:30；19:30吃完打滴滴去车站，20:35前到站",""],
-["17","20:55","21:06","🚄 C7706 顺德 → 广州","交通","滴滴＋高铁","✅ 已买票｜验票口：B口｜座位：012 ACDF；到站后滴滴回酒店","已订"],
+["17","17:00","17:45","糖水：银记老铺糖水","美食","步行","在金榜上街里面",""],
+["17","18:00","19:30","晚餐：顺仙烧鹅","美食","网约车","10:30–21:30；19:30吃完去车站，20:35前到站",""],
+["17","20:55","21:06","🚄 C7706 顺德 → 广州","交通","滴滴＋高铁","✅ 验票口：B口｜座位：012 ACDF","已订"],
 ["18","09:00","10:00","早餐：酒店叫外卖（睡迟一点）","美食","—","美团/饿了么送到东华南路163号；10:00出门",""],
-["18","10:30","12:30","广东省博物馆","博物馆","地铁/滴滴","门票：11号晚上22:00开VPN抢票；抢不到就12号落地后再买；没票就改买特展票；带护照","必须"],
-["18","12:30","13:30","午餐：大鸽饭（兴盛路店）","美食","步行/短程滴滴","天河区兴盛路6号君茂广场3楼；11:00–14:30、17:00–21:30；人均约¥115–130；盐焗鸽皇、红烧乳鸽、紫苏生啫乳鸽、黑松露大鸽饭、鸽汤泡饭；避开鸽杂、鸽肾",""],
-["18","13:30","14:00","花城广场","景点","步行（大鸽饭隔壁）","城市中轴，免费；顺着中轴往南走",""],
+["18","10:30","12:30","广东省博物馆","博物馆","地铁/滴滴","门票：11号22:00开VPN抢票；抢不到12号落地后买；没票买特展票；带护照","必须"],
+["18","12:30","13:30","午餐：大鸽饭（兴盛路店）","美食","步行/短程滴滴","君茂广场3楼；11:00–14:30、17:00–21:30；约¥115–130/人；盐焗鸽皇、红烧乳鸽、黑松露大鸽饭；避开鸽杂、鸽肾",""],
+["18","13:30","14:00","花城广场","景点","步行（大鸽饭隔壁）","顺着中轴往南走",""],
 ["18","14:00","15:00","海心沙","景点","步行","江景，免费",""],
-["18","15:00","16:00","海心桥","景点","步行","步行桥看珠江，过桥南端就是广州塔；出发前确认开放",""],
-["18","16:00","17:30","有轨电车体验（广州塔站上车，往万胜围方向）","体验","步行＋有轨电车","广州塔站是终点站，只往万胜围方向开；坐几站看江景再坐回广州塔站；单日票约¥6.9；07:30–22:00",""],
+["18","15:00","16:00","海心桥","景点","步行","过桥南端就是广州塔；出发前确认开放",""],
+["18","16:00","17:30","有轨电车（广州塔站上车，往万胜围方向）","体验","步行＋有轨电车","广州塔站是终点站；坐几站看江景再坐回来；单日票约¥6.9；07:30–22:00",""],
 ["18","17:30","19:00","广州塔","景点","步行","可以上塔，约¥2/半小时（以现场为准）；最迟21:00关门","建议"],
-["18","19:00","20:30","晚餐：大良毋米粥·非遗粥水火锅（冼村店）","美食","滴滴","金穗路72号盈嘉花园2楼；11:00–14:00、17:00–21:00；人均约¥120–160；鲜蚌仔、沙虾、生蚝、煎焗鱼嘴、牛展、黑松露肉滑、香煎墨鱼饼；有服务费；建议订位","建议"],
-["19","08:00","09:00","早茶：点都德（北京路贰店）","美食","地铁/滴滴","⭐ 必点：金莎海虾红米肠；另推荐虾饺皇、百合酱蒸凤爪、叉烧包、艇仔粥、香芒夹心椰汁糕；北京路352、354号；人均约¥77；避开金钱肚、及第粥；有茶位费",""],
-["19","09:00","09:30","🚕 滴滴：点都德 → 沙河服装批发市场","交通","滴滴","车程以高德为准",""],
-["19","09:30","11:30","沙河服装批发市场","购物","—","批发市场宜早到；当场验货",""],
-["19","11:30","12:30","午餐：五谷渔粉（沙河店）","美食","步行","鱼片米粉，原味/番茄/酸辣汤底；避开肥肠粉、卤水牛肚",""],
+["18","19:00","20:30","晚餐：大良毋米粥·非遗粥水火锅（冼村店）","美食","滴滴","金穗路72号盈嘉花园2楼；11:00–14:00、17:00–21:00；约¥120–160/人；有服务费；建议订位 020-38399000","建议"],
+["19","08:00","09:00","早茶：点都德（北京路贰店）","美食","地铁/滴滴","⭐ 必点：金莎海虾红米肠；虾饺皇、百合酱蒸凤爪、叉烧包；约¥77/人；避开金钱肚、及第粥；有茶位费",""],
+["19","09:00","09:30","🚕 滴滴：点都德 → 沙河","交通","滴滴","",""],
+["19","09:30","11:30","沙河服装批发市场","购物","—","越早越好；当场验货",""],
+["19","11:30","12:30","午餐：五谷渔粉（沙河店）","美食","步行","鱼片米粉；避开肥肠粉、卤水牛肚",""],
 ["19","12:30","18:00","🛍️ 下午自由活动","自由","地铁/滴滴","可选：北京路补买手信、十三行（约14:00前收档）、回酒店休息",""],
 ["19","18:00","20:00","晚餐（自由选择）","美食","—","可选：广州酒家（文昌总店）",""],
-["19","20:00","","回酒店整理行李","准备","步行","确认航班与预约明早网约车",""],
-["20","04:30","05:00","酒店出发（退房）","交通","预约网约车","前一晚预约，目的地：白云机场 T2 航站楼","必须"],
-["20","05:30","08:15","抵达白云机场 T2＋值机","航班","—","预留约2小时45分","确认"],
-["20","08:15","12:20","✈️ CZ349 广州白云 T2 → KLIA","航班","飞机","座位57ABCD｜订位号PCHHXP｜平安回家","确认"]
+["19","20:00","","回酒店整理行李","准备","步行","预约明早04:30的网约车！",""],
+["20","04:30","05:00","酒店出发（退房）","交通","预约网约车","目的地：白云机场 T2 航站楼","必须"],
+["20","05:30","08:15","抵达白云机场 T2＋值机","航班","—","","确认"],
+["20","08:15","12:20","✈️ CZ349 广州白云 T2 → KLIA","航班","飞机","座位57ABCD｜订位号PCHHXP｜平安回家 🐾","确认"]
 ];
-// [日期,类型,名称,必点/看点,人均/门票,营业,建议,位置]
+// [日期,类型,名称,必点/看点,价钱,营业,建议,位置]
 const FOOD=[
-["12/12","美食","才福面家（德政中路238号）","鲜虾云吞面",16,"约07:00–次日02:00（出发前核实）","第一选择；赶不上就叫外卖到酒店；第二穗银肠粉店（约至01:30）；第三美荣汤粉店（约至04:00）","德政中路，从酒店短程打车或步行"],
-["12/13","美食","成记拉肠（庆寿巷木排头50号）","牛肉肠、鲜虾肠、鸡蛋肠、腊味拼鱼片肠",7,"肠粉只供应到11:00前","越早越好，牛肉肠容易卖完；多数打包","北京路站A口附近小巷"],
-["12/13","美食","银记肠粉（北京路店）惠福东路519号","鲜虾肠粉、艇仔粥、鲜虾拼牛肉肠、叉烧肠",30,"约06:30–00:30","周日可能排队","成记步行约11分钟/滴滴约4分钟"],
-["12/13","美食","民记煲仔饭（惠福东路452号）","牛肉窝蛋煲仔饭、排骨腊味煲仔饭",30,"10:30–21:00","可先取号；备选朝街美食（牛腩汤河粉¥18）、靓米饭（¥15）","北京路步行街旁"],
-["12/13","景点","大佛古寺","19:00亮灯「现实版千与千寻」、三尊清代铜佛",0,"约07:30–21:00，亮灯19:00起","免费；殿内勿拍佛像","北京路步行可达"],
-["12/13","景点","石室圣心大教堂","哥特式建筑、彩窗",0,"周日开放13:00–14:30","免费；务必13:00准时到","一德路"],
-["12/13","美食","周生记太爷鸡＋达扬炖品＋玫瑰甜品（文明路）","太爷鸡；椰子炖竹丝鸡；凤凰奶糊、双皮奶",50,"周生记08:30–19:00；达扬11:00–24:00；玫瑰12:00–23:30","周生记19:00关门，先去","文明路一带，步行串吃"],
-["12/14","美食","恩宁刘福记（东华东路547号）","鲜虾云吞面、竹升面、炸鱼皮",18,"08:00–21:00","早上人不多","东山口站附近"],
-["12/14","景点","陈家祠","木雕、砖雕、陶塑",10,"以官方公告为准","建议提前预约","地铁陈家祠站B出口"],
-["12/14","美食","劲揪大排档","马冈烧鹅（必吃）",0,"未核实","饭点可能排队","陈家祠/杨韬广场一带"],
-["12/14","美食","南信牛奶甜品专家（第十甫路店）","双皮奶、姜撞奶、炸牛奶",35,"午后至晚间","错峰","永庆坊/上下九一带"],
-["12/14","景点","永庆坊/荔枝湾/沙面岛","骑楼、西关水系、欧陆建筑",0,"户外街区","免费","步行+短程滴滴"],
-["12/14","美食","吴财记面家（大同路和隆里20号）","云吞面、怀旧锦卤云吞、牛腩捞面",24,"07:00–次日00:30","饭点排队；带少量现金","小巷内，用高德导航"],
-["12/14","体验","珠江渡轮＋白鹅潭万象城","渡轮江景；万象城4楼城市舞台、7楼观景舞台",4,"渡轮06:00–22:00，约15分钟一班","站在上船那一边；21:30前回码头","黄沙（沙面）旅游码头"],
-["12/14","体验","广州国际灯光节（花城广场/珠江两岸）","36组灯光作品、三塔光影秀",0,"12/4–12/14，每晚19:00–22:00，每次亮灯约10分钟","户外免费；海心沙主会场需实名预约","地铁珠江新城站"],
-["12/15","美食","嘉香源·石磨肠粉與点心（彩虹旗舰店）","鲜虾/牛肉/鸡蛋肉肠、广式点心",0,"06:30–20:30","避开猪红/猪杂","禅城区彩虹路82-92号"],
-["12/15","美食","辉记甜品店（禅城店）","双皮奶、姜撞奶、芝麻糊",25,"现场为准","4人可分吃","嘉香源坐滴滴"],
+["12/12","美食","才福面家（德政中路238号）","鲜虾云吞面",16,"约07:00–次日02:00","赶不上就叫外卖；备选穗银肠粉店、美荣汤粉店","德政中路"],
+["12/13","美食","成记拉肠（庆寿巷木排头50号）","牛肉肠、鲜虾肠、鸡蛋肠",7,"肠粉只供应到11:00前","越早越好；多数打包","北京路站A口附近小巷"],
+["12/13","美食","银记肠粉（北京路店）","鲜虾肠粉、艇仔粥、鲜虾拼牛肉肠、叉烧肠",30,"约06:30–00:30","周日可能排队","惠福东路519号"],
+["12/13","美食","民记煲仔饭（惠福东路452号）","牛肉窝蛋煲仔饭、排骨腊味煲仔饭",30,"10:30–21:00","备选朝街美食（¥18）、靓米饭（¥15）","北京路步行街旁"],
+["12/13","景点","大佛古寺","19:00亮灯、三尊清代铜佛",0,"约07:30–21:00","免费；殿内勿拍佛像","惠新中街21号"],
+["12/13","景点","石室圣心大教堂","哥特式建筑、彩窗",0,"周日13:00–14:30","免费；13:00准时到","一德路"],
+["12/13","美食","周生记＋达扬炖品＋玫瑰甜品","太爷鸡；椰子炖竹丝鸡；凤凰奶糊、双皮奶",50,"周生记至19:00；达扬至24:00；玫瑰至23:30","周生记先去","文明路一带"],
+["12/14","美食","恩宁刘福记（东华东路547号）","鲜虾云吞面、炸鱼皮",18,"08:00–21:00","早上人不多","东山口站附近"],
+["12/14","景点","陈家祠","木雕、砖雕、陶塑",10,"以官方为准","建议预约","陈家祠站B出口"],
+["12/14","美食","劲揪大排档","马冈烧鹅（必吃）",0,"到店为准","饭点可能排队","陈家祠/杨韬广场一带"],
+["12/14","美食","南信牛奶甜品专家","双皮奶、姜撞奶、炸牛奶",35,"午后至晚间","错峰","第十甫路"],
+["12/14","景点","永庆坊 / 荔枝湾 / 沙面岛","骑楼、西关水系、欧陆建筑",0,"户外街区","免费","西关"],
+["12/14","美食","吴财记面家（大同路和隆里20号）","云吞面、锦卤云吞、牛腩捞面",24,"07:00–次日00:30","饭点排队；带现金","小巷内，用高德导航"],
+["12/14","体验","珠江渡轮＋白鹅潭万象城","江景；4楼城市舞台、7楼观景舞台",4,"渡轮06:00–22:00","21:30前回码头","黄沙（沙面）旅游码头"],
+["12/14","体验","广州国际灯光节","36组灯光作品、三塔光影秀",0,"12/4–12/14，19:00–22:00","户外免费","花城广场/珠江两岸"],
+["12/15","美食","嘉香源·石磨肠粉與点心（彩虹店）","鲜虾/牛肉/鸡蛋肉肠、点心",0,"06:30–20:30","避开猪红/猪杂","禅城区彩虹路82-92号"],
+["12/15","美食","辉记甜品店（禅城店）","双皮奶、姜撞奶、芝麻糊",25,"现场为准","4人可分吃","禅城"],
 ["12/15","景点","岭南天地","镬耳屋、历史街区",0,"开放街区","免费","祖庙旁"],
-["12/15","景点","佛山祖庙","叶问堂、黄飞鸿纪念馆、14:00醒狮＋武术、古建筑群、孔庙",20,"约08:30–18:00","醒狮14:00开始，13:50前到场","祖庙牌坊入场"],
-["12/15","美食","良爷海鲜码头（岭南大道店）","海鲜、椒盐/避风塘做法",130,"晚餐","海鲜先问重量和加工费","祖庙滴滴约30分钟"],
-["12/15","景点","千灯湖","湖景夜景",0,"现场为准","免费；20:15离开","导航：佛山南海千灯湖·灯湖西街"],
-["12/16","美食","芸香居·老广茶楼（东川路分店）","避风塘虾饺皇、排骨拼凤爪、牛肉拉肠、蜜汁叉烧肠、马蹄糕、叉烧酥",54,"约07:00–21:00","认准3楼；避开猪杂粥","东华东路342号3楼"],
-["12/16","景点","中山纪念堂","主体建筑、历史展陈",10,"以官方为准","园区免费，进建筑¥10","芸香居坐滴滴"],
-["12/16","景点","南越王博物院（王墓展区）","南越文王墓、丝缕玉衣",0,"以官方为准","当天免费","中山纪念堂附近"],
-["12/16","美食","铭少·食鸡专门店·24年粤菜馆（盘福路店）","招牌鸡（到店看推荐）",0,"11:00–14:00；17:00–21:00","14:00前要吃完","南越王博物院隔壁"],
-["12/16","购物","白马服装市场","中高端男女装",0,"08:30–18:00","先问零售价/拿货价/起订量","站南路16号"],
-["12/16","购物","红棉国际时装城","原创设计、潮流服装",0,"周一至五08:30–19:00","比较同款","环市西路184号"],
-["12/16","景点","越秀公园＋五羊石像","五羊石像、城墙",0,"06:00–22:00","免费","红棉坐滴滴"],
-["12/16","美食","超记煲仔饭（北京路店）","腊味煲仔饭、窝蛋牛肉煲仔饭",30,"10:00–21:30","饭点可能排队","越秀公园坐滴滴"],
-["12/17","美食","顺顺得·地道顺德茶餐廳·顺德烧鹅（清晖园店）","顺德烧鹅、茶餐厅早餐",0,"09:00–21:00","吃完走去清晖园","清晖园附近"],
-["12/17","景点","顺德清晖园","岭南园林、木雕、彩玻",15,"冬季09:00–17:30","⚠️ 提前一天（16号）买票","清晖路23号"],
-["12/17","美食","华盖路步行街小吃","鱼生、双皮奶",0,"全天","边走边吃","清晖园步行约8分钟"],
+["12/15","景点","佛山祖庙","叶问堂、黄飞鸿纪念馆、醒狮＋武术、孔庙",20,"约08:30–18:00","醒狮14:00开始","祖庙牌坊入场"],
+["12/15","美食","良爷海鲜码头（岭南大道店）","海鲜、椒盐/避风塘",130,"晚餐","先问重量和加工费","祖庙滴滴约30分钟"],
+["12/15","景点","千灯湖","湖景夜景",0,"现场为准","20:15离开","佛山南海千灯湖·灯湖西街"],
+["12/16","美食","芸香居·老广茶楼（东川路分店）","虾饺皇、排骨拼凤爪、牛肉拉肠、叉烧肠、马蹄糕",54,"约07:00–21:00","认准3楼；避开猪杂粥","东华东路342号3楼"],
+["12/16","景点","中山纪念堂","主体建筑、历史展陈",10,"以官方为准","园区免费，进建筑¥10","越秀区"],
+["12/16","景点","南越王博物院（王墓展区）","南越文王墓、丝缕玉衣",0,"以官方为准","当天免费","越秀区"],
+["12/16","美食","铭少·食鸡专门店（盘福路店）","招牌鸡",0,"11:00–14:00；17:00–21:00","14:00前吃完","南越王博物院隔壁"],
+["12/16","购物","白马服装市场","中高端男女装",0,"08:30–18:00","先问拿货价/起订量","站南路16号"],
+["12/16","购物","红棉国际时装城","原创设计、潮流服装",0,"08:30–19:00","比较同款","环市西路184号"],
+["12/16","景点","越秀公园＋五羊石像","五羊石像、城墙",0,"06:00–22:00","免费","越秀区"],
+["12/16","美食","超记煲仔饭（北京路店）","腊味、窝蛋牛肉煲仔饭",30,"10:00–21:30","饭点排队","北京路"],
+["12/17","美食","顺顺得·顺德茶餐廳（清晖园店）","顺德烧鹅、茶餐厅早餐",0,"09:00–21:00","吃完走去清晖园","清晖园附近"],
+["12/17","景点","顺德清晖园","岭南园林、木雕、彩玻",15,"冬季09:00–17:30","⚠️ 提前一天买票","清晖路23号"],
+["12/17","美食","华盖路步行街","鱼生、双皮奶",0,"全天","边走边吃","清晖园步行约8分钟"],
 ["12/17","美食","粤品记金牌煲仔饭","黄鳝/腊味煲仔饭",50,"10:00–21:00","热门时段等位","华盖路附近"],
 ["12/17","美食","金榜上街＋银记老铺糖水","顺德小吃、糖水",0,"下午","慢慢逛","粤品记坐车约6分钟"],
-["12/17","美食","顺仙烧鹅","顺德烧鹅",0,"10:30–21:30","19:30吃完去车站","网约车"],
-["12/18","景点","广东省博物馆","广东历史、自然、潮州木雕",0,"周一常闭馆","11号22:00开VPN抢票；抢不到12号落地后买；没票买特展票；带护照","珠江新城"],
-["12/18","美食","大鸽饭（兴盛路店）","盐焗鸽皇、红烧乳鸽、紫苏生啫乳鸽、黑松露大鸽饭、鸽汤泡饭",115,"11:00–14:30；17:00–21:30","避开鸽杂、鸽肾","兴盛路6号君茂广场3楼"],
-["12/18","景点","花城广场＋海心沙＋海心桥","城市中轴、江景、步行桥",0,"户外","海心桥出发前确认开放","一路步行"],
-["12/18","体验","有轨电车（广州塔站）","沿江看风景",7,"07:30–22:00","单日无限次约¥6.9；只往万胜围方向","广州塔东侧"],
+["12/17","美食","顺仙烧鹅","顺德烧鹅",0,"10:30–21:30","19:30吃完去车站","大良"],
+["12/18","景点","广东省博物馆","广东历史、潮州木雕",0,"周一常闭馆","11号22:00抢票；带护照","珠江新城"],
+["12/18","美食","大鸽饭（兴盛路店）","盐焗鸽皇、红烧乳鸽、黑松露大鸽饭、鸽汤泡饭",115,"11:00–14:30；17:00–21:30","避开鸽杂、鸽肾","兴盛路6号君茂广场3楼"],
+["12/18","景点","花城广场＋海心沙＋海心桥","城市中轴、江景、步行桥",0,"户外","海心桥先确认开放","一路步行"],
+["12/18","体验","有轨电车（广州塔站）","沿江看风景",7,"07:30–22:00","单日无限次约¥6.9","广州塔东侧"],
 ["12/18","体验","广州塔","观景、夜景",2,"最迟21:00关门","约¥2/半小时（以现场为准）","海心桥南端"],
-["12/18","美食","大良毋米粥·非遗粥水火锅（冼村店）","鲜蚌仔、沙虾、生蚝、煎焗鱼嘴、牛展、黑松露肉滑、香煎墨鱼饼",140,"11:00–14:00；17:00–21:00","建议订位 020-38399000；有服务费","金穗路72号盈嘉花园2楼"],
-["12/19","美食","点都德（北京路贰店）","⭐ 金莎海虾红米肠、虾饺皇、百合酱蒸凤爪、叉烧包、艇仔粥",77,"08:00–16:00；17:00–21:00","避开金钱肚、及第粥；有茶位费","北京路352、354号"],
-["12/19","购物","沙河服装批发市场","低价快销、牛仔、基础款",0,"约07:00–17:00","越早越好；当场验货","打车"],
-["12/19","美食","五谷渔粉（沙河店）","鱼片米粉（原味/番茄/酸辣）",0,"未核实","避开肥肠粉、卤水牛肚","沙河附近"],
-["12/19","购物","（可选）十三行服装批发市场","快时尚女装",0,"约07:00–14:00","下午早收档","文化公园站D口"],
+["12/18","美食","大良毋米粥（冼村店）","鲜蚌仔、沙虾、生蚝、鱼嘴、牛展、黑松露肉滑",140,"11:00–14:00；17:00–21:00","建议订位；有服务费","金穗路72号盈嘉花园2楼"],
+["12/19","美食","点都德（北京路贰店）","⭐ 金莎海虾红米肠、虾饺皇、凤爪、叉烧包",77,"08:00–16:00；17:00–21:00","避开金钱肚、及第粥","北京路352、354号"],
+["12/19","购物","沙河服装批发市场","低价快销、牛仔",0,"约07:00–17:00","越早越好；当场验货","沙河"],
+["12/19","美食","五谷渔粉（沙河店）","鱼片米粉",0,"到店为准","避开肥肠粉、卤水牛肚","沙河附近"],
 ["12/19","美食","（可选）广州酒家（文昌总店）","点心、经典粤菜",150,"午晚餐","周六建议订位","上下九/文昌南路"]
 ];
 const TRANS=[
-["白云机场 T2 → 亚朵酒店","地铁约¥8/人 或 滴滴¥80–120/车","12/12 22:30","地铁机场北末班23:15，必须22:45前进站","滴滴/机场出租车"],
-["酒店 → 广州站 → 佛山站","滴滴约¥20＋高铁C7125","12/15 07:45","验票口2号门｜座位017 ABCD","全程网约车"],
-["千灯湖 → 佛山站 → 广州站 → 酒店","滴滴＋高铁G5694＋滴滴","12/15 20:15","验票口3A｜座位004 ABCD","全程网约车"],
-["酒店 → 广州南站 → 顺德","滴滴约¥30 或 地铁约¥6/人＋C7627","12/17 08:30","验票口3号门/A3｜座位009A、008F、008C、009C","全程网约车"],
-["顺德 → 广州","网约车＋C7706","12/17 20:35前到站","验票口B口｜座位012 ACDF","全程网约车"],
-["酒店 → 白云机场 T2","预约网约车","12/20 04:30","早班机，前一晚预约并确认上车点","酒店安排车辆"]
+["白云机场 T2 → 亚朵酒店","地铁约¥8/人 或 滴滴¥80–120/车","12/12 22:30","地铁末班23:15，22:45前进站"],
+["酒店 → 广州站 → 佛山站","滴滴约¥20＋C7125","12/15 07:45","验票口2号门"],
+["千灯湖 → 佛山站 → 广州站","滴滴＋G5694＋滴滴","12/15 20:15","验票口3A"],
+["酒店 → 广州南站 → 顺德","滴滴约¥30＋C7627","12/17 08:30","验票口3号门/A3"],
+["顺德 → 广州","网约车＋C7706","12/17 20:35前到站","验票口B口"],
+["酒店 → 白云机场 T2","预约网约车","12/20 04:30","前一晚预约"]
 ];
 const CHECK=[
+["抢广东省博物馆门票","12/11 22:00 开VPN；抢不到12号落地后买；没票买特展票"],
 ["确认醒狮表演场次","出发前1周"],
-["抢广东省博物馆门票（18号上午）","12/11 22:00 开VPN；抢不到12号落地后买；没票买特展票"],
-["确认海心桥开放/预约","出发前3天"],
-["确认返程机场车辆","12/19晚"],
-["检查护照/航班/酒店","出发前1天，保存电子及离线副本"],
-["下载 Autogate App","出发前，KLIA T1 自助值机使用"],
-["Boarding Pass 出票（去程／回程）","去程 11/12 2pm；回程 18/12 12:00"],
+["下载 Autogate App","KLIA T1 自助值机使用"],
+["Boarding Pass 出票","去程 11/12 2pm；回程 18/12 12:00"],
 ["检查托运行李没有电池/充电宝","托运1×23kg/人；手提1×8kg/人"],
-["开通美团/饿了么（宵夜外卖备用）","需中国手机号或可用支付方式"],
-["购买清晖园门票（¥15/人 × 4）","12/16（提前一天）"],
-["开通支付宝/微信广州地铁乘车码","出发前"]
+["开通美团/饿了么","宵夜外卖备用"],
+["开通支付宝/微信乘车码","广州地铁扫码进出闸"],
+["检查护照/航班/酒店","出发前1天"],
+["购买清晖园门票（¥15 × 4）","12/16 提前一天"],
+["确认海心桥开放","出发前3天"],
+["预约返程机场网约车","12/19 晚上"]
 ];
 const PAX=[["TEO NEO PING","784-9475214386"],["LYE JIA MIN","784-9475214383"],["LYE KAM LOONG","784-9475214384"],["LYE ZHE MING","784-9475214385"]];
 
 const LS=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},SS=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-let done=LS("gfs_done")||{},cks=LS("gfs_ck")||{},klia=LS("gfs_klia")||{},rail=LS("gfs_rail")||{};
-const CAT={"美食":"food","景点":"spot","博物馆":"spot","交通":"trans","购物":"shop","夜景":"night","航班":"flight","住宿":"hotel","表演":"spot","体验":"night","自由":"free","准备":"free"};
+let done=LS("shiba_done")||{},cks=LS("shiba_ck")||{},klia=LS("shiba_klia")||{};
+const DAYS=["12","13","14","15","16","17","18","19","20"];
 const amap=q=>"https://uri.amap.com/search?keyword="+encodeURIComponent(q);
-function clean(n){return n.replace(/（.*?）|\(.*?\)/g,"").replace(/[⭐🌟]/g,"").split(/[＋+]/)[0].trim()}
+function clean(n){return n.replace(/（.*?）|\(.*?\)/g,"").replace(/[⭐]/g,"").split(/[＋+]/)[0].trim()}
 function cp(t){if(navigator.clipboard)navigator.clipboard.writeText(t);alert("已复制："+t)}
 
-(function(){const s=new Date("2026-12-12T17:15:00+08:00"),e=new Date("2026-12-20T23:59:00+08:00"),n=new Date(),d=Math.ceil((s-n)/864e5);
- document.getElementById("cd").textContent=d>0?"✈️ 距离出发还有 "+d+" 天 · CZ8348":(n<e?"🎉 旅行进行中，玩得开心！":"✅ 旅程已完成");})();
+let cur=0;(function(){const n=new Date();if(n.getFullYear()===2026&&n.getMonth()===11){const i=DAYS.indexOf(String(n.getDate()));if(i>=0)cur=i}})();
 
-const DAYS=["12","13","14","15","16","17","18","19","20"];
-let cur=0;(function(){const n=new Date(),t=n.getFullYear()===2026&&n.getMonth()===11?String(n.getDate()):"";const i=DAYS.indexOf(t);if(i>=0)cur=i})();
-function renderDays(){
- document.getElementById("days").innerHTML=DAYS.map((d,i)=>`<button class="chip ${i===cur?"on":""}" onclick="cur=${i};renderDays();scrollTo(0,0)">${OVERVIEW[i][2].slice(0,2)}<b>${d}</b>周${OVERVIEW[i][1]}</button>`).join("");
- const o=OVERVIEW[cur],items=S.map((r,idx)=>[r,idx]).filter(x=>x[0][0]===DAYS[cur]);
- const n=items.filter(x=>done[x[1]]).length;
- document.getElementById("dayview").innerHTML=`<div class="card dh"><h2>Day ${cur+1}｜${o[3]}</h2>
- <div class="meta">12月${DAYS[cur]}日 星期${o[1]} · ${o[2]} · 节奏：${o[4]}<br>完成 ${n}/${items.length} · 点击项目看详情</div>
- <div class="bar"><div style="width:${items.length?n/items.length*100:0}%"></div></div></div>
- <div class="card"><div class="tl">${items.map(([r,idx])=>{const c=CAT[r[4]]||"spot",bk=r[7];
-  const bt=bk?`<span class="tag ${/必须|准时/.test(bk)?"t-must":/已订|确认/.test(bk)?"t-ok":""}">${bk}</span>`:"";
-  return `<div class="it ${done[idx]?"done":""}" id="it${idx}"><div class="tm">${r[1]}${r[2]?"<small>"+r[2]+"</small>":""}</div>
-  <div class="bd" onclick="document.getElementById('it${idx}').classList.toggle('open')"><div class="ti">${r[3]}</div>
-  <div><span class="tag t-${c}">${r[4]}</span>${bt}</div>${r[5]&&r[5]!=="—"?`<div class="tr">🚗 ${r[5]}</div>`:""}
-  ${r[6]?`<div class="nt">${r[6]}</div><div class="more">详情 ▾</div>`:""}</div>
-  <button class="chk" onclick="tog(${idx})">${done[idx]?"✓":""}</button></div>`}).join("")}</div></div>`;
+function renderHome(){
+ const s=new Date("2026-12-12T17:15:00+08:00"),e=new Date("2026-12-20T23:59:00+08:00"),n=new Date(),d=Math.ceil((s-n)/864e5);
+ document.getElementById("cd").innerHTML=d>0?`✈️ 还有<b>${d}</b>天出发`:(n<e?"🐾 旅行进行中，玩得开心！":"✅ 旅程已完成，欢迎回家");
+ const o=OVERVIEW[cur];
+ document.getElementById("todayTxt").textContent=`<${o[0]} ${o[2]}｜${o[3]}>`;
+ const dn=Object.values(done).filter(Boolean).length;
+ document.getElementById("dDone").textContent=dn+" / "+S.length;
+ document.getElementById("dFood").textContent=FOOD.length;
+ const cn=Object.values(cks).filter(Boolean).length;
+ document.getElementById("ckTxt").textContent=`已完成 ${cn}/${CHECK.length} >`;
+ document.getElementById("ovTable").innerHTML=OVERVIEW.map((r,i)=>`<tr onclick="cur=${i};go('plan')"><td style="white-space:nowrap;font-weight:900">${r[0]}<br><span style="font-weight:400;color:var(--muted);font-size:11px">${r[2]}</span></td><td><b>${r[3]}</b><br><span style="color:var(--brown2)">${r[5]}</span></td></tr>`).join("");
 }
-function tog(i){done[i]=!done[i];SS("gfs_done",done);renderDays()}
 
-let ft="全部",fd="全部";
+function renderDays(){
+ document.getElementById("days").innerHTML=DAYS.map((d,i)=>`<button class="chip ${i===cur?"on":""}" onclick="cur=${i};renderDays()">${OVERVIEW[i][2].slice(0,2)}<b>${d}</b>周${OVERVIEW[i][1]}</button>`).join("");
+ const o=OVERVIEW[cur],items=S.map((r,i)=>[r,i]).filter(x=>x[0][0]===DAYS[cur]),n=items.filter(x=>done[x[1]]).length;
+ document.getElementById("dayview").innerHTML=`<div class="dayhead"><h3>Day ${cur+1}｜${o[3]}</h3><p>12月${DAYS[cur]}日 星期${o[1]} · ${o[2]} · 节奏：${o[4]}</p><p>完成 ${n}/${items.length} · 点项目看详情</p><div class="bar"><div style="width:${items.length?n/items.length*100:0}%"></div></div><img src="logo.png" alt=""></div>`+
+ items.map(([r,i])=>{const bk=r[7];const bt=bk?`<span class="tag ${/必须|准时/.test(bk)?"must":/已订|确认/.test(bk)?"ok":""}">${bk}</span>`:"";
+ return `<div class="it ${done[i]?"done":""}" id="it${i}"><div class="tm">${r[1]}${r[2]?"<small>"+r[2]+"</small>":""}</div>
+ <div class="bd" onclick="this.parentNode.classList.toggle('open')"><div class="ti">${r[3]}</div><div style="margin-top:4px"><span class="tag">${r[4]}</span>${bt}</div>
+ ${r[5]&&r[5]!=="—"?`<div class="tr">🚗 ${r[5]}</div>`:""}${r[6]?`<div class="more">详情 ▾</div><div class="nt">${r[6]}</div>`:""}</div>
+ <button class="chk ${done[i]?"on":""}" onclick="tog(${i})">${done[i]?"✓":""}</button></div>`}).join("");
+}
+function tog(i){done[i]=!done[i];SS("shiba_done",done);renderDays();renderHome()}
+
+let ft="全部",fdt="全部日期";
 function renderFood(){
- const types=["全部","美食","景点","体验","购物"],dates=["全部",...new Set(FOOD.map(f=>f[0]))];
- document.getElementById("ff").innerHTML=types.map(t=>`<button class="${t===ft?"on":""}" onclick="ft='${t}';renderFood()">${t}</button>`).join("")+`<span style="width:8px"></span>`+dates.map(t=>`<button class="${t===fd?"on":""}" onclick="fd='${t}';renderFood()">${t==="全部"?"全部日期":t}</button>`).join("");
+ const types=["全部","美食","景点","体验","购物"],dates=["全部日期",...new Set(FOOD.map(f=>f[0]))];
+ document.getElementById("ff").innerHTML=types.map(t=>`<button class="${t===ft?"on":""}" onclick="ft='${t}';renderFood()">${t}</button>`).join("");
+ document.getElementById("fd").innerHTML=dates.map(t=>`<button class="${t===fdt?"on":""}" onclick="fdt='${t}';renderFood()">${t}</button>`).join("");
  const q=document.getElementById("q").value.trim();
- const L=FOOD.filter(f=>(ft==="全部"||f[1]===ft)&&(fd==="全部"||f[0]===fd)&&(!q||f.join(" ").includes(q)));
- const cl={美食:"food",景点:"spot",体验:"night",购物:"shop"};
- document.getElementById("foodlist").innerHTML=L.map(f=>{const nm=clean(f[2]);return `<div class="card ft">
- <div class="row"><span><span class="tag t-${cl[f[1]]}">${f[1]}</span><span class="tag">${f[0]}</span></span>
+ const L=FOOD.filter(f=>(ft==="全部"||f[1]===ft)&&(fdt==="全部日期"||f[0]===fdt)&&(!q||f.join(" ").includes(q)));
+ document.getElementById("foodlist").innerHTML=L.map(f=>{const nm=clean(f[2]);return `<div class="card fc">
+ <div class="wrow"><span><span class="tag">${f[1]}</span><span class="tag">${f[0]}</span></span>
  ${f[4]>0?`<span class="price">¥${f[4]}${f[1]==="美食"?"/人":""}</span>`:`<span class="free">${f[1]==="美食"||f[1]==="购物"?"到店为准":"免费"}</span>`}</div>
  <h3>${f[2]}</h3>
  <div class="kv"><span>${f[1]==="美食"?"必点":"看点"}：</span>${f[3]}</div>
  <div class="kv"><span>时间：</span>${f[5]}</div>
  <div class="kv"><span>建议：</span>${f[6]}</div>
  <div class="kv"><span>位置：</span>${f[7]}</div>
- <div class="btns"><a href="${amap(nm)}" target="_blank">📍 高德导航</a><a href="https://www.dianping.com/search/keyword/0/0_${encodeURIComponent(nm)}" target="_blank">⭐ 大众点评</a></div></div>`}).join("")||`<div class="card">没有找到结果</div>`;
+ <div class="fbtns"><a href="${amap(nm)}" target="_blank">📍 高德导航</a><a href="https://www.dianping.com/search/keyword/0/0_${encodeURIComponent(nm)}" target="_blank">⭐ 大众点评</a></div></div>`}).join("")||`<div class="card" style="text-align:center">🐾 没有找到结果</div>`;
 }
 document.getElementById("q").addEventListener("input",renderFood);
 
-function paxTable(){return `<table><tr><th>乘客</th><th>舱位</th><th>E-ticket No.</th></tr>${PAX.map(p=>`<tr><td>${p[0]}</td><td>经济舱</td><td>${p[1]}</td></tr>`).join("")}</table>`}
-function railCard(t,from,to,date,tm,gate,seat,note){return `<div class="tk rl"><div class="fr"><div><small>${date}</small><div class="big" style="font-size:18px">${from}</div><small>${tm.split("→")[0]}开</small></div>
-<div class="ln">🚄<br><b>${t}</b></div><div style="text-align:right"><small>&nbsp;</small><div class="big" style="font-size:18px">${to}</div><small>${tm.split("→")[1]}到</small></div></div>
-<div class="grid"><div>验票口<b>${gate}</b></div><div style="grid-column:span 2">座位<b>${seat}</b></div></div><div class="nb">${note}</div></div>`}
-function renderTickets(){
- const RS=["带好护照（刷护照/取票进站）","提前到站，过安检","按验票口进站","按座位号找车厢和座位","回程注意时间，不要错过车"];
- const KS=["下载 MyborderPass / Autogate App","找航班柜台（kaunter）→ Self check-in","Print boarding pass（Booking Number：PCHHXP）","选全部人的名字","Print Baggage Tag（Booking Number：PCHHXP）","按全部的 baggage 数量","去 Self baggage drop 扫描行李（make sure no battery）","进去 check hand carry","Scan passport"];
+function pax(){return `<table><tr><th>乘客</th><th>E-ticket No.</th></tr>${PAX.map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td></tr>`).join("")}</table>`}
+function rail(no,a,b,date,t1,t2,gate,seat,note){return `<div class="tk rail"><div class="fr"><div><small>${date}</small><div class="big" style="font-size:18px">${a}</div><small>${t1} 开</small></div>
+<div class="mid">🚄<b>${no}</b><div class="ln"></div></div><div style="text-align:right"><small>&nbsp;</small><div class="big" style="font-size:18px">${b}</div><small>${t2} 到</small></div></div>
+<div class="g3"><div>验票口<b>${gate}</b></div><div style="grid-column:span 2">座位<b>${seat}</b></div></div><div class="nb">${note}</div></div>`}
+function renderTrip(){
+ const KS=["下载 Autogate App","找航班柜台（kaunter）→ Self check-in","Print boarding pass（PCHHXP）","选全部人的名字","Print Baggage Tag（PCHHXP）","按全部的 baggage 数量","Self baggage drop 扫描行李（没有电池）","进去 check hand carry","Scan passport"];
  document.getElementById("tickets").innerHTML=`
-<div class="sec">✈️ 去程航班 · 12 Dec（六）</div>
-<div class="tk fl"><div class="fr"><div><small>Kuala Lumpur</small><div class="big">KUL</div><small>KLIA T1 · 17:15</small></div>
-<div class="ln">✈️<br><b>CZ8348</b><br>中国南方航空</div><div style="text-align:right"><small>Guangzhou</small><div class="big">CAN</div><small>白云 T2 · 21:25</small></div></div>
-<div class="grid"><div>座位<b>31ABCH</b></div><div>订位号<b>PCHHXP</b></div><div>出票<b>11/12 2pm</b></div></div></div>
+<div class="sec" id="s-flight">机票 Flight</div>
+<div class="tk"><div class="fr"><div><small>Kuala Lumpur</small><div class="big">KUL</div><small>KLIA T1 · 17:15</small></div>
+<div class="mid">✈️<b>CZ8348</b><div class="ln"></div>12 Dec 去程</div><div style="text-align:right"><small>Guangzhou</small><div class="big">CAN</div><small>白云 T2 · 21:25</small></div></div>
+<div class="g3"><div>座位<b>31ABCH</b></div><div>订位号<b>PCHHXP</b></div><div>出票<b>11/12 2pm</b></div></div></div>
+<div class="tk"><div class="fr"><div><small>Guangzhou</small><div class="big">CAN</div><small>白云 T2 · 08:15</small></div>
+<div class="mid">✈️<b>CZ349</b><div class="ln"></div>20 Dec 回程</div><div style="text-align:right"><small>Kuala Lumpur</small><div class="big">KUL</div><small>KLIA · 12:20</small></div></div>
+<div class="g3"><div>座位<b>57ABCD</b></div><div>订位号<b>PCHHXP</b></div><div>出票<b>18/12 12:00</b></div></div>
+<div class="nb">🐾 04:30–05:00 从酒店出发，前一晚预约网约车</div></div>
 <div class="card"><div class="kv"><span>Booking No.：</span>1359048818208344<button class="copy" onclick="cp('1359048818208344')">复制</button></div>
-<div class="kv"><span>Airline Booking Ref：</span><b>PCHHXP</b><button class="copy" onclick="cp('PCHHXP')">复制</button></div><div style="margin-top:8px">${paxTable()}</div></div>
-<div class="card"><b>🧳 行李额度（每人）</b><table style="margin-top:6px"><tr><th>类型</th><th>额度</th><th>尺寸</th></tr>
-<tr><td>Personal item</td><td>1件</td><td>小包（背的）</td></tr><tr><td>Carry-on</td><td>1×8kg</td><td>55×40×20cm</td></tr><tr><td>Checked</td><td>1×23kg</td><td>长+宽+高≤158cm</td></tr></table>
-<div class="note" style="margin:8px 0 0">⚠️ 托运不能放电池/充电宝；部分航段无法加购行李额，需直接联系航空公司。</div></div>
-<details class="card"><summary>✅ KLIA T1 自助值机步骤</summary><div class="kv"><a href="http://xhslink.com/o/1AzuxFPXS2s" target="_blank">📕 小红书教程</a></div>
+<div class="kv"><span>订位号：</span><b>PCHHXP</b><button class="copy" onclick="cp('PCHHXP')">复制</button></div><div style="margin-top:8px">${pax()}</div></div>
+<div class="card"><b>🧳 行李额度（每人）</b><table style="margin-top:6px"><tr><td>Personal item</td><td>1件小包</td></tr><tr><td>Carry-on</td><td>1×8kg · 55×40×20cm</td></tr><tr><td>Checked</td><td>1×23kg · 长宽高≤158cm</td></tr></table>
+<div class="note">⚠️ 托运不能放电池/充电宝</div></div>
+<details class="card"><summary>KLIA T1 自助值机步骤</summary><div class="kv"><a href="http://xhslink.com/o/1AzuxFPXS2s" target="_blank" style="color:var(--brown2)">📕 小红书教程</a></div>
 <ol class="steps">${KS.map((s,i)=>`<li><span>${s}</span><button class="chk ${klia[i]?"on":""}" onclick="kt(${i})">${klia[i]?"✓":""}</button></li>`).join("")}</ol></details>
 
-<div class="sec">✈️ 回程航班 · 20 Dec（日）</div>
-<div class="tk fl"><div class="fr"><div><small>Guangzhou</small><div class="big">CAN</div><small>白云 T2 · 08:15</small></div>
-<div class="ln">✈️<br><b>CZ349</b><br>中国南方航空</div><div style="text-align:right"><small>Kuala Lumpur</small><div class="big">KUL</div><small>KLIA · 12:20</small></div></div>
-<div class="grid"><div>座位<b>57ABCD</b></div><div>订位号<b>PCHHXP</b></div><div>出票<b>18/12 12:00</b></div></div>
-<div class="nb">💡 04:30–05:00 从酒店出发（前一晚预约网约车），约05:30到机场</div></div>
-<div class="card">${paxTable()}</div>
+<div class="sec" id="s-rail">高铁 Train</div>
+${rail("C7125","广州站","佛山站","15 Dec 去程","08:32","08:51","2号门","017 ABCD","08:15前到广州站；酒店滴滴约¥20")}
+${rail("G5694","佛山站","广州站","15 Dec 回程","21:25","21:44","3A","004 ABCD","最晚20:15离开千灯湖")}
+${rail("C7627","广州南站","顺德","17 Dec 去程","09:29","09:40","3号门/A3","009A 008F 008C 009C","09:00前到广州南站")}
+${rail("C7706","顺德","广州","17 Dec 回程","20:55","21:06","B口","012 ACDF","20:35前到站")}
 
-<div class="sec">🚄 高铁 · 15 Dec 佛山</div>
-${railCard("C7125","广州站","佛山站","15 Dec（二）","08:32→08:51","2号门","017 ABCD","08:15前到广州站；07:45酒店坐滴滴约¥20")}
-${railCard("G5694","佛山站","广州站","15 Dec（二）","21:25→21:44","3A","004 ABCD","最晚20:15离开千灯湖，21:05前到站")}
-<div class="sec">🚄 高铁 · 17 Dec 顺德</div>
-${railCard("C7627","广州南站","顺德","17 Dec（四）","09:29→09:40","3号门/A3","009A、008F、008C、009C","09:00前到广州南站；08:30酒店坐滴滴约¥30")}
-${railCard("C7706","顺德","广州","17 Dec（四）","20:55→21:06","B口","012 ACDF","晚餐19:30吃完打滴滴，20:35前到站")}
-<details class="card"><summary>✅ 乘车提醒</summary><ol class="steps">${RS.map((s,i)=>`<li><span>${s}</span><button class="chk ${rail[i]?"on":""}" onclick="rt(${i})">${rail[i]?"✓":""}</button></li>`).join("")}</ol></details>
-
-<div class="sec">🏨 酒店 · 12–20 Dec（8晚）</div>
-<div class="card"><h3 style="font-size:16px;color:var(--navy)">广州北京路步行街东山口地铁站亚朵酒店</h3>
+<div class="sec" id="s-hotel">酒店 Hotel</div>
+<div class="card"><h3 style="font-size:16px;line-height:1.4">广州北京路步行街东山口地铁站亚朵酒店</h3>
 <div class="kv"><span>地址：</span>越秀区东华南路163号</div>
-<div class="kv"><span>电话：</span><a href="tel:+862083806868">+86-20-83806868</a> / <a href="tel:+8617513579326">+86-17513579326</a></div>
-<div class="kv"><span>地铁：</span>东山口站（1号线/6号线），步行约900米</div>
-<div class="kv"><span>入住：</span>12/12（六）15:00后　<span>退房：</span>12/20（日）12:00前</div>
+<div class="kv"><span>电话：</span><a href="tel:+862083806868" style="color:var(--brown)">+86-20-83806868</a></div>
+<div class="kv"><span>地铁：</span>东山口站（1/6号线），步行约900米</div>
+<div class="kv"><span>入住：</span>12/12 15:00后　<span>退房：</span>12/20 12:00前</div>
 <div class="kv"><span>确认编号：</span><b>4401073_1000597077175</b><button class="copy" onclick="cp('4401073_1000597077175')">复制</button></div>
-<div class="kv"><span>订单编号：</span>1359048051272882（Trip.com）</div>
-<div class="kv"><span>PIN 码：</span><b class="pin" onclick="this.classList.toggle('show')">2335</b> <span style="font-size:11px">（点一下显示，请勿透露）</span></div>
-<div class="kv"><span>房型：</span>行政双床房，2张双人床，最多4位成人；无早餐</div>
-<div class="kv"><span>附送：</span>深夜粥自助宵夜（每日2份）</div>
-<div class="kv"><span>已付：</span>RM 2,675.45（含增值税 RM 151.21）</div>
-<div class="kv"><span>取消：</span>12/12 12:00前免费取消，之后不可退款</div>
-<div class="btns"><a href="${amap("亚朵酒店 东华南路163号")}" target="_blank">📍 导航回酒店</a><a href="tel:0384081076">📞 Trip.com 客服</a></div>
-<div class="kv" style="font-size:12px"><span>Trip.com 客服：</span>马来西亚 03 8408 1076｜国际 +60 3 4065 2708（24/7）</div></div>`;
-}
-function kt(i){klia[i]=!klia[i];SS("gfs_klia",klia);renderTickets()}
-function rt(i){rail[i]=!rail[i];SS("gfs_rail",rail);renderTickets()}
+<div class="kv"><span>PIN 码：</span><b class="pin" onclick="this.classList.toggle('show')">2335</b> <span style="font-size:11px">（点一下显示）</span></div>
+<div class="kv"><span>房型：</span>行政双床房 · 无早餐 · 送深夜粥（每日2份）</div>
+<div class="kv"><span>取消：</span>12/12 12:00后不可退款</div>
+<div class="fbtns"><a href="${amap("亚朵酒店 东华南路163号")}" target="_blank">📍 导航回酒店</a><a href="tel:0384081076">📞 Trip.com 客服</a></div></div>
 
-function renderLists(){
- document.getElementById("lists").innerHTML=`
-<div class="sec">✅ 出发前检查清单</div>
+<div class="sec" id="s-check">出发前检查清单</div>
 <div class="card">${CHECK.map((c,i)=>`<div class="check ${cks[i]?"done":""}"><button class="chk ${cks[i]?"on":""}" onclick="ck(${i})">${cks[i]?"✓":""}</button><div class="ct">${c[0]}<small>${c[1]}</small></div></div>`).join("")}</div>
-<div class="sec">🚇 12/12 白云机场 → 酒店：地铁 vs 滴滴</div>
-<div class="card"><table><tr><th></th><th>地铁</th><th>滴滴</th></tr>
-<tr><td><b>价钱</b></td><td>约¥8/人，4人约¥32</td><td>¥80–120/车</td></tr>
-<tr><td><b>时间</b></td><td>约55–65分钟＋转站＋步行900米</td><td>约40–60分钟，到门口</td></tr>
-<tr><td><b>行李</b></td><td>转站和走路较累</td><td>选6座/大车型</td></tr>
-<tr><td><b>末班</b></td><td>机场北往体育西路 23:15</td><td>不受限制（23:00后或加价）</td></tr>
-<tr><td><b>建议</b></td><td>22:45前能进站</td><td>行李多/晚过22:45</td></tr></table></div>
-<details class="card"><summary>🚇 地铁路线：3号线 → 体育西路转1号线</summary><ol class="steps" style="margin-top:6px">
-<li><span>T2到达大厅跟 Metro 指示牌走到<b>机场北站</b>（不用坐摆渡车）</span></li>
-<li><span><b>3号线北延段</b>往【体育西路】，坐到终点体育西路（约14站）</span></li>
-<li><span>站内换乘（不出闸），跟【1号线】指示牌走</span></li>
-<li><span><b>1号线</b>往【西塱】：体育西路 → 杨箕 → <b>东山口</b>（2站）</span></li>
-<li><span>出站步行约900米到东华南路163号</span></li></ol>
-<div class="note" style="margin:8px 0 0">备选：3号线坐到燕塘转6号线往浔峰岗，5站到东山口。付款：支付宝/微信开通【广州地铁乘车码】。</div></details>
-<details class="card"><summary>🚇 17/12 东山口 → 广州南站（地铁备选）</summary><ol class="steps" style="margin-top:6px">
-<li><span>酒店步行约900米到<b>东山口站</b></span></li>
-<li><span><b>1号线</b>往【西塱】坐2站到<b>公园前</b></span></li>
-<li><span>站内换乘<b>2号线</b>往【广州南站】坐12站到终点</span></li></ol>
-<div class="note" style="margin:8px 0 0">约¥6/人，车上约47分钟，全程约1小时以上；滴滴约30分钟、约¥30/车（推荐）。</div></details>
-<div class="sec">🚕 交通安排</div>
-${TRANS.map(t=>`<div class="card"><div class="row"><b style="font-size:14px">${t[0]}</b><span class="tag t-trans">${t[2]}</span></div>
-<div class="kv"><span>方式：</span>${t[1]}</div><div class="kv"><span>注意：</span>${t[3]}</div><div class="kv"><span>备用：</span>${t[4]}</div></div>`).join("")}
-<div class="sec">📋 9天行程总览</div>
-<div class="card ov"><table>${OVERVIEW.map(o=>`<tr><td>${o[0]}<br><span style="font-weight:400;color:var(--muted)">${o[2]}</span></td><td><b>${o[3]}</b><br>${o[5]}</td></tr>`).join("")}</table></div>
-<div class="note">• 12/12 21:25 抵达后保留宵夜时间；第一晚不安排正式景点。<br>• 佛山与顺德之间安排一天广州行程，避免连续两天赶车。<br>• 12/19 以购物和整理行李为主，方便 12/20 早班机。</div>
-<div style="text-align:center;margin:14px 0"><button class="copy" style="padding:8px 14px" onclick="if(confirm('清除所有打勾记录？')){localStorage.clear();location.reload()}">清除所有打勾记录</button></div>`;
-}
-function ck(i){cks[i]=!cks[i];SS("gfs_ck",cks);renderLists()}
 
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
- document.querySelectorAll("nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById("p-"+b.dataset.p).classList.add("active");scrollTo(0,0)});
-renderDays();renderFood();renderTickets();renderLists();
+<div class="sec">交通安排</div>
+${TRANS.map(t=>`<div class="card"><div class="wrow"><b style="font-size:14px">${t[0]}</b><span class="tag">${t[2]}</span></div><div class="kv"><span>方式：</span>${t[1]}</div><div class="kv"><span>注意：</span>${t[3]}</div></div>`).join("")}
+<details class="card"><summary>🚇 机场 → 酒店 地铁路线</summary><ol class="steps">
+<li><span>T2 到达大厅跟 Metro 指示牌走到<b>机场北站</b></span></li>
+<li><span><b>3号线北延段</b>往体育西路，坐到终点</span></li>
+<li><span>站内换乘<b>1号线</b>往西塱，2站到<b>东山口</b></span></li>
+<li><span>出站步行约900米到东华南路163号</span></li></ol></details>
+<details class="card"><summary>🚇 酒店 → 广州南站 地铁路线</summary><ol class="steps">
+<li><span>步行约900米到<b>东山口站</b></span></li>
+<li><span><b>1号线</b>往西塱，2站到<b>公园前</b></span></li>
+<li><span>站内换乘<b>2号线</b>往广州南站，坐到终点</span></li></ol></details>
+<div style="text-align:center;margin:18px 0 6px"><button class="copy" style="padding:6px 14px" onclick="if(confirm('清除所有打勾记录？')){localStorage.clear();location.reload()}">清除所有打勾记录</button></div>
+<div style="text-align:center"><img src="logo.png" alt="" style="width:70px;opacity:.9"><div style="font-size:11px;color:var(--muted)">一路平安 · Have a nice trip</div></div>`;
+}
+function kt(i){klia[i]=!klia[i];SS("shiba_klia",klia);renderTrip()}
+function ck(i){cks[i]=!cks[i];SS("shiba_ck",cks);renderTrip();renderHome();jump('s-check',false)}
+
+function go(p){
+ document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.p===p));
+ document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id==="p-"+p));
+ if(p==="plan")renderDays();
+ scrollTo(0,0);
+}
+function goToday(){go('plan')}
+function jump(id,smooth=true){setTimeout(()=>{const e=document.getElementById(id);if(e)e.scrollIntoView({behavior:smooth?"smooth":"auto",block:"start"})},60)}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.p));
+renderHome();renderDays();renderFood();renderTrip();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}
 </script>
-  <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}</script>
 </body>
 </html>
