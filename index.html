@@ -7,6 +7,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="广佛顺之旅">
 <meta name="theme-color" content="#17365D">
+  <link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>广州·佛山·顺德 9天8夜</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -392,5 +395,6 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
  document.getElementById("p-"+b.dataset.p).classList.add("active");scrollTo(0,0)});
 renderDays();renderFood();renderTickets();renderLists();
 </script>
+  if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}
 </body>
 </html>
