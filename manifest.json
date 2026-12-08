@@ -1,6 +1,6 @@
 {
-  "name": "广佛顺之旅",
-  "short_name": "广佛顺之旅",
+  "name": "广佛顺之旅·ShibaGo",
+  "short_name": "ShibaGo",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
