@@ -395,6 +395,6 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
  document.getElementById("p-"+b.dataset.p).classList.add("active");scrollTo(0,0)});
 renderDays();renderFood();renderTickets();renderLists();
 </script>
-  if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}
+  <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}</script>
 </body>
 </html>
