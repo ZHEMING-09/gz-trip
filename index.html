@@ -199,6 +199,27 @@ details.card summary::after{content:"＋";float:right;color:var(--muted)}details
 .empty{text-align:center;padding:18px 10px;color:var(--muted);font-size:13px}
 .empty img{width:120px;display:block;margin:0 auto 6px}
 .ptitle img{object-fit:contain}
+.aibtn{position:fixed;right:16px;bottom:calc(94px + env(safe-area-inset-bottom));width:62px;height:62px;border-radius:50%;background:var(--white);border:2px solid var(--brown);box-shadow:0 6px 16px rgba(90,52,24,.25);z-index:25;padding:0;overflow:visible}
+.aibtn img{width:56px;height:56px;object-fit:contain;display:block;margin:1px auto 0}
+.aibtn span{position:absolute;top:-8px;left:-10px;background:var(--brown);color:var(--cream);font-size:10px;padding:2px 7px;border-radius:10px;font-weight:800;white-space:nowrap}
+.ai{position:fixed;inset:0;background:var(--cream);z-index:40;display:none;flex-direction:column}
+.ai.open{display:flex}
+.aih{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 14px 10px;background:var(--brown);color:var(--cream)}
+.aih img{width:46px;height:46px;object-fit:contain}.aih div{flex:1}.aih b{display:block;font-size:16px}.aih small{font-size:11px;opacity:.8}
+.aih button{background:none;border:none;color:var(--cream);font-size:30px;line-height:1;padding:0 6px;font-family:inherit}
+.aim{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
+.msg{max-width:88%;padding:10px 12px;border-radius:16px;font-size:13.5px;line-height:1.65;word-break:break-word}
+.msg.u{align-self:flex-end;background:var(--brown);color:var(--cream);border-bottom-right-radius:4px}
+.msg.b{align-self:flex-start;background:var(--white);box-shadow:0 2px 6px rgba(90,52,24,.06);border-bottom-left-radius:4px}
+.msg.b small{color:var(--muted);font-size:12px}
+.msg .it2{border-top:1px dashed var(--line);padding-top:6px;margin-top:6px}
+.msg .it2:first-child{border:none;padding-top:0;margin-top:0}
+.msg a.go{display:inline-block;margin-top:6px;background:var(--cream);color:var(--brown);border-radius:12px;padding:3px 10px;font-size:12px;font-weight:800;text-decoration:none}
+.aiq{display:flex;gap:6px;overflow-x:auto;padding:6px 12px;scrollbar-width:none}.aiq::-webkit-scrollbar{display:none}
+.aiq button{flex:0 0 auto;border:1.5px solid var(--brown);background:var(--white);color:var(--brown);border-radius:16px;padding:5px 11px;font-size:12px;font-weight:700;font-family:inherit}
+.aif{display:flex;gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
+.aif input{flex:1;min-width:0;border:none;border-radius:20px;padding:11px 14px;font-size:16px;background:var(--white);color:var(--brown);font-family:inherit;outline:none;box-shadow:0 2px 6px rgba(90,52,24,.06)}
+.aif button{border:none;background:var(--brown);color:var(--cream);border-radius:20px;padding:0 16px;font-weight:800;font-size:14px;font-family:inherit}
 nav{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));background:var(--white);display:flex;border-radius:26px;box-shadow:0 6px 20px rgba(90,52,24,.15);z-index:20;padding:6px 4px}
 nav button{flex:1;border:none;background:none;padding:6px 0 4px;font-size:11px;color:#B9A896;font-family:inherit;font-weight:700}
 nav button svg{display:block;margin:0 auto 2px}
@@ -342,6 +363,13 @@ nav button.on{color:var(--brown)}
 </section>
 </main>
 
+<button class="aibtn" type="button" onclick="aiOpen()" aria-label="行程助手"><span>问我</span><img src="shiba-happy.png" alt=""></button>
+<div class="ai" id="ai">
+ <div class="aih"><img src="shiba-map.png" alt=""><div><b>ShibaGo 行程助手</b><small>离线可用 · 只回答这次行程的资料</small></div><button type="button" onclick="aiClose()" aria-label="关闭">×</button></div>
+ <div class="aim" id="aiMsgs"></div>
+ <div class="aiq" id="aiQuick"></div>
+ <form class="aif" onsubmit="aiSend(event)"><input id="aiIn" placeholder="例如：15号高铁几点？" autocomplete="off" enterkeyhint="send"><button type="submit">发送</button></form>
+</div>
 <nav>
  <button class="on" data-p="home"><svg class="s"><use href="#i-home"/></svg>首页</button>
  <button data-p="plan"><svg class="s"><use href="#i-cal"/></svg>行程</button>
@@ -867,6 +895,155 @@ function mapShow(){
  document.getElementById("mPop").classList.add("hide");
  requestAnimationFrame(()=>{mapFit();mapDraw()});
 }
+
+/* ===== 行程助手（离线） ===== */
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const CNUM={"一":1,"二":2,"三":3,"四":4,"五":5,"六":6,"七":7,"八":8,"九":9};
+function bjDate(off){return new Date(Date.now()+8*36e5+(off||0)*864e5).toISOString().slice(0,10)}
+function dayLabel(d){return `12/${d}（周${OVERVIEW[DAYS.indexOf(d)][1]}）`}
+function aiDay(q){
+ q=q.replace(/\d+\s*号(门|线|口)/g,"").replace(/rm\s*\d+|\d+\s*(块|元|rm|马币|令吉)/ig,"");
+ let m=q.match(/12\s*[\/\-月\.]\s*(\d{1,2})/)||q.match(/(\d{1,2})\s*[号日]/);
+ if(m){const d=String(+m[1]);return DAYS.includes(d)?{d}:{out:true,label:m[0]}}
+ m=q.match(/第\s*([一二三四五六七八九\d])\s*天/)||q.match(/day\s*(\d)/i);
+ if(m){const n=CNUM[m[1]]||+m[1];return DAYS[n-1]?{d:DAYS[n-1]}:{out:true,label:m[0]}}
+ const rel=[["大后天",3],["后天",2],["明天",1],["明早",1],["明晚",1],["今天",0],["今晚",0],["今早",0],["昨天",-1]].find(x=>q.includes(x[0]));
+ if(rel){const s=bjDate(rel[1]),d=s.startsWith("2026-12-")?s.slice(8):"";return DAYS.includes(d)?{d,rel:rel[0]}:{out:true,label:rel[0]}}
+ return null;
+}
+function todayDay(){const s=bjDate(0),d=s.startsWith("2026-12-")?s.slice(8):"";return DAYS.includes(d)?d:null}
+function aiItem(r,full){return `<div class="it2"><b>${r[1]}${r[2]?"–"+r[2]:""}</b>　${esc(r[3])}${r[5]&&r[5]!=="—"?`<br><small>交通：${esc(r[5])}</small>`:""}${full&&r[6]?`<br><small>${esc(r[6])}</small>`:""}</div>`}
+function aiPlan(d){const o=OVERVIEW[DAYS.indexOf(d)];
+ return `<b>${dayLabel(d)}｜${o[2]}｜${o[3]}</b>`+S.filter(r=>r[0]===d).map(r=>aiItem(r,false)).join("")+`<div class="it2"><small>想看某一项的详情，直接问店名或景点名。</small></div>`}
+function aiNow(){
+ const n=new Date(),it=S.map(r=>({a:T(r[0],r[1]),b:r[2]?T(r[0],r[2]):null,r}));
+ const now=it.find(x=>x.a<=n&&x.b&&n<x.b),nx=it.filter(x=>x.a>n).slice(0,3);
+ if(!now&&!nx.length)return "行程已经全部结束了，欢迎回家。";
+ let h="";
+ if(now)h+=`<b>正在进行</b>`+aiItem(now.r,true);
+ if(nx.length)h+=`<div style="margin-top:8px"><b>接下来</b>（${dur(nx[0].a-n)}后开始）</div>`+nx.map((x,i)=>aiItem(x.r,i===0).replace("<b>",`<b>12/${x.r[0]} `)).join("");
+ return h;
+}
+const RAILS=[
+ ["15","去程","C7125","广州站 → 佛山站","08:32 开 → 08:51 到","2号门","017 ABCD","08:15前到广州站；07:45从酒店坐滴滴，约¥20"],
+ ["15","回程","G5694","佛山站 → 广州站","21:25 开 → 21:44 到","3A","004 ABCD","最晚20:15离开千灯湖，21:05前到佛山站"],
+ ["17","去程","C7627","广州南站 → 顺德","09:29 开 → 09:40 到","3号门/A3","009A、008F、008C、009C","09:00前到广州南站；08:30从酒店坐滴滴，约¥30"],
+ ["17","回程","C7706","顺德 → 广州南站","20:55 开 → 21:06 到","B口","012 ACDF","晚餐19:30吃完打滴滴，20:35前到站"]];
+function aiRail(q,d){
+ let L=RAILS;
+ const no=(q.match(/[CG]\d{3,4}/i)||[""])[0].toUpperCase();
+ if(no)L=L.filter(r=>r[2]===no);
+ else{if(d)L=L.filter(r=>r[0]===d);else if(/佛山/.test(q))L=L.filter(r=>r[0]==="15");else if(/顺德/.test(q))L=L.filter(r=>r[0]==="17");
+  if(/去程|出发|过去/.test(q))L=L.filter(r=>r[1]==="去程");else if(/回程|回来|回去|回广州/.test(q))L=L.filter(r=>r[1]==="回程")}
+ if(!L.length)return d?`${dayLabel(d)}没有搭高铁。高铁只在 15号（佛山）和 17号（顺德）。`:"没有找到这班车。我们的高铁是 C7125、G5694（15号）和 C7627、C7706（17号）。";
+ return L.map(r=>`<div class="it2"><b>${r[2]}｜12/${r[0]} ${r[1]}</b><br>${r[3]}<br>${r[4]}<br>验票口：<b>${r[5]}</b>｜座位：<b>${r[6]}</b><br><small>${r[7]}</small></div>`).join("");
+}
+function aiFlight(q,d){
+ const out=`<div class="it2"><b>去程 CZ8348｜12/12（周六）</b><br>KLIA T1 17:15 → 广州白云 T2 21:25<br>座位：<b>31ABCH</b>｜订位号：<b>PCHHXP</b><br><small>Boarding Pass 11/12 14:00 出票；KLIA T1 用 Autogate App 自助值机</small></div>`;
+ const ret=`<div class="it2"><b>回程 CZ349｜12/20（周日）</b><br>广州白云 T2 08:15 → KLIA 12:20<br>座位：<b>57ABCD</b>｜订位号：<b>PCHHXP</b><br><small>Boarding Pass 18/12 12:00 出票；04:30–05:00 从酒店出发，前一晚预约网约车</small></div>`;
+ if(d==="12"||/去程|出发|过去/.test(q))return out;
+ if(d==="20"||/回程|回来|回家|回去/.test(q))return ret;
+ return out+ret;
+}
+function aiHotel(q){
+ return `<div class="it2"><b>广州北京路步行街东山口地铁站亚朵酒店</b><br>地址：越秀区东华南路163号<br>电话：<a class="go" href="tel:+862083806868">+86-20-83806868</a><br>地铁：东山口站（1/6号线），步行约900米<br>入住：12/12 15:00后｜退房：12/20 12:00前<br>确认编号：4401073_1000597077175<br>PIN 码：<b>2335</b><br>房型：行政双床房 · 无早餐 · 送深夜粥（每日2份）<br><a class="go" href="javascript:void(0)" onclick="nav('广州北京路步行街东山口地铁站亚朵酒店','广州')">导航回酒店</a></div>`;
+}
+function aiBag(){return `<b>行李额度（每人）</b><div class="it2">Personal item：1件小包<br>手提：1 × 8kg（55×40×20cm）<br>托运：1 × 23kg（长＋宽＋高 ≤ 158cm）<br><small>托运行李不能放电池 / 充电宝，要放手提。</small></div>`}
+function aiRoute(q){
+ const ap=`<div class="it2"><b>白云机场 T2 → 酒店（地铁约¥8/人）</b><br>1. T2 到达大厅跟 Metro 指示牌走到机场北站<br>2. 3号线北延段往体育西路，坐到终点<br>3. 站内换乘 1号线往西塱，2站到东山口<br>4. 出站步行约900米到东华南路163号<br><small>地铁末班约23:15，22:45前进不了站就直接叫滴滴（¥80–120）</small></div>`;
+ const gs=`<div class="it2"><b>酒店 → 广州南站（地铁约¥6/人）</b><br>1. 步行约900米到东山口站<br>2. 1号线往西塱，2站到公园前<br>3. 站内换乘 2号线往广州南站，坐到终点<br><small>推荐滴滴：约30分钟，约¥30/车</small></div>`;
+ const back=`<div class="it2"><b>酒店 → 白云机场 T2（12/20）</b><br>预约网约车，04:30–05:00 出发，目的地输入「白云机场 T2 航站楼」</div>`;
+ if(/南站/.test(q))return gs;
+ if(/去机场|回机场/.test(q))return back;
+ if(/机场|白云/.test(q))return ap;
+ return ap+gs;
+}
+function aiRem(){
+ const n=new Date(),act=REM.filter(x=>x.a<=n&&n<x.b),up=REM.filter(x=>x.a>n).slice(0,4),left=CHECK.filter((c,i)=>!cks[i]);
+ let h="";
+ if(act.length)h+=`<b>现在要注意</b>`+act.map(x=>`<div class="it2">${esc(x.t)}</div>`).join("");
+ if(up.length)h+=`<div style="margin-top:6px"><b>接下来的提醒</b></div>`+up.map(x=>`<div class="it2">${esc(x.t)}<br><small>${fmt(x.a)}</small></div>`).join("");
+ if(left.length)h+=`<div style="margin-top:6px"><b>检查清单还没完成 ${left.length} 项</b></div>`+left.slice(0,5).map(c=>`<div class="it2">${esc(c[0])}<br><small>${esc(c[1])}</small></div>`).join("");
+ return h||"目前没有需要特别注意的事项。";
+}
+function aiWx(dd){
+ let d=dd&&dd.d;if(!d)d=todayDay();
+ const city=d?DAYCITY[d]:"广州",w=WX[city];
+ if(!w||!w.daily)return "我还没有天气资料。请连上网络，在首页点一下「实时天气」，之后就可以问我。";
+ const date=d?"2026-12-"+d:bjDate(0),j=w.daily.time.indexOf(date);
+ if(j<0)return `${d?dayLabel(d):"今天"}（${city}）还没进入天气预报范围，预报最多提前约16天。`;
+ const[tx]=wcode(w.daily.weather_code[j]),mn=w.daily.temperature_2m_min[j],mx=w.daily.temperature_2m_max[j],rp=w.daily.precipitation_probability_max[j]??0,t=[];
+ if(rp>=50)t.push("降雨概率高，记得带伞");else if(rp>=30)t.push("可能有雨，带把折叠伞");
+ if(mn<=12)t.push("早晚偏冷，带件外套");else if(mn<=16)t.push("早晚有点凉，可带薄外套");
+ if(mx>=28)t.push("白天较热，多喝水");
+ return `<b>${d?dayLabel(d):"今天"}｜${city}</b><div class="it2">${tx}，${Math.round(mn)}° – ${Math.round(mx)}°，降雨概率 ${rp}%${t.length?"<br>"+t.join("；"):""}<br><small>资料更新于 ${fmt(new Date(WX._t))}</small></div>`;
+}
+function aiFx(q){
+ const r=rate(),m=q.replace(/,/g,"").match(/(\d+(\.\d+)?)/);
+ const note=FX.r?`<br><small>汇率更新于 ${fmt(new Date(FX.t))}</small>`:"<br><small>还没联网取得汇率，这是参考值 RM1 = ¥1.60</small>";
+ if(!m)return `目前汇率：RM1 = ¥${r.toFixed(4)}，¥1 = RM${(1/r).toFixed(4)}${note}`;
+ const v=+m[1],fromMYR=/(rm|马币|令吉|ringgit|myr)\s*\d|\d+(\.\d+)?\s*(rm|马币|令吉|ringgit|myr)/i.test(q);
+ return fromMYR?`<b>RM${v} ≈ ¥${(v*r).toFixed(2)}</b>${note}`:`<b>¥${v} ≈ RM${(v/r).toFixed(2)}</b>${note}`;
+}
+function aiTickets(){
+ return `<b>门票 / 收费</b>`+FOOD.filter(f=>f[1]==="景点"||f[1]==="体验").map(f=>`<div class="it2"><b>${esc(f[2])}</b>　${f[4]>0?"¥"+f[4]:"免费"}<br><small>${f[0]}｜${esc(f[6])}</small></div>`).join("");
+}
+const MEAL=[["宵夜",/宵夜/],["早餐",/早餐|早茶/],["早茶",/早餐|早茶/],["午餐",/午餐/],["晚餐",/晚餐/],["甜品",/甜品|糖水/],["糖水",/甜品|糖水/]];
+function aiMeal(q,d){
+ const mm=MEAL.find(x=>q.includes(x[0]));let rows=S.filter(r=>r[4]==="美食");
+ if(!d&&!mm){d=todayDay();if(!d)return "想问哪一天吃什么？例如「15号吃什么」或「13号晚餐」。"}
+ if(d)rows=rows.filter(r=>r[0]===d);
+ if(mm)rows=rows.filter(r=>mm[1].test(r[3]));
+ if(!rows.length)return `${d?dayLabel(d):""}没有安排${mm?mm[0]:"餐点"}。`;
+ return `<b>${d?dayLabel(d)+" ":""}${mm?mm[0]:"吃的安排"}</b>`+rows.map(r=>aiItem(r,true).replace("<b>",d?"<b>":`<b>12/${r[0]} `)).join("")+`<div class="it2"><small>想看人均、营业时间，直接问店名。</small></div>`;
+}
+const ALIAS={"祖庙":"佛山祖庙","醒狮":"佛山祖庙","叶问":"佛山祖庙","黄飞鸿":"佛山祖庙","省博":"广东省博物馆","博物馆":"广东省博物馆","毋米粥":"大良毋米粥","鸽饭":"大鸽饭","乳鸽":"大鸽饭","白马":"白马服装市场","红棉":"红棉国际时装城","沙河":"沙河服装批发市场","渡轮":"珠江渡轮","白鹅潭":"白鹅潭万象城","教堂":"石室圣心大教堂","大佛寺":"大佛古寺","灯光节":"广州国际灯光节","电车":"有轨电车","太爷鸡":"周生记","炖品":"达扬炖品","烧鹅":"烧鹅","煲仔饭":"煲仔饭","云吞":"云吞","肠粉":"肠粉","双皮奶":"双皮奶"};
+const GEN=new Set(["广州","佛山","顺德","北京","广东","下午","周边","珠江","酒店","白云","晚餐","午餐","早餐","高铁","回酒","前往","抵达","大良","中山"]);
+function keysOf(n){return n.replace(/（[^）]*）|\([^)]*\)/g,"").replace(/^.*?：/,"").split(/[＋+\/、·→]/).map(x=>x.replace(/\s+/g,"")).filter(x=>x.length>=2&&!/^(晚餐|午餐|早餐|夜景|周边逛街|逛逛吃吃)$/.test(x))}
+function aiScore(Q,tg,txt){let best=0;for(const k of keysOf(txt)){let s=0;const k2=k.replace(/^(广州|佛山|顺德|广东)/,"");if(Q.includes(k))s=k.length+10;else if(k2!==k&&k2.length>=2&&Q.includes(k2))s=k2.length+9;else if(tg.some(t=>k.includes(t)))s=8;else if(k.length>=3&&!GEN.has(k.slice(0,2))&&Q.includes(k.slice(0,2)))s=2;if(s>best)best=s}return best}
+function aiEnt(q){
+ const tg=Object.keys(ALIAS).filter(a=>q.includes(a)).map(a=>ALIAS[a]),Q=q.replace(/\s+/g,"")+tg.join("");
+ const F=FOOD.map(f=>({f,s:Math.max(aiScore(Q,tg,f[2]),tg.some(t=>f[3].includes(t))?5:0)})).filter(x=>x.s>0);
+ const R=S.filter(r=>!["交通","航班","住宿"].includes(r[4])).map(r=>({r,s:aiScore(Q,tg,r[3])})).filter(x=>x.s>0);
+ if(!F.length&&!R.length)return null;
+ const fm=Math.max(0,...F.map(x=>x.s)),rm=Math.max(0,...R.map(x=>x.s));
+ const FF=F.filter(x=>x.s===fm).slice(0,4),RR=R.filter(x=>x.s>=Math.max(2,Math.min(rm,fm||rm))).slice(0,4);
+ let h=FF.map(x=>{const f=x.f,day=f[0].split("/")[1],city=DAYCITY[day]||"广州",nm=keysOf(f[2])[0]||f[2];
+  const price=f[4]>0?`¥${f[4]}${f[1]==="美食"?"/人":""}`:(f[1]==="美食"||f[1]==="购物"?"到店为准":"免费");
+  return `<div class="it2"><b>${esc(f[2])}</b>　<small>${f[0]}｜${f[1]}</small><br>${f[1]==="美食"?"必点":"看点"}：${esc(f[3])}<br>价钱：${price}<br>时间：${esc(f[5])}<br>建议：${esc(f[6])}<br>位置：${esc(f[7])}<br><a class="go" href="javascript:void(0)" onclick="nav('${nm}','${city}')">高德导航</a></div>`}).join("");
+ if(RR.length)h+=`<div class="it2"><b>在行程里</b></div>`+RR.map(x=>aiItem(x.r,!FF.length).replace("<b>",`<b>12/${x.r[0]} `)).join("");
+ return h;
+}
+const AI_HELP=`我是 ShibaGo 行程助手，只认识这次广佛顺旅行的资料，没网络也能用。可以这样问我：<div class="it2">· 下一个行程 / 13号的安排<br>· 15号吃什么 / 13号晚餐<br>· 15号高铁 / C7627 验票口<br>· 酒店电话 / PIN 码<br>· 清晖园门票 / 大鸽饭几点开<br>· 18号天气 / RM100 换人民币<br>· 行李限制 / 机场到酒店怎么走<br>· 要注意什么</div>`;
+function aiAnswer(raw){
+ const q=raw.trim(),dd=aiDay(q),has=re=>re.test(q);
+ if(/^(你好|您好|hi|hello|哈喽|嗨|在吗|帮助|help|\?|？)/i.test(q))return AI_HELP;
+ if(has(/(汇率|换算|马币|人民币|令吉|ringgit|myr|cny|rmb|rm\s*\d|\d\s*rm|¥|￥)/i))return aiFx(q);
+ if(has(/(天气|下雨|温度|气温|冷不冷|热不热|带伞|雨伞)/))return aiWx(dd);
+ if(dd&&dd.out)return `我们的行程是 12/12 到 12/20，「${esc(dd.label)}」不在行程里。可以问我 12–20 号任何一天。`;
+ const d=dd&&dd.d;
+ if(has(/(行李|托运|手提|充电宝|电池|几公斤|\dkg)/i))return aiBag();
+ if(has(/(航班|飞机|机票|起飞|登机|boarding|航站楼|值机|CZ\d)/i))return aiFlight(q,d);
+ if(has(/(高铁|火车|车次|车票|验票|动车|城际|座位|[CG]\d{3,4})/i))return aiRail(q,d);
+ if(has(/(佛山|顺德)/)&&has(/(回程|去程|回来|回去|回广州|几点走|几点出发|几点去|去佛山|去顺德|怎么去)/))return aiRail(q,d);
+ if(has(/(地铁|怎么去酒店|机场到酒店|去机场|回机场)/)||(has(/南站/)&&has(/(怎么去|怎样去|怎么走)/)))return aiRoute(q);
+ if(has(/(酒店|住宿|入住|退房|check.?in|check.?out|pin|密码|亚朵)/i))return aiHotel(q);
+ if(has(/(下一个|下一项|接下来|现在|正在|等下|等一下)/))return aiNow();
+ if(has(/(提醒|注意|要准备|检查|清单|别忘|记得)/))return aiRem();
+ const ent=aiEnt(q);if(ent)return ent;
+ if(has(/(门票|票价|要钱|收费|免费)/))return aiTickets();
+ if(has(/(吃|早餐|午餐|晚餐|宵夜|早茶|甜品|糖水|餐厅|美食|饭)/))return aiMeal(q,d);
+ if(d)return aiPlan(d);
+ if(has(/(行程|安排|计划|去哪)/)){const t=todayDay();return t?aiPlan(t):"想看哪一天？例如「13号的安排」或「第三天去哪」。"}
+ return "这个我答不出来，我只认识这次行程里的资料。"+AI_HELP.replace("我是 ShibaGo 行程助手，只认识这次广佛顺旅行的资料，没网络也能用。","");
+}
+const AI_Q=["下一个行程","13号的安排","15号吃什么","15号高铁","酒店电话 / PIN","清晖园门票","大鸽饭几点开","18号天气","RM100 换人民币","行李限制","机场到酒店怎么走","要注意什么"];
+function aiAdd(cls,html){const m=document.getElementById("aiMsgs"),e=document.createElement("div");e.className="msg "+cls;e.innerHTML=html;m.appendChild(e);m.scrollTop=m.scrollHeight}
+function aiAsk(t){if(!t.trim())return;aiAdd("u",esc(t));let a;try{a=aiAnswer(t)}catch(e){a="抱歉，这个问题我处理不了，换个问法试试。"}setTimeout(()=>aiAdd("b",a),220)}
+function aiSend(e){e.preventDefault();const i=document.getElementById("aiIn");aiAsk(i.value);i.value=""}
+function aiOpen(){const a=document.getElementById("ai");a.classList.add("open");document.body.style.overflow="hidden";
+ if(!document.getElementById("aiMsgs").children.length){document.getElementById("aiQuick").innerHTML=AI_Q.map(x=>`<button type="button" onclick="aiAsk(this.textContent)">${x}</button>`).join("");aiAdd("b",AI_HELP)}}
+function aiClose(){document.getElementById("ai").classList.remove("open");document.body.style.overflow=""}
 
 renderHome();renderDays();renderFood();renderTrip();renderMap();
 renderWx();renderFx();renderRem();
