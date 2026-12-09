@@ -204,6 +204,11 @@ details.card summary::after{content:"＋";float:right;color:var(--muted)}details
 .aibtn span{position:absolute;top:-8px;left:-10px;background:var(--brown);color:var(--cream);font-size:10px;padding:2px 7px;border-radius:10px;font-weight:800;white-space:nowrap}
 .ai{position:fixed;inset:0;background:var(--cream);z-index:40;display:none;flex-direction:column}
 .ai.open{display:flex}
+.ai-status{display:inline-block;font-size:11px;padding:3px 9px;border-radius:12px;background:rgba(255,255,255,.18);color:#fff;margin-top:4px}
+.ai-tools{display:flex;gap:8px;padding:7px 12px 0;flex-wrap:wrap}
+.ai-tools button{border:1px solid var(--brown2);background:var(--cream);color:var(--brown);border-radius:14px;padding:5px 10px;font-size:12px;font-family:inherit}
+.ai-tools button.on{background:var(--brown);color:var(--cream)}
+.ai-wait{opacity:.7;font-style:italic}
 .aih{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 14px 10px;background:var(--brown);color:var(--cream)}
 .aih img{width:46px;height:46px;object-fit:contain}.aih div{flex:1}.aih b{display:block;font-size:16px}.aih small{font-size:11px;opacity:.8}
 .aih button{background:none;border:none;color:var(--cream);font-size:30px;line-height:1;padding:0 6px;font-family:inherit}
@@ -365,8 +370,9 @@ nav button.on{color:var(--brown)}
 
 <button class="aibtn" type="button" onclick="aiOpen()" aria-label="行程助手"><span>问我</span><img src="shiba-happy.png" alt=""></button>
 <div class="ai" id="ai">
- <div class="aih"><img src="shiba-map.png" alt=""><div><b>ShibaGo 行程助手</b><small>离线可用 · 只回答这次行程的资料</small></div><button type="button" onclick="aiClose()" aria-label="关闭">×</button></div>
+ <div class="aih"><img src="shiba-map.png" alt=""><div><b>ShibaGo 行程助手</b><small>行程 AI · 断线自动切换离线助手</small><span class="ai-status" id="aiStatus">AI 模式 · 待连接</span></div><button type="button" onclick="aiClose()" aria-label="关闭">×</button></div>
  <div class="aim" id="aiMsgs"></div>
+ <div class="ai-tools"><button type="button" id="aiModeBtn" onclick="aiToggleMode()">切换：离线模式</button><button type="button" onclick="aiCopyTrip()">复制行程给其他 AI</button><button type="button" onclick="aiClear()">清除对话</button></div>
  <div class="aiq" id="aiQuick"></div>
  <form class="aif" onsubmit="aiSend(event)"><input id="aiIn" placeholder="例如：15号高铁几点？" autocomplete="off" enterkeyhint="send"><button type="submit">发送</button></form>
 </div>
@@ -1039,7 +1045,39 @@ function aiAnswer(raw){
 }
 const AI_Q=["下一个行程","13号的安排","15号吃什么","15号高铁","酒店电话 / PIN","清晖园门票","大鸽饭几点开","18号天气","RM100 换人民币","行李限制","机场到酒店怎么走","要注意什么"];
 function aiAdd(cls,html){const m=document.getElementById("aiMsgs"),e=document.createElement("div");e.className="msg "+cls;e.innerHTML=html;m.appendChild(e);m.scrollTop=m.scrollHeight}
-function aiAsk(t){if(!t.trim())return;aiAdd("u",esc(t));let a;try{a=aiAnswer(t)}catch(e){a="抱歉，这个问题我处理不了，换个问法试试。"}setTimeout(()=>aiAdd("b",a),220)}
+const AI_RELAY="https://shibago-ai.zheminglye913.workers.dev/";
+let aiOfflineOnly=false,aiBusy=false,aiHistory=[];
+function aiStatus(t){document.getElementById("aiStatus").textContent=t}
+function aiToggleMode(){aiOfflineOnly=!aiOfflineOnly;document.getElementById("aiModeBtn").textContent=aiOfflineOnly?"切换：AI 模式":"切换：离线模式";aiStatus(aiOfflineOnly?"离线模式":"AI 模式 · 待连接")}
+function aiClear(){aiHistory=[];document.getElementById("aiMsgs").innerHTML="";aiAdd("b",AI_HELP)}
+function aiTripContext(){
+ // Only itinerary data is sent to the external AI. Passenger names, booking references,
+ // e-ticket numbers, hotel confirmation codes and PINs are deliberately excluded.
+ const scrub=x=>String(x).replace(/PCHHXP|4401073_1000597077175|1359048818208344|\b2335\b|784-\d{10}/g,"[隐私资料]");
+ const plan=S.map(r=>({date:"12/"+r[0],from:r[1],to:r[2],item:r[3],type:r[4],transport:r[5],note:scrub(r[6])}));
+ const food=FOOD.map(f=>({date:f[0],type:f[1],name:f[2],recommend:f[3],price:f[4],hours:f[5],tips:f[6],location:f[7]}));
+ const info={trip:"2026/12/12 至 2026/12/20，4人，广州、佛山、顺德",preferences:"喜欢当地美食，不吃内脏、猪杂、鸽杂；注重路线顺序、营业时间、交通、票价和实际可行性。",hotel:"广州北京路步行街东山口地铁站亚朵酒店，越秀区东华南路163号；不提供预订号码和PIN。",overview:OVERVIEW,plan,food,transport:TRANS,checklist:CHECK,timezone:"Asia/Shanghai",today:new Date(Date.now()+8*3600000).toISOString().slice(0,16).replace('T',' ')+' (北京时间)'};
+ return "你是 ShibaGo 的中文旅行助手。请优先以提供的行程为准，能推理、比较、安排备选路线，避免内脏。清楚区分行程已有事实和建议；不要编造实时营业时间、票价、天气或地点；不确定时提醒用户核实。回答简洁、实用、不要emoji。不要索取、推测或输出任何订位号、乘客证件资料、酒店PIN。以下为行程JSON：\n"+JSON.stringify(info);
+}
+function aiPlain(t){const e=document.createElement("div");e.className="msg b";e.style.whiteSpace="pre-wrap";e.textContent=t;const m=document.getElementById("aiMsgs");m.appendChild(e);m.scrollTop=m.scrollHeight;return e}
+async function aiAsk(t){
+ t=t.trim();if(!t||aiBusy)return;
+ aiAdd("u",esc(t));
+ if(aiOfflineOnly){aiStatus("离线模式");let ans;try{ans=aiAnswer(t)}catch(e){ans="暂时找不到答案，请换个问法。"}aiAdd("b",ans);return}
+ aiBusy=true;aiStatus("AI 正在思考…");const waiting=aiPlain("正在查询行程…");waiting.classList.add("ai-wait");
+ try{
+  const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),18000);
+  let response;
+  try{response=await fetch(AI_RELAY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({system:aiTripContext(),messages:[...aiHistory,{role:"user",text:t}]}),signal:ctrl.signal})}finally{clearTimeout(timer)}
+  const data=await response.json();if(!response.ok||!data.text)throw new Error(data.error||"AI 无回复");
+  waiting.remove();aiPlain(data.text);aiHistory.push({role:"user",text:t},{role:"model",text:data.text});aiHistory=aiHistory.slice(-12);aiStatus("Gemini AI 已连接");
+ }catch(e){waiting.remove();aiStatus("AI 无法连接 · 使用离线答案");aiAdd("b",'<small>AI 暂时连不上，以下是离线行程资料：</small><br>'+aiAnswer(t))}
+ finally{aiBusy=false}
+}
+async function aiCopyTrip(){
+ const text=aiTripContext();try{await navigator.clipboard.writeText(text);alert("已复制不含订位号和PIN的行程资料，可贴给其他AI。")}
+ catch(e){alert("复制失败，请检查浏览器剪贴板权限。")}
+}
 function aiSend(e){e.preventDefault();const i=document.getElementById("aiIn");aiAsk(i.value);i.value=""}
 function aiOpen(){const a=document.getElementById("ai");a.classList.add("open");document.body.style.overflow="hidden";
  if(!document.getElementById("aiMsgs").children.length){document.getElementById("aiQuick").innerHTML=AI_Q.map(x=>`<button type="button" onclick="aiAsk(this.textContent)">${x}</button>`).join("");aiAdd("b",AI_HELP)}}
