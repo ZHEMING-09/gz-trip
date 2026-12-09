@@ -153,6 +153,22 @@ details.card summary::after{content:"＋";float:right;color:var(--muted)}details
 .fx .quick button{border:1.5px solid var(--brown);background:transparent;color:var(--brown);border-radius:14px;padding:4px 10px;font-size:12px;font-weight:700;font-family:inherit}
 .fx .rate{font-size:11.5px;color:var(--brown2);margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;line-height:1.5}
 
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.tool{background:var(--white);border:none;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;text-align:left;box-shadow:0 2px 8px rgba(90,52,24,.06);color:var(--brown);font-family:inherit}
+.tool svg{flex:0 0 34px;width:34px;height:34px;stroke:var(--brown);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tool b{display:block;font-size:14px}.tool small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.tool.on{background:var(--brown);color:var(--cream)}.tool.on svg{stroke:var(--cream)}.tool.on small{color:var(--cream2)}
+.hide{display:none}
+.mhome{background:var(--brown);color:var(--cream);border-radius:18px;padding:16px;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.mhome svg{flex:0 0 40px;width:40px;height:40px;stroke:var(--cream);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mhome div{flex:1}.mhome b{font-size:16px;display:block}.mhome small{font-size:12px;opacity:.8}
+.mhome a{background:var(--cream);color:var(--brown);text-decoration:none;border-radius:16px;padding:7px 12px;font-size:12px;font-weight:800;white-space:nowrap}
+.stop{display:flex;gap:10px;background:var(--white);border-radius:14px;padding:12px;margin-bottom:8px;box-shadow:0 2px 6px rgba(90,52,24,.05);align-items:center}
+.stop .no{flex:0 0 26px;height:26px;border-radius:50%;background:var(--cream);color:var(--brown);font-weight:900;font-size:12px;text-align:center;line-height:26px}
+.stop .bd{flex:1;min-width:0}.stop b{font-size:14.5px;display:block;line-height:1.4}.stop small{font-size:11.5px;color:var(--muted);display:block;margin-top:2px}
+.stop .acts{display:flex;flex-direction:column;gap:6px}
+.stop .acts a,.stop .acts button{border:none;background:var(--brown);color:var(--cream);border-radius:14px;padding:5px 10px;font-size:11.5px;font-weight:800;text-decoration:none;text-align:center;font-family:inherit}
+.stop .acts button{background:var(--cream);color:var(--brown)}
 nav{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));background:var(--white);display:flex;border-radius:26px;box-shadow:0 6px 20px rgba(90,52,24,.15);z-index:20;padding:6px 4px}
 nav button{flex:1;border:none;background:none;padding:6px 0 4px;font-size:11px;color:#B9A896;font-family:inherit;font-weight:700}
 nav button svg{display:block;margin:0 auto 2px}
@@ -186,6 +202,7 @@ nav button.on{color:var(--brown)}
  <symbol id="w-rain" viewBox="0 0 48 48"><path d="M13 28h22a9 9 0 000-18 12 12 0 00-22 4 7 7 0 000 14z"/><path d="M16 34l-2 6M24 34l-2 6M32 34l-2 6"/></symbol>
  <symbol id="w-storm" viewBox="0 0 48 48"><path d="M13 28h22a9 9 0 000-18 12 12 0 00-22 4 7 7 0 000 14z"/><path d="M25 30l-5 8h6l-4 7"/></symbol>
  <symbol id="w-fog" viewBox="0 0 48 48"><path d="M8 18h32M5 26h38M10 34h28"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
 </svg>
 
 <main>
@@ -206,13 +223,28 @@ nav button.on{color:var(--brown)}
   <button class="nbtn" id="nBtn" onclick="enableNotify()">开启通知提醒</button>
  </div>
 
- <div class="wx">
+ <div class="tools">
+  <button class="tool" id="tWx" onclick="toggleTool('Wx')"><svg><use href="#w-pc"/></svg><div><b>实时天气</b><small id="tWxTxt">点击查看</small></div></button>
+  <button class="tool" id="tFx" onclick="toggleTool('Fx')"><svg><use href="#i-coin"/></svg><div><b>汇率转换</b><small id="tFxTxt">MYR ⇄ CNY</small></div></button>
+ </div>
+ <div class="wx hide" id="pWx">
   <div class="wrow"><div><b style="font-size:16px">实时天气</b><div style="font-size:11px;color:var(--muted);font-style:italic">Weather</div></div><div class="city" id="wxCity"></div></div>
   <div class="now" id="wxNow"><div style="font-size:13px;color:var(--muted)">天气加载中…</div></div>
   <div class="adv" id="wxAdv" style="display:none"></div>
   <div class="ttl">行程天气预报（按每天所在城市）</div>
   <div class="row7" id="wxTrip"></div>
   <div class="upd" id="wxUpd"></div>
+ </div>
+
+ <div class="fx hide" id="pFx">
+  <div class="wrow"><div><b style="font-size:16px">汇率转换</b><div style="font-size:11px;color:var(--muted);font-style:italic">MYR ⇄ CNY</div></div><svg class="s" style="width:30px;height:30px;stroke:var(--brown2)"><use href="#i-coin"/></svg></div>
+  <div class="row">
+   <div class="box"><small id="fxL1"></small><input id="fxA" type="number" inputmode="decimal" value="100"></div>
+   <button class="sw" onclick="fxSwap()"><svg class="s" style="width:18px;height:18px"><use href="#i-swap"/></svg></button>
+   <div class="box"><small id="fxL2"></small><input id="fxB" type="number" inputmode="decimal"></div>
+  </div>
+  <div class="quick" id="fxQuick"></div>
+  <div class="rate"><span id="fxRate"></span><button class="copy" style="flex:0 0 auto" onclick="loadFx(true)">更新汇率</button></div>
  </div>
 
  <div class="duo">
@@ -228,17 +260,6 @@ nav button.on{color:var(--brown)}
   <button class="tile" onclick="go('trip');jump('s-flight')"><svg class="i"><use href="#i-plane"/></svg><b>机票</b><small>FLIGHT</small></button>
   <button class="tile" onclick="go('trip');jump('s-rail')"><svg class="i"><use href="#i-train"/></svg><b>高铁</b><small>TRAIN</small></button>
   <button class="tile" onclick="go('trip');jump('s-hotel')"><svg class="i"><use href="#i-bed"/></svg><b>酒店</b><small>HOTEL</small></button>
- </div>
-
- <div class="fx">
-  <div class="wrow"><div><b style="font-size:16px">汇率转换</b><div style="font-size:11px;color:var(--muted);font-style:italic">MYR ⇄ CNY</div></div><svg class="s" style="width:30px;height:30px;stroke:var(--brown2)"><use href="#i-coin"/></svg></div>
-  <div class="row">
-   <div class="box"><small id="fxL1"></small><input id="fxA" type="number" inputmode="decimal" value="100"></div>
-   <button class="sw" onclick="fxSwap()"><svg class="s" style="width:18px;height:18px"><use href="#i-swap"/></svg></button>
-   <div class="box"><small id="fxL2"></small><input id="fxB" type="number" inputmode="decimal"></div>
-  </div>
-  <div class="quick" id="fxQuick"></div>
-  <div class="rate"><span id="fxRate"></span><button class="copy" style="flex:0 0 auto" onclick="loadFx(true)">更新汇率</button></div>
  </div>
 
  <div class="wcard"><div class="wrow"><div><h4>欢迎来到广佛顺</h4><div class="sub">广州 → 佛山 → 广州 → 顺德 → 广州</div></div><button class="btn" onclick="go('plan')">看行程</button></div></div>
@@ -274,12 +295,20 @@ nav button.on{color:var(--brown)}
  <div class="ptitle"><img src="logo.png" alt=""><h2>出行资料<small>Flight · Train · Hotel</small></h2></div>
  <div id="tickets"></div>
 </section>
+ <section class="page" id="p-map">
+ <div class="ptitle"><img src="logo.png" alt=""><h2>地图导航<small>Map & Navigation</small></h2></div>
+ <div class="mhome"><svg><use href="#i-bed"/></svg><div><b>回酒店</b><small>亚朵酒店 · 越秀区东华南路163号</small></div><a href="javascript:void(0)" onclick="nav('广州北京路步行街东山口地铁站亚朵酒店','广州')">高德导航</a></div>
+ <div class="days" id="mDays"></div>
+ <div id="mList"></div>
+ <div class="note">点「导航」会打开高德地图；要叫滴滴，可以点「复制」后在滴滴里粘贴目的地。</div>
+</section>
 </main>
 
 <nav>
  <button class="on" data-p="home"><svg class="s"><use href="#i-home"/></svg>首页</button>
  <button data-p="plan"><svg class="s"><use href="#i-cal"/></svg>行程</button>
  <button data-p="food"><svg class="s"><use href="#i-bowl"/></svg>美食</button>
+ <button data-p="map"><svg class="s"><use href="#i-map"/></svg>地图</button>
  <button data-p="trip"><svg class="s"><use href="#i-ticket"/></svg>出行</button>
 </nav>
 
@@ -355,7 +384,7 @@ const S=[
 ["17","14:10","17:00","金榜上街（逛逛吃吃）","美食","滴滴约6分钟","边逛边吃顺德小吃",""],
 ["17","17:00","17:45","糖水：银记老铺糖水","美食","步行","在金榜上街里面",""],
 ["17","18:00","19:30","晚餐：顺仙烧鹅","美食","网约车","10:30–21:30；19:30吃完去车站，20:35前到站",""],
-["17","20:55","21:06","高铁 C7706 顺德 → 广州南站","交通","滴滴＋高铁","已买票｜验票口：B口｜座位：012 ACDF","已订"],
+["17","20:55","21:06","高铁 C7706 顺德 → 广州","交通","滴滴＋高铁","已买票｜验票口：B口｜座位：012 ACDF","已订"],
 ["18","09:00","10:00","早餐：酒店叫外卖（睡迟一点）","美食","—","美团/饿了么送到东华南路163号；10:00出门",""],
 ["18","10:30","12:30","广东省博物馆","博物馆","地铁/滴滴","门票：11号22:00开VPN抢票；抢不到12号落地后买；没票买特展票；带护照","必须"],
 ["18","12:30","13:30","午餐：大鸽饭（兴盛路店）","美食","步行/短程滴滴","君茂广场3楼；11:00–14:30、17:00–21:30；约¥115–130/人；盐焗鸽皇、红烧乳鸽、黑松露大鸽饭；避开鸽杂、鸽肾",""],
@@ -428,7 +457,7 @@ const TRANS=[
 ["酒店 → 广州站 → 佛山站","滴滴约¥20＋C7125","12/15 07:45","验票口2号门"],
 ["千灯湖 → 佛山站 → 广州站","滴滴＋G5694＋滴滴","12/15 20:15","验票口3A"],
 ["酒店 → 广州南站 → 顺德","滴滴约¥30＋C7627","12/17 08:30","验票口3号门/A3"],
-["顺德 → 广州南站","网约车＋C7706","12/17 20:35前到站","验票口B口"],
+["顺德 → 广州","网约车＋C7706","12/17 20:35前到站","验票口B口"],
 ["酒店 → 白云机场 T2","预约网约车","12/20 04:30","前一晚预约"]
 ];
 const CHECK=[
@@ -525,7 +554,7 @@ function renderTrip(){
 ${rail("C7125","广州站","佛山站","15 Dec 去程","08:32","08:51","2号门","017 ABCD","08:15前到广州站；酒店滴滴约¥20")}
 ${rail("G5694","佛山站","广州站","15 Dec 回程","21:25","21:44","3A","004 ABCD","最晚20:15离开千灯湖")}
 ${rail("C7627","广州南站","顺德","17 Dec 去程","09:29","09:40","3号门/A3","009A 008F 008C 009C","09:00前到广州南站")}
-${rail("C7706","顺德","广州南站","17 Dec 回程","20:55","21:06","B口","012 ACDF","20:35前到站")}
+${rail("C7706","顺德","广州","17 Dec 回程","20:55","21:06","B口","012 ACDF","20:35前到站")}
 
 <div class="sec" id="s-hotel">酒店 Hotel</div>
 <div class="card"><h3 style="font-size:16px;line-height:1.4">广州北京路步行街东山口地铁站亚朵酒店</h3>
@@ -554,14 +583,14 @@ ${TRANS.map(t=>`<div class="card"><div class="wrow"><b style="font-size:14px">${
 <li><span><b>1号线</b>往西塱，2站到<b>公园前</b></span></li>
 <li><span>站内换乘<b>2号线</b>往广州南站，坐到终点</span></li></ol></details>
 <div style="text-align:center;margin:18px 0 6px"><button class="copy" style="padding:6px 14px" onclick="if(confirm('清除所有打勾记录？')){['shiba_done','shiba_ck','shiba_klia','shiba_fired'].forEach(k=>localStorage.removeItem(k));location.reload()}">清除所有打勾记录</button></div>
-<div style="text-align:center"><img src="logo.png" alt="" style="width:70px"><div style="font-size:11px;color:var(--muted)">一路平安 · Have a nice trip · 黎哲铭出品</div></div>`;
+<div style="text-align:center"><img src="logo.png" alt="" style="width:70px"><div style="font-size:11px;color:var(--muted)">一路平安 · Have a nice trip</div></div>`;
 }
 function kt(i){klia[i]=!klia[i];SS("shiba_klia",klia);const b=document.querySelector('#tickets .steps').children[i].querySelector('.chk');b.classList.toggle('on',klia[i]);b.textContent=klia[i]?'✓':''}
 function ck(i){cks[i]=!cks[i];SS("shiba_ck",cks);renderTrip();renderHome();jump('s-check',false)}
 function go(p){
  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.p===p));
  document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id==="p-"+p));
- if(p==="plan")renderDays();
+ if(p==="plan")renderDays();if(p==="map")renderMap();
  scrollTo(0,0);
 }
 function jump(id,smooth=true){setTimeout(()=>{const e=document.getElementById(id);if(e)e.scrollIntoView({behavior:smooth?"smooth":"auto",block:"start"})},60)}
@@ -658,6 +687,7 @@ function renderWx(){
   const[t2,i2]=wcode(w.daily.weather_code[j]);
   row+=`<div class="d">12/${dd}${wic(i2)}<b>${Math.round(w.daily.temperature_2m_min[j])}°/${Math.round(w.daily.temperature_2m_max[j])}°</b><span class="rp">${cy} · ${t2}<br>雨 ${w.daily.precipitation_probability_max[j]??"-"}%</span></div>`});
  document.getElementById("wxTrip").innerHTML=row;
+ document.getElementById("tWxTxt").textContent=`${wxCity} ${Math.round(c.temperature_2m)}° · ${tx}`;
  document.getElementById("wxUpd").textContent=WX._t?`更新于 ${fmt(new Date(WX._t))}｜资料来源 Open-Meteo`:"";
  renderRem();
 }
@@ -681,13 +711,39 @@ function renderFx(){
  document.getElementById("fxL1").textContent=fxDir===1?m:c;document.getElementById("fxL2").textContent=fxDir===1?c:m;
  const q=fxDir===1?[10,50,100,500,1000]:[10,50,100,200,500];
  document.getElementById("fxQuick").innerHTML=q.map(v=>`<button onclick="document.getElementById('fxA').value=${v};fxCalc('A')">${fxDir===1?"RM":"¥"}${v}</button>`).join("");
+ document.getElementById("tFxTxt").textContent=FX.r?`RM1 = ¥${FX.r.toFixed(3)}`:"MYR ⇄ CNY";
  document.getElementById("fxRate").textContent=FX.r?`RM1 = ¥${FX.r.toFixed(4)}｜¥1 = RM${(1/FX.r).toFixed(4)}｜${fmt(new Date(FX.t))} 更新`:"还没联网取得汇率，暂用参考值 RM1 = ¥1.60";
  fxCalc("A");
 }
 document.getElementById("fxA").addEventListener("input",()=>fxCalc("A"));
 document.getElementById("fxB").addEventListener("input",()=>fxCalc("B"));
 
-renderHome();renderDays();renderFood();renderTrip();
+/* ===== 首页工具按钮 ===== */
+function toggleTool(k){
+ ["Wx","Fx"].forEach(x=>{const on=x===k&&document.getElementById("p"+x).classList.contains("hide");
+  document.getElementById("p"+x).classList.toggle("hide",!on);document.getElementById("t"+x).classList.toggle("on",on)});
+}
+/* ===== 地图导航 ===== */
+const PLACES={
+"12":[["17:15","吉隆坡国际机场 KLIA T1","KLIA Terminal 1","吉隆坡"],["21:25","广州白云国际机场 T2","广州白云国际机场T2航站楼","广州"],["23:30","亚朵酒店（东山口）","广州北京路步行街东山口地铁站亚朵酒店","广州"],["23:45","才福面家","才福面家 德政中路","广州"]],
+"13":[["08:30","成记拉肠","成记拉肠 庆寿巷","广州"],["09:15","银记肠粉（北京路店）","银记肠粉 惠福东路","广州"],["09:45","北京路步行街","北京路步行街","广州"],["12:00","民记煲仔饭","民记煲仔饭 惠福东路","广州"],["13:00","石室圣心大教堂","石室圣心大教堂","广州"],["14:30","德宝交易广场","德宝交易广场","广州"],["15:30","万菱批发市场","万菱广场","广州"],["17:30","周生记太爷鸡（文明路）","周生记太爷鸡 文明路","广州"],["18:15","达扬炖品","达扬炖品 文明路","广州"],["18:45","玫瑰甜品","玫瑰甜品 文明路","广州"],["19:15","大佛古寺","大佛古寺","广州"],["20:30","星寰国际（海珠广场）","星寰国际 海珠广场","广州"]],
+"14":[["08:00","恩宁刘福记","恩宁刘福记 东华东路","广州"],["09:15","陈家祠","陈家祠","广州"],["12:00","劲揪大排档","劲揪大排档","广州"],["13:30","永庆坊","永庆坊","广州"],["14:45","荔枝湾","荔枝湾涌","广州"],["16:00","沙面岛","沙面","广州"],["17:45","吴财记面家","吴财记面家 大同路","广州"],["19:00","黄沙旅游码头","黄沙码头","广州"],["19:20","白鹅潭万象城","白鹅潭万象城","广州"]],
+"15":[["07:45","广州站","广州站","广州"],["08:51","佛山站","佛山站","佛山"],["09:15","嘉香源（彩虹旗舰店）","嘉香源石磨肠粉 彩虹","佛山"],["10:15","辉记甜品（禅城店）","辉记甜品 禅城","佛山"],["10:45","岭南天地","岭南天地","佛山"],["12:00","佛山祖庙","佛山祖庙","佛山"],["17:00","良爷海鲜码头（岭南大道店）","良爷海鲜码头 岭南大道","佛山"],["19:00","千灯湖·灯湖西街","千灯湖 灯湖西街","佛山"],["21:05","佛山站","佛山站","佛山"]],
+"16":[["08:00","芸香居·老广茶楼（东川路）","芸香居老广茶楼 东川路","广州"],["09:30","中山纪念堂","中山纪念堂","广州"],["10:45","南越王博物院（王墓展区）","南越王博物院 王墓展区","广州"],["12:00","铭少·食鸡专门店（盘福路）","铭少食鸡专门店 盘福路","广州"],["13:15","白马服装市场","白马服装市场","广州"],["15:30","红棉国际时装城","红棉国际时装城","广州"],["17:15","越秀公园（五羊石像）","越秀公园","广州"],["18:45","超记煲仔饭（北京路店）","超记煲仔饭 北京路","广州"]],
+"17":[["08:30","广州南站","广州南站","广州"],["09:50","顺顺得（清晖园店）","顺顺得 清晖园","佛山"],["10:45","清晖园","清晖园","佛山"],["11:45","华盖路步行街","华盖路步行街","佛山"],["13:00","粤品记金牌煲仔饭","粤品记金牌煲仔饭","佛山"],["14:10","金榜上街","金榜上街","佛山"],["17:00","银记老铺糖水","银记老铺 金榜","佛山"],["18:00","顺仙烧鹅","顺仙烧鹅","佛山"]],
+"18":[["10:30","广东省博物馆","广东省博物馆","广州"],["12:30","大鸽饭（兴盛路店）","大鸽饭 兴盛路","广州"],["13:30","花城广场","花城广场","广州"],["14:00","海心沙","海心沙","广州"],["15:00","海心桥","海心桥","广州"],["16:00","有轨电车广州塔站","有轨电车 广州塔站","广州"],["17:30","广州塔","广州塔","广州"],["19:00","大良毋米粥（冼村店）","大良毋米粥 冼村","广州"]],
+"19":[["08:00","点都德（北京路贰店）","点都德 北京路","广州"],["09:30","沙河服装批发市场","沙河服装批发市场","广州"],["11:30","五谷渔粉（沙河店）","五谷渔粉 沙河","广州"]],
+"20":[["04:30","亚朵酒店（东山口）","广州北京路步行街东山口地铁站亚朵酒店","广州"],["05:30","广州白云国际机场 T2","广州白云国际机场T2航站楼","广州"]]
+};
+let mcur=cur;
+function nav(q,city){location.href="https://uri.amap.com/search?keyword="+encodeURIComponent(q)+"&city="+encodeURIComponent(city||"广州")+"&callnative=1"}
+function renderMap(){
+ document.getElementById("mDays").innerHTML=DAYS.map((d,i)=>`<button class="chip ${i===mcur?"on":""}" onclick="mcur=${i};renderMap()">${OVERVIEW[i][2].slice(0,2)}<b>${d}</b>周${OVERVIEW[i][1]}</button>`).join("");
+ const L=PLACES[DAYS[mcur]]||[];
+ document.getElementById("mList").innerHTML=`<div class="sec">12/${DAYS[mcur]} 路线 · ${L.length} 个地点</div>`+L.map((p,i)=>`<div class="stop"><div class="no">${i+1}</div><div class="bd"><b>${p[1]}</b><small>${p[0]} · ${p[3]}</small></div><div class="acts"><a href="javascript:void(0)" onclick="nav('${p[2]}','${p[3]}')">导航</a><button onclick="cp('${p[1].replace(/（.*?）/g,"")}')">复制</button></div></div>`).join("");
+}
+
+renderHome();renderDays();renderFood();renderTrip();renderMap();
 renderWx();renderFx();renderRem();
 loadWx();loadFx();checkNotify();
 setInterval(()=>{renderRem();checkNotify()},60000);
