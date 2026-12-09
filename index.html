@@ -526,8 +526,8 @@ function dur(ms){const m=Math.round(ms/6e4);if(m<60)return m+" 分钟";const h=M
 let cur=0;(function(){const n=new Date();if(n.getFullYear()===2026&&n.getMonth()===11){const i=DAYS.indexOf(String(n.getDate()));if(i>=0)cur=i}})();
 
 function renderHome(){
- const s=T("12","17:15"),e=T("20","23:59"),n=new Date(),d=Math.ceil((s-n)/864e5);
- document.getElementById("cd").innerHTML=d>0?`${ic("i-fly")}还有<b>${d}</b>天出发`:(n<e?`${ic("i-paw")}旅行进行中，玩得开心`:`${ic("i-paw")}旅程已完成，欢迎回家`);
+ const s=T("12","17:15"),e=T("20","23:59"),n=new Date(),today0=new Date(new Date(Date.now()+8*36e5).toISOString().slice(0,10)+"T00:00:00+08:00"),d=n<s?Math.round((T("12","00:00")-today0)/864e5):0;
+ document.getElementById("cd").innerHTML=d>0?`${ic("i-fly")}还有<b>${d}</b>天出发`:n<s?`${ic("i-fly")}<b>今天</b>出发，17:15 起飞`:(n<e?`${ic("i-paw")}旅行进行中，玩得开心`:`${ic("i-paw")}旅程已完成，欢迎回家`);
  const o=OVERVIEW[cur];
  document.getElementById("todayTxt").textContent=`<${o[0]} ${o[2]}｜${o[3]}>`;
  document.getElementById("dDone").textContent=Object.values(done).filter(Boolean).length+" / "+S.length;
