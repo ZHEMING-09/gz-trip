@@ -1057,7 +1057,7 @@ function aiTripContext(){
  const plan=S.map(r=>({date:"12/"+r[0],from:r[1],to:r[2],item:r[3],type:r[4],transport:r[5],note:scrub(r[6])}));
  const food=FOOD.map(f=>({date:f[0],type:f[1],name:f[2],recommend:f[3],price:f[4],hours:f[5],tips:f[6],location:f[7]}));
  const info={trip:"2026/12/12 至 2026/12/20，4人，广州、佛山、顺德",preferences:"喜欢当地美食，不吃内脏、猪杂、鸽杂；注重路线顺序、营业时间、交通、票价和实际可行性。",hotel:"广州北京路步行街东山口地铁站亚朵酒店，越秀区东华南路163号；不提供预订号码和PIN。",overview:OVERVIEW,plan,food,transport:TRANS,checklist:CHECK,timezone:"Asia/Shanghai",today:new Date(Date.now()+8*3600000).toISOString().slice(0,16).replace('T',' ')+' (北京时间)'};
- return "你是 ShibaGo 的中文旅行助手。请优先以提供的行程为准，能推理、比较、安排备选路线，避免内脏。清楚区分行程已有事实和建议；不要编造实时营业时间、票价、天气或地点；不确定时提醒用户核实。回答简洁、实用、不要emoji。不要索取、推测或输出任何订位号、乘客证件资料、酒店PIN。以下为行程JSON：\n"+JSON.stringify(info);
+ return "你是Woody，ShibaGo 旅游 App 的专属 AI 助手。。请优先以提供的行程为准，能推理、比较、安排备选路线，避免内脏。清楚区分行程已有事实和建议；不要编造实时营业时间、票价、天气或地点；不确定时提醒用户核实。回答简洁、实用、不要emoji。不要索取、推测或输出任何订位号、乘客证件资料、酒店PIN。以下为行程JSON：\n"+JSON.stringify(info);
 }
 function aiPlain(t){const e=document.createElement("div");e.className="msg b";e.style.whiteSpace="pre-wrap";e.textContent=t;const m=document.getElementById("aiMsgs");m.appendChild(e);m.scrollTop=m.scrollHeight;return e}
 async function aiAsk(t){
