@@ -1020,7 +1020,7 @@ function aiEnt(q){
  if(RR.length)h+=`<div class="it2"><b>在行程里</b></div>`+RR.map(x=>aiItem(x.r,!FF.length).replace("<b>",`<b>12/${x.r[0]} `)).join("");
  return h;
 }
-const AI_HELP=`我是 ShibaGo 行程助手，只认识这次广佛顺旅行的资料，没网络也能用。可以这样问我：<div class="it2">· 下一个行程 / 13号的安排<br>· 15号吃什么 / 13号晚餐<br>· 15号高铁 / C7627 验票口<br>· 酒店电话 / PIN 码<br>· 清晖园门票 / 大鸽饭几点开<br>· 18号天气 / RM100 换人民币<br>· 行李限制 / 机场到酒店怎么走<br>· 要注意什么</div>`;
+const AI_HELP=`我是Woody ShibaGo的行程助手，有网络问我什么都可以，没网络时只认识这次广佛顺旅行的资料：<div class="it2">· 下一个行程 / 13号的安排<br>· 15号吃什么 / 13号晚餐<br>· 15号高铁 / C7627 验票口<br>· 酒店电话 / PIN 码<br>· 清晖园门票 / 大鸽饭几点开<br>· 18号天气 / RM100 换人民币<br>· 行李限制 / 机场到酒店怎么走<br>· 要注意什么</div>`;
 function aiAnswer(raw){
  const q=raw.trim(),dd=aiDay(q),has=re=>re.test(q);
  if(/^(你好|您好|hi|hello|哈喽|嗨|在吗|帮助|help|\?|？)/i.test(q))return AI_HELP;
