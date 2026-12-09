@@ -169,6 +169,23 @@ details.card summary::after{content:"＋";float:right;color:var(--muted)}details
 .stop .acts{display:flex;flex-direction:column;gap:6px}
 .stop .acts a,.stop .acts button{border:none;background:var(--brown);color:var(--cream);border-radius:14px;padding:5px 10px;font-size:11.5px;font-weight:800;text-decoration:none;text-align:center;font-family:inherit}
 .stop .acts button{background:var(--cream);color:var(--brown)}
+.mapw{position:relative;margin-bottom:12px}
+#mapBox{position:relative;height:330px;border-radius:18px;overflow:hidden;background:#EAE4D8;touch-action:none;box-shadow:0 2px 8px rgba(90,52,24,.08);user-select:none;-webkit-user-select:none}
+#mapBox .mbg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:var(--muted);line-height:1.7;padding:20px}
+#mapBox .mlayer{position:absolute;inset:0}
+#mapBox .mt{position:absolute;width:256px;height:256px;pointer-events:none;-webkit-user-drag:none}
+#mapBox .mline{position:absolute;left:0;top:0;pointer-events:none}
+#mapBox .mline polyline{fill:none;stroke:#5A3418;stroke-width:3;stroke-dasharray:6 6;stroke-linecap:round;opacity:.85}
+#mapBox .mk{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:var(--brown);color:var(--cream);font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;border:2.5px solid var(--cream);box-shadow:0 2px 6px rgba(0,0,0,.25);cursor:pointer}
+#mapBox .mme{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#2F7BE5;border:3px solid #fff;box-shadow:0 0 0 6px rgba(47,123,229,.25)}
+.mctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.mctl button{width:36px;height:36px;border-radius:12px;border:none;background:var(--white);color:var(--brown);font-size:20px;font-weight:900;box-shadow:0 2px 6px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;font-family:inherit}
+.mctl button svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#mPop{position:absolute;left:10px;right:10px;bottom:10px;background:var(--white);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:2}
+#mPop.hide{display:none}
+#mPop div{flex:1;min-width:0}#mPop b{font-size:14px;display:block}#mPop small{font-size:11px;color:var(--muted)}
+#mPop a{background:var(--brown);color:var(--cream);text-decoration:none;border-radius:14px;padding:6px 12px;font-size:12px;font-weight:800}
+.stop{cursor:pointer}
 nav{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));background:var(--white);display:flex;border-radius:26px;box-shadow:0 6px 20px rgba(90,52,24,.15);z-index:20;padding:6px 4px}
 nav button{flex:1;border:none;background:none;padding:6px 0 4px;font-size:11px;color:#B9A896;font-family:inherit;font-weight:700}
 nav button svg{display:block;margin:0 auto 2px}
@@ -202,6 +219,8 @@ nav button.on{color:var(--brown)}
  <symbol id="w-rain" viewBox="0 0 48 48"><path d="M13 28h22a9 9 0 000-18 12 12 0 00-22 4 7 7 0 000 14z"/><path d="M16 34l-2 6M24 34l-2 6M32 34l-2 6"/></symbol>
  <symbol id="w-storm" viewBox="0 0 48 48"><path d="M13 28h22a9 9 0 000-18 12 12 0 00-22 4 7 7 0 000 14z"/><path d="M25 30l-5 8h6l-4 7"/></symbol>
  <symbol id="w-fog" viewBox="0 0 48 48"><path d="M8 18h32M5 26h38M10 34h28"/></symbol>
+<symbol id="i-loc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+<symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
 <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
 </svg>
 
@@ -299,8 +318,13 @@ nav button.on{color:var(--brown)}
  <div class="ptitle"><img src="logo.png" alt=""><h2>地图导航<small>Map & Navigation</small></h2></div>
  <div class="mhome"><svg><use href="#i-bed"/></svg><div><b>回酒店</b><small>亚朵酒店 · 越秀区东华南路163号</small></div><a href="javascript:void(0)" onclick="nav('广州北京路步行街东山口地铁站亚朵酒店','广州')">高德导航</a></div>
  <div class="days" id="mDays"></div>
+ <div class="mapw">
+  <div id="mapBox"><div class="mbg">地图需要网络才能显示<br>没有网络时，下面的地点清单和导航仍可用</div><div class="mlayer"></div></div>
+  <div class="mctl"><button type="button" onclick="mapZoom(1)">+</button><button type="button" onclick="mapZoom(-1)">−</button><button type="button" onclick="mapFit();mapDraw()"><svg><use href="#i-fit"/></svg></button><button type="button" onclick="mapLocate()"><svg><use href="#i-loc"/></svg></button></div>
+  <div id="mPop" class="hide"></div>
+ </div>
  <div id="mList"></div>
- <div class="note">点「导航」会打开高德地图；要叫滴滴，可以点「复制」后在滴滴里粘贴目的地。</div>
+ <div class="note">地图上的位置是大概位置，小店可能有几十到几百米偏差，实际出发请点「导航」用高德。要叫滴滴，可以点「复制」后在滴滴里粘贴目的地。地图：拖动移动，双指或＋/−缩放。</div>
 </section>
 </main>
 
@@ -740,7 +764,94 @@ function nav(q,city){location.href="https://uri.amap.com/search?keyword="+encode
 function renderMap(){
  document.getElementById("mDays").innerHTML=DAYS.map((d,i)=>`<button class="chip ${i===mcur?"on":""}" onclick="mcur=${i};renderMap()">${OVERVIEW[i][2].slice(0,2)}<b>${d}</b>周${OVERVIEW[i][1]}</button>`).join("");
  const L=PLACES[DAYS[mcur]]||[];
- document.getElementById("mList").innerHTML=`<div class="sec">12/${DAYS[mcur]} 路线 · ${L.length} 个地点</div>`+L.map((p,i)=>`<div class="stop"><div class="no">${i+1}</div><div class="bd"><b>${p[1]}</b><small>${p[0]} · ${p[3]}</small></div><div class="acts"><a href="javascript:void(0)" onclick="nav('${p[2]}','${p[3]}')">导航</a><button onclick="cp('${p[1].replace(/（.*?）/g,"")}')">复制</button></div></div>`).join("");
+ document.getElementById("mList").innerHTML=`<div class="sec">12/${DAYS[mcur]} 路线 · ${L.length} 个地点</div>`+L.map((p,i)=>`<div class="stop" onclick="if(!event.target.closest('.acts')){scrollTo({top:0,behavior:'smooth'});mapPop(${i})}"><div class="no">${i+1}</div><div class="bd"><b>${p[1]}</b><small>${p[0]} · ${p[3]}</small></div><div class="acts"><a href="javascript:void(0)" onclick="nav('${p[2]}','${p[3]}')">导航</a><button onclick="cp('${p[1].replace(/（.*?）/g,"")}')">复制</button></div></div>`).join("");
+ if(document.getElementById("p-map").classList.contains("active"))mapShow();
+}
+
+/* ===== 内嵌地图（高德底图，无需Key） ===== */
+const GEO={
+"广州白云国际机场 T2":[23.4005,113.3080],"亚朵酒店（东山口）":[23.1255,113.2920],"才福面家":[23.1270,113.2780],
+"成记拉肠":[23.1235,113.2705],"银记肠粉（北京路店）":[23.1215,113.2720],"北京路步行街":[23.1245,113.2695],"民记煲仔饭":[23.1220,113.2690],
+"石室圣心大教堂":[23.1180,113.2665],"德宝交易广场":[23.1170,113.2640],"万菱批发市场":[23.1165,113.2625],"周生记太爷鸡（文明路）":[23.1210,113.2735],
+"达扬炖品":[23.1212,113.2790],"玫瑰甜品":[23.1214,113.2805],"大佛古寺":[23.1225,113.2685],"星寰国际（海珠广场）":[23.1175,113.2735],
+"恩宁刘福记":[23.1260,113.2960],"陈家祠":[23.1290,113.2480],"劲揪大排档":[23.1285,113.2500],"永庆坊":[23.1220,113.2395],"荔枝湾":[23.1235,113.2370],
+"沙面岛":[23.1090,113.2400],"吴财记面家":[23.1180,113.2420],"黄沙旅游码头":[23.1110,113.2370],"白鹅潭万象城":[23.1050,113.2290],
+"广州站":[23.1500,113.2580],"佛山站":[23.0450,113.1150],"嘉香源（彩虹旗舰店）":[23.0280,113.1050],"辉记甜品（禅城店）":[23.0290,113.1100],
+"岭南天地":[23.0305,113.1110],"佛山祖庙":[23.0285,113.1120],"良爷海鲜码头（岭南大道店）":[23.0600,113.1300],"千灯湖·灯湖西街":[23.0450,113.1500],
+"芸香居·老广茶楼（东川路）":[23.1258,113.2880],"中山纪念堂":[23.1335,113.2680],"南越王博物院（王墓展区）":[23.1400,113.2615],"铭少·食鸡专门店（盘福路）":[23.1395,113.2595],
+"白马服装市场":[23.1475,113.2575],"红棉国际时装城":[23.1490,113.2610],"越秀公园（五羊石像）":[23.1400,113.2690],"超记煲仔饭（北京路店）":[23.1250,113.2700],
+"广州南站":[22.9890,113.2700],"顺顺得（清晖园店）":[22.8425,113.2560],"清晖园":[22.8430,113.2540],"华盖路步行街":[22.8435,113.2565],"粤品记金牌煲仔饭":[22.8410,113.2580],
+"金榜上街":[22.8530,113.2470],"银记老铺糖水":[22.8525,113.2475],"顺仙烧鹅":[22.8400,113.2620],
+"广东省博物馆":[23.1155,113.3290],"大鸽饭（兴盛路店）":[23.1185,113.3325],"花城广场":[23.1190,113.3270],"海心沙":[23.1135,113.3285],"海心桥":[23.1095,113.3255],
+"有轨电车广州塔站":[23.1065,113.3270],"广州塔":[23.1065,113.3245],"大良毋米粥（冼村店）":[23.1255,113.3365],
+"点都德（北京路贰店）":[23.1270,113.2700],"沙河服装批发市场":[23.1530,113.3050],"五谷渔粉（沙河店）":[23.1525,113.3040]
+};
+const MM={z:13,cx:0,cy:0,pts:[],me:null};
+const TS=256;
+function lx(lng,z){return (lng+180)/360*TS*Math.pow(2,z)}
+function ly(lat,z){const s=Math.sin(lat*Math.PI/180);return (0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*TS*Math.pow(2,z)}
+function mapEl(){return document.getElementById("mapBox")}
+function mapFit(){
+ const P=MM.pts.filter(p=>p.ll);if(!P.length){MM.z=12;MM.cx=lx(113.27,12);MM.cy=ly(23.12,12);return}
+ const W=mapEl().clientWidth||360,H=mapEl().clientHeight||300;
+ let z=16;for(;z>=9;z--){const xs=P.map(p=>lx(p.ll[1],z)),ys=P.map(p=>ly(p.ll[0],z));if(Math.max(...xs)-Math.min(...xs)<W-70&&Math.max(...ys)-Math.min(...ys)<H-70)break}
+ MM.z=z;const xs=P.map(p=>lx(p.ll[1],z)),ys=P.map(p=>ly(p.ll[0],z));MM.cx=(Math.max(...xs)+Math.min(...xs))/2;MM.cy=(Math.max(...ys)+Math.min(...ys))/2;
+}
+function mapDraw(){
+ const el=mapEl();if(!el)return;const W=el.clientWidth,H=el.clientHeight,z=MM.z,n=Math.pow(2,z);
+ const x0=MM.cx-W/2,y0=MM.cy-H/2;let h="";
+ for(let tx=Math.floor(x0/TS);tx<=Math.floor((x0+W)/TS);tx++)for(let ty=Math.floor(y0/TS);ty<=Math.floor((y0+H)/TS);ty++){
+  if(ty<0||ty>=n)continue;const wx=((tx%n)+n)%n,s=((wx+ty)%4)+1;
+  h+=`<img class="mt" style="left:${tx*TS-x0}px;top:${ty*TS-y0}px" src="https://webrd0${s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=${wx}&y=${ty}&z=${z}" alt="">`}
+ const pp=MM.pts.filter(p=>p.ll).map(p=>({...p,x:lx(p.ll[1],z)-x0,y:ly(p.ll[0],z)-y0}));
+ h+=`<svg class="mline" width="${W}" height="${H}"><polyline points="${pp.map(p=>p.x+","+p.y).join(" ")}"/></svg>`;
+ h+=pp.map(p=>`<div class="mk" style="left:${p.x}px;top:${p.y}px" onclick="mapPop(${p.i})">${p.i+1}</div>`).join("");
+ if(MM.me){const mx=lx(MM.me[1],z)-x0,my=ly(MM.me[0],z)-y0;h+=`<div class="mme" style="left:${mx}px;top:${my}px"></div>`}
+ el.querySelector(".mlayer").innerHTML=h;
+}
+function mapZoom(d,fx,fy){
+ const el=mapEl(),W=el.clientWidth,H=el.clientHeight,nz=Math.min(18,Math.max(8,MM.z+d));if(nz===MM.z)return;
+ fx=fx??W/2;fy=fy??H/2;const k=Math.pow(2,nz-MM.z),wx=MM.cx-W/2+fx,wy=MM.cy-H/2+fy;
+ MM.cx=wx*k-fx+W/2;MM.cy=wy*k-fy+H/2;MM.z=nz;mapDraw();
+}
+function mapPop(i){
+ const p=MM.pts[i],L=PLACES[DAYS[mcur]][i];if(!p.ll)return;
+ MM.cx=lx(p.ll[1],MM.z);MM.cy=ly(p.ll[0],MM.z);mapDraw();
+ const b=document.getElementById("mPop");
+ b.innerHTML=`<div><b>${i+1}. ${L[1]}</b><small>${L[0]} · ${L[3]}｜位置为大概位置</small></div><a href="javascript:void(0)" onclick="nav('${L[2]}','${L[3]}')">导航</a>`;
+ b.classList.remove("hide");
+}
+function wgs2gcj(lat,lng){
+ const a=6378245,ee=0.00669342162296594323,PI=Math.PI;
+ function tl(x,y){let r=-100+2*x+3*y+0.2*y*y+0.1*x*y+0.2*Math.sqrt(Math.abs(x));r+=(20*Math.sin(6*x*PI)+20*Math.sin(2*x*PI))*2/3;r+=(20*Math.sin(y*PI)+40*Math.sin(y/3*PI))*2/3;r+=(160*Math.sin(y/12*PI)+320*Math.sin(y*PI/30))*2/3;return r}
+ function tg(x,y){let r=300+x+2*y+0.1*x*x+0.1*x*y+0.1*Math.sqrt(Math.abs(x));r+=(20*Math.sin(6*x*PI)+20*Math.sin(2*x*PI))*2/3;r+=(20*Math.sin(x*PI)+40*Math.sin(x/3*PI))*2/3;r+=(150*Math.sin(x/12*PI)+300*Math.sin(x/30*PI))*2/3;return r}
+ let dLat=tl(lng-105,lat-35),dLng=tg(lng-105,lat-35);const rad=lat/180*PI;let m=Math.sin(rad);m=1-ee*m*m;const sm=Math.sqrt(m);
+ dLat=dLat*180/((a*(1-ee))/(m*sm)*PI);dLng=dLng*180/(a/sm*Math.cos(rad)*PI);return[lat+dLat,lng+dLng];
+}
+function mapLocate(){
+ if(!navigator.geolocation){alert("这个浏览器不能定位");return}
+ navigator.geolocation.getCurrentPosition(p=>{MM.me=wgs2gcj(p.coords.latitude,p.coords.longitude);MM.z=Math.max(MM.z,15);MM.cx=lx(MM.me[1],MM.z);MM.cy=ly(MM.me[0],MM.z);mapDraw()},
+  ()=>alert("拿不到位置，请在手机设置里允许定位"),{enableHighAccuracy:true,timeout:10000});
+}
+function mapInit(){
+ const el=mapEl();if(!el||el.dataset.ok)return;el.dataset.ok=1;
+ let pts=new Map(),last=null,pinch=null,moved=false;
+ el.addEventListener("pointerdown",e=>{el.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moved=false;
+  if(pts.size===2){const[a,b]=[...pts.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}else last=[e.clientX,e.clientY]});
+ el.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pts.size===2&&pinch){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d/pinch>1.6){mapZoom(1);pinch=d}else if(d/pinch<0.6){mapZoom(-1);pinch=d}return}
+  if(last){const dx=e.clientX-last[0],dy=e.clientY-last[1];if(Math.abs(dx)+Math.abs(dy)>2)moved=true;MM.cx-=dx;MM.cy-=dy;last=[e.clientX,e.clientY];mapDraw()}});
+ const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(!pts.size)last=null;else last=[...pts.values()][0]};
+ el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);
+ el.addEventListener("wheel",e=>{e.preventDefault();const r=el.getBoundingClientRect();mapZoom(e.deltaY<0?1:-1,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+ let lt=0;el.addEventListener("pointerup",e=>{const t=Date.now();if(!moved&&t-lt<300){const r=el.getBoundingClientRect();mapZoom(1,e.clientX-r.left,e.clientY-r.top)}lt=t});
+ window.addEventListener("resize",()=>{if(document.getElementById("p-map").classList.contains("active"))mapDraw()});
+}
+function mapShow(){
+ mapInit();const L=PLACES[DAYS[mcur]]||[];
+ MM.pts=L.map((p,i)=>({i,ll:GEO[p[1]]||null}));
+ document.getElementById("mPop").classList.add("hide");
+ requestAnimationFrame(()=>{mapFit();mapDraw()});
 }
 
 renderHome();renderDays();renderFood();renderTrip();renderMap();
