@@ -116,6 +116,43 @@ details.card summary::after{content:"＋";float:right;color:var(--muted)}details
 .check{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}.check:last-child{border:none}
 .check.done .ct{text-decoration:line-through;color:var(--muted)}.ct{font-size:14px;flex:1;font-weight:700}.ct small{display:block;color:var(--muted);font-size:12px;margin-top:2px;font-weight:400}
 
+/* 智能提醒 */
+.rm{background:var(--brown);color:var(--cream);border-radius:18px;padding:16px;margin:16px 0 12px}
+.rm h3{font-size:17px;letter-spacing:1px;display:flex;justify-content:space-between;align-items:baseline}
+.rm h3 small{font-size:11px;font-weight:400;opacity:.75;font-style:italic}
+.rm .nx{background:rgba(246,238,223,.12);border-radius:12px;padding:10px 12px;margin-top:10px}
+.rm .nx .lb{font-size:11px;opacity:.75}.rm .nx .tt{font-size:15px;font-weight:800;margin-top:2px;line-height:1.4}.rm .nx .ct{font-size:12px;opacity:.85;margin-top:3px;line-height:1.5}
+.rm ul{list-style:none;margin-top:8px}.rm li{font-size:13px;line-height:1.55;padding:8px 0;border-top:1px dashed rgba(246,238,223,.25);display:flex;gap:8px}
+.rm li svg{flex:0 0 16px;width:16px;height:16px;stroke:var(--cream);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.rm li .w{font-size:11px;opacity:.7;display:block}
+.rm .nbtn{margin-top:10px;background:var(--cream);color:var(--brown);border:none;border-radius:16px;padding:6px 12px;font-size:12px;font-weight:800;font-family:inherit}
+/* 天气 */
+.wx{background:var(--white);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(90,52,24,.06)}
+.wx .city{display:flex;gap:6px}
+.wx .city button{border:1.5px solid var(--brown);background:transparent;color:var(--brown);border-radius:14px;padding:3px 10px;font-size:12px;font-weight:700;font-family:inherit}
+.wx .city button.on{background:var(--brown);color:var(--cream)}
+.wx .now{display:flex;align-items:center;gap:14px;margin-top:12px}
+.wx .now svg{flex:0 0 56px;width:56px;height:56px;stroke:var(--brown);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wx .temp{font-size:40px;font-weight:900;line-height:1}
+.wx .desc{font-size:12.5px;color:var(--brown2);margin-top:4px;line-height:1.6}
+.wx .adv{font-size:12.5px;background:var(--cream);border-radius:10px;padding:8px 10px;margin-top:10px;line-height:1.6}
+.wx .ttl{font-size:12px;font-weight:800;margin-top:14px}
+.wx .row7{display:flex;gap:6px;overflow-x:auto;margin-top:8px;scrollbar-width:none}.wx .row7::-webkit-scrollbar{display:none}
+.wx .d{flex:0 0 64px;text-align:center;background:var(--cream);border-radius:12px;padding:8px 2px;font-size:11px;line-height:1.4}
+.wx .d svg{width:24px;height:24px;stroke:var(--brown);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;margin:3px auto}
+.wx .d b{display:block;font-size:12px}.wx .d .rp{color:var(--brown2);font-size:10px}
+.wx .upd{font-size:10.5px;color:var(--muted);margin-top:8px;text-align:right}
+/* 汇率 */
+.fx{background:var(--white);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(90,52,24,.06)}
+.fx .row{display:flex;align-items:center;gap:8px;margin-top:10px}
+.fx .box{flex:1;min-width:0;background:var(--cream);border-radius:12px;padding:8px 12px}
+.fx .box small{font-size:11px;color:var(--muted);display:block}
+.fx .box input{width:100%;border:none;background:transparent;font-size:22px;font-weight:900;color:var(--brown);font-family:inherit;outline:none}
+.fx .sw{flex:0 0 36px;height:36px;border-radius:50%;border:1.5px solid var(--brown);background:var(--white);color:var(--brown);display:flex;align-items:center;justify-content:center}
+.fx .quick{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.fx .quick button{border:1.5px solid var(--brown);background:transparent;color:var(--brown);border-radius:14px;padding:4px 10px;font-size:12px;font-weight:700;font-family:inherit}
+.fx .rate{font-size:11.5px;color:var(--brown2);margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;line-height:1.5}
+
 nav{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));background:var(--white);display:flex;border-radius:26px;box-shadow:0 6px 20px rgba(90,52,24,.15);z-index:20;padding:6px 4px}
 nav button{flex:1;border:none;background:none;padding:6px 0 4px;font-size:11px;color:#B9A896;font-family:inherit;font-weight:700}
 nav button svg{display:block;margin:0 auto 2px}
@@ -140,6 +177,15 @@ nav button.on{color:var(--brown)}
  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></symbol>
  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></symbol>
  <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="4.5" ry="3.8"/><circle cx="6" cy="10" r="1.8"/><circle cx="9.5" cy="6.5" r="1.8"/><circle cx="14.5" cy="6.5" r="1.8"/><circle cx="18" cy="10" r="1.8"/></symbol>
+ <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/></symbol>
+ <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></symbol>
+ <symbol id="i-coin" viewBox="0 0 48 48"><ellipse cx="24" cy="14" rx="14" ry="6"/><path d="M10 14v10c0 3.3 6.3 6 14 6s14-2.7 14-6V14"/><path d="M10 24v10c0 3.3 6.3 6 14 6s14-2.7 14-6V24"/></symbol>
+ <symbol id="w-sun" viewBox="0 0 48 48"><circle cx="24" cy="24" r="9"/><path d="M24 5v5M24 38v5M5 24h5M38 24h5M10.5 10.5l3.5 3.5M34 34l3.5 3.5M37.5 10.5L34 14M14 34l-3.5 3.5"/></symbol>
+ <symbol id="w-pc" viewBox="0 0 48 48"><circle cx="18" cy="17" r="7"/><path d="M18 4v3M5 17h3M8.5 7.5l2 2M27.5 7.5l-2 2"/><path d="M16 38h20a8 8 0 000-16 11 11 0 00-20 4 6 6 0 000 12z"/></symbol>
+ <symbol id="w-cloud" viewBox="0 0 48 48"><path d="M13 36h22a9 9 0 000-18 12 12 0 00-22 4 7 7 0 000 14z"/></symbol>
+ <symbol id="w-rain" viewBox="0 0 48 48"><path d="M13 28h22a9 9 0 000-18 12 12 0 00-22 4 7 7 0 000 14z"/><path d="M16 34l-2 6M24 34l-2 6M32 34l-2 6"/></symbol>
+ <symbol id="w-storm" viewBox="0 0 48 48"><path d="M13 28h22a9 9 0 000-18 12 12 0 00-22 4 7 7 0 000 14z"/><path d="M25 30l-5 8h6l-4 7"/></symbol>
+ <symbol id="w-fog" viewBox="0 0 48 48"><path d="M8 18h32M5 26h38M10 34h28"/></symbol>
 </svg>
 
 <main>
@@ -152,6 +198,23 @@ nav button.on{color:var(--brown)}
   <div class="en">9 Days 8 Nights · 12.12 – 12.20</div>
   <div class="cd" id="cd"></div>
  </div>
+
+ <div class="rm">
+  <h3>智能提醒<small>Smart Reminder</small></h3>
+  <div class="nx" id="rmNext"></div>
+  <ul id="rmList"></ul>
+  <button class="nbtn" id="nBtn" onclick="enableNotify()">开启通知提醒</button>
+ </div>
+
+ <div class="wx">
+  <div class="wrow"><div><b style="font-size:16px">实时天气</b><div style="font-size:11px;color:var(--muted);font-style:italic">Weather</div></div><div class="city" id="wxCity"></div></div>
+  <div class="now" id="wxNow"><div style="font-size:13px;color:var(--muted)">天气加载中…</div></div>
+  <div class="adv" id="wxAdv" style="display:none"></div>
+  <div class="ttl">行程天气预报（按每天所在城市）</div>
+  <div class="row7" id="wxTrip"></div>
+  <div class="upd" id="wxUpd"></div>
+ </div>
+
  <div class="duo">
   <a onclick="go('plan')"><svg class="i"><use href="#i-cal"/></svg><b>每日行程</b><small>Daily Plan</small></a>
   <div class="sep"></div>
@@ -166,6 +229,18 @@ nav button.on{color:var(--brown)}
   <button class="tile" onclick="go('trip');jump('s-rail')"><svg class="i"><use href="#i-train"/></svg><b>高铁</b><small>TRAIN</small></button>
   <button class="tile" onclick="go('trip');jump('s-hotel')"><svg class="i"><use href="#i-bed"/></svg><b>酒店</b><small>HOTEL</small></button>
  </div>
+
+ <div class="fx">
+  <div class="wrow"><div><b style="font-size:16px">汇率转换</b><div style="font-size:11px;color:var(--muted);font-style:italic">MYR ⇄ CNY</div></div><svg class="s" style="width:30px;height:30px;stroke:var(--brown2)"><use href="#i-coin"/></svg></div>
+  <div class="row">
+   <div class="box"><small id="fxL1"></small><input id="fxA" type="number" inputmode="decimal" value="100"></div>
+   <button class="sw" onclick="fxSwap()"><svg class="s" style="width:18px;height:18px"><use href="#i-swap"/></svg></button>
+   <div class="box"><small id="fxL2"></small><input id="fxB" type="number" inputmode="decimal"></div>
+  </div>
+  <div class="quick" id="fxQuick"></div>
+  <div class="rate"><span id="fxRate"></span><button class="copy" style="flex:0 0 auto" onclick="loadFx(true)">更新汇率</button></div>
+ </div>
+
  <div class="wcard"><div class="wrow"><div><h4>欢迎来到广佛顺</h4><div class="sub">广州 → 佛山 → 广州 → 顺德 → 广州</div></div><button class="btn" onclick="go('plan')">看行程</button></div></div>
  <div class="strip" onclick="go('trip');jump('s-check')"><span>出发前检查清单</span><span id="ckTxt"></span></div>
  <div class="dash2">
@@ -353,14 +428,14 @@ const TRANS=[
 ["酒店 → 广州站 → 佛山站","滴滴约¥20＋C7125","12/15 07:45","验票口2号门"],
 ["千灯湖 → 佛山站 → 广州站","滴滴＋G5694＋滴滴","12/15 20:15","验票口3A"],
 ["酒店 → 广州南站 → 顺德","滴滴约¥30＋C7627","12/17 08:30","验票口3号门/A3"],
-["顺德 → 广州南站","网约车＋C7706","12/17 20:35前到站","验票口B口"],
+["顺德 → 广州","网约车＋C7706","12/17 20:35前到站","验票口B口"],
 ["酒店 → 白云机场 T2","预约网约车","12/20 04:30","前一晚预约"]
 ];
 const CHECK=[
 ["抢广东省博物馆门票","12/11 22:00 开VPN；抢不到12号落地后买；没票买特展票"],
 ["确认醒狮表演场次","出发前1周"],
 ["下载 Autogate App","KLIA T1 自助值机使用"],
-["Boarding Pass 出票","去程 11/12 14:00；回程 18/12 12:00"],
+["Boarding Pass 出票","去程 11/12 2pm；回程 18/12 12:00"],
 ["检查托运行李没有电池/充电宝","托运1×23kg/人；手提1×8kg/人"],
 ["开通美团/饿了么","宵夜外卖备用"],
 ["开通支付宝/微信乘车码","广州地铁扫码进出闸"],
@@ -378,10 +453,13 @@ const amap=q=>"https://uri.amap.com/search?keyword="+encodeURIComponent(q);
 const ic=(id,c="m")=>`<svg class="${c}"><use href="#${id}"/></svg>`;
 function clean(n){return n.replace(/（.*?）|\(.*?\)/g,"").split(/[＋+]/)[0].trim()}
 function cp(t){if(navigator.clipboard)navigator.clipboard.writeText(t);alert("已复制："+t)}
+const T=(d,t)=>new Date(`2026-12-${d}T${t}:00+08:00`);
+const fmt=dt=>`${dt.getMonth()+1}/${dt.getDate()} ${String(dt.getHours()).padStart(2,"0")}:${String(dt.getMinutes()).padStart(2,"0")}`;
+function dur(ms){const m=Math.round(ms/6e4);if(m<60)return m+" 分钟";const h=Math.floor(m/60);if(h<24)return h+" 小时 "+(m%60)+" 分";return Math.floor(h/24)+" 天 "+(h%24)+" 小时"}
 let cur=0;(function(){const n=new Date();if(n.getFullYear()===2026&&n.getMonth()===11){const i=DAYS.indexOf(String(n.getDate()));if(i>=0)cur=i}})();
 
 function renderHome(){
- const s=new Date("2026-12-12T17:15:00+08:00"),e=new Date("2026-12-20T23:59:00+08:00"),n=new Date(),d=Math.ceil((s-n)/864e5);
+ const s=T("12","17:15"),e=T("20","23:59"),n=new Date(),d=Math.ceil((s-n)/864e5);
  document.getElementById("cd").innerHTML=d>0?`${ic("i-fly")}还有<b>${d}</b>天出发`:(n<e?`${ic("i-paw")}旅行进行中，玩得开心`:`${ic("i-paw")}旅程已完成，欢迎回家`);
  const o=OVERVIEW[cur];
  document.getElementById("todayTxt").textContent=`<${o[0]} ${o[2]}｜${o[3]}>`;
@@ -431,7 +509,7 @@ function renderTrip(){
 <div class="sec" id="s-flight">机票 Flight</div>
 <div class="tk"><div class="fr"><div><small>Kuala Lumpur</small><div class="big">KUL</div><small>KLIA T1 · 17:15</small></div>
 <div class="mid">${ic("i-plane","s")}<b>CZ8348</b><div class="ln"></div>12 Dec 去程</div><div style="text-align:right"><small>Guangzhou</small><div class="big">CAN</div><small>白云 T2 · 21:25</small></div></div>
-<div class="g3"><div>座位<b>31ABCH</b></div><div>订位号<b>PCHHXP</b></div><div>出票<b>11/12 14:00</b></div></div></div>
+<div class="g3"><div>座位<b>31ABCH</b></div><div>订位号<b>PCHHXP</b></div><div>出票<b>11/12 2pm</b></div></div></div>
 <div class="tk"><div class="fr"><div><small>Guangzhou</small><div class="big">CAN</div><small>白云 T2 · 08:15</small></div>
 <div class="mid">${ic("i-plane","s")}<b>CZ349</b><div class="ln"></div>20 Dec 回程</div><div style="text-align:right"><small>Kuala Lumpur</small><div class="big">KUL</div><small>KLIA · 12:20</small></div></div>
 <div class="g3"><div>座位<b>57ABCD</b></div><div>订位号<b>PCHHXP</b></div><div>出票<b>18/12 12:00</b></div></div>
@@ -447,7 +525,7 @@ function renderTrip(){
 ${rail("C7125","广州站","佛山站","15 Dec 去程","08:32","08:51","2号门","017 ABCD","08:15前到广州站；酒店滴滴约¥20")}
 ${rail("G5694","佛山站","广州站","15 Dec 回程","21:25","21:44","3A","004 ABCD","最晚20:15离开千灯湖")}
 ${rail("C7627","广州南站","顺德","17 Dec 去程","09:29","09:40","3号门/A3","009A 008F 008C 009C","09:00前到广州南站")}
-${rail("C7706","顺德","广州南站","17 Dec 回程","20:55","21:06","B口","012 ACDF","20:35前到站")}
+${rail("C7706","顺德","广州","17 Dec 回程","20:55","21:06","B口","012 ACDF","20:35前到站")}
 
 <div class="sec" id="s-hotel">酒店 Hotel</div>
 <div class="card"><h3 style="font-size:16px;line-height:1.4">广州北京路步行街东山口地铁站亚朵酒店</h3>
@@ -475,8 +553,8 @@ ${TRANS.map(t=>`<div class="card"><div class="wrow"><b style="font-size:14px">${
 <li><span>步行约900米到<b>东山口站</b></span></li>
 <li><span><b>1号线</b>往西塱，2站到<b>公园前</b></span></li>
 <li><span>站内换乘<b>2号线</b>往广州南站，坐到终点</span></li></ol></details>
-<div style="text-align:center;margin:18px 0 6px"><button class="copy" style="padding:6px 14px" onclick="if(confirm('清除所有打勾记录？')){localStorage.clear();location.reload()}">清除所有打勾记录</button></div>
-<div style="text-align:center"><img src="logo.png" alt="" style="width:70px"><div style="font-size:11px;color:var(--muted)">一路平安 · Have a nice trip · 黎哲铭出品</div></div>`;
+<div style="text-align:center;margin:18px 0 6px"><button class="copy" style="padding:6px 14px" onclick="if(confirm('清除所有打勾记录？')){['shiba_done','shiba_ck','shiba_klia','shiba_fired'].forEach(k=>localStorage.removeItem(k));location.reload()}">清除所有打勾记录</button></div>
+<div style="text-align:center"><img src="logo.png" alt="" style="width:70px"><div style="font-size:11px;color:var(--muted)">一路平安 · Have a nice trip</div></div>`;
 }
 function kt(i){klia[i]=!klia[i];SS("shiba_klia",klia);renderTrip()}
 function ck(i){cks[i]=!cks[i];SS("shiba_ck",cks);renderTrip();renderHome();jump('s-check',false)}
@@ -488,7 +566,133 @@ function go(p){
 }
 function jump(id,smooth=true){setTimeout(()=>{const e=document.getElementById(id);if(e)e.scrollIntoView({behavior:smooth?"smooth":"auto",block:"start"})},60)}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.p));
+
+/* ===== 智能提醒 ===== */
+const REM=[
+ ["11","14:00","11","16:00","去程 Boarding Pass 今天 2pm 出票（Booking Number：PCHHXP）"],
+ ["11","20:00","11","22:30","今晚 22:00 开 VPN 抢广东省博物馆门票（18号上午）"],
+ ["12","08:00","12","16:00","今天出发：带护照；托运行李不能有电池 / 充电宝；KLIA T1 用 Autogate App 自助值机"],
+ ["12","21:25","12","23:15","地铁机场北末班 23:15，22:45 前进不了站就直接叫滴滴（¥80–120）"],
+ ["13","12:15","13","13:00","圣心大教堂周日只开 13:00–14:30，13:00 要准时到"],
+ ["13","17:00","13","18:45","周生记 19:00 关门，晚餐先去周生记买太爷鸡"],
+ ["14","20:00","14","23:30","明天 07:45 出发去广州站，搭 C7125（验票口 2号门，座位 017 ABCD）"],
+ ["14","20:45","14","21:30","白鹅潭渡轮末班约 22:00，21:30 前回到码头"],
+ ["15","07:15","15","08:32","C7125 08:32 开车，08:15 前到广州站，验票口 2号门"],
+ ["15","13:30","15","14:00","醒狮＋武术 14:00 开始，13:50 前到场占位"],
+ ["15","19:45","15","20:20","最晚 20:15 离开千灯湖，G5694 21:25 开，验票口 3A"],
+ ["16","08:00","16","22:00","今天要买明天的清晖园门票（¥15 × 4）"],
+ ["16","11:45","16","14:00","铭少 14:00 休息，要在 14:00 前吃完"],
+ ["16","20:00","16","23:30","明天 08:30 出发去广州南站，搭 C7627（验票口 3号门/A3）"],
+ ["17","08:00","17","09:29","C7627 09:29 开车，09:00 前到广州南站，验票口 3号门/A3"],
+ ["17","19:00","17","20:55","C7706 20:55 开车，20:35 前到站，验票口 B口"],
+ ["18","09:00","18","10:30","今天 10:00 出门去广东省博物馆，记得带护照"],
+ ["18","12:00","18","13:00","回程 Boarding Pass 今天 12:00 出票"],
+ ["18","15:00","18","19:00","晚餐大良毋米粥建议先订位：020-38399000"],
+ ["19","18:00","19","23:59","预约明早 04:30 的网约车（目的地：白云机场 T2）"],
+ ["19","20:00","19","23:59","整理行李：托运不能放电池 / 充电宝；手提 8kg、托运 23kg"],
+ ["20","04:00","20","05:00","04:30–05:00 退房出发去白云机场 T2，CZ349 08:15 起飞"]
+].map(r=>({a:T(r[0],r[1]),b:T(r[2],r[3]),t:r[4]}));
+let wxTip="";
+function renderRem(){
+ const n=new Date(),items=S.map(r=>({a:T(r[0],r[1]),b:r[2]?T(r[0],r[2]):null,r}));
+ const now=items.find(x=>x.a<=n&&x.b&&n<x.b),next=items.find(x=>x.a>n);
+ let h="";
+ if(now)h+=`<div class="lb">正在进行</div><div class="tt">${now.r[3]}</div><div class="ct">${now.r[1]}–${now.r[2]}${now.r[5]&&now.r[5]!=="—"?"｜"+now.r[5]:""}</div>`;
+ if(next)h+=`<div class="lb" ${now?'style="margin-top:10px"':""}>下一项 · ${dur(next.a-n)}后</div><div class="tt">${next.r[3]}</div><div class="ct">${fmt(next.a)}${next.r[5]&&next.r[5]!=="—"?"｜"+next.r[5]:""}</div>`;
+ if(!now&&!next)h=`<div class="tt">行程已全部完成，欢迎回家</div>`;
+ document.getElementById("rmNext").innerHTML=h;
+ const act=REM.filter(x=>x.a<=n&&n<x.b),soon=REM.filter(x=>x.a>n).slice(0,act.length?1:2);
+ const li=[...act.map(x=>`<li>${ic("i-bell")}<span><b>${x.t}</b></span></li>`)];
+ if(wxTip)li.push(`<li>${ic("i-bell")}<span>${wxTip}</span></li>`);
+ soon.forEach(x=>li.push(`<li>${ic("i-bell")}<span>${x.t}<span class="w">${fmt(x.a)} 提醒</span></span></li>`));
+ document.getElementById("rmList").innerHTML=li.join("");
+ const b=document.getElementById("nBtn");
+ if(!("Notification" in window))b.style.display="none";
+ else if(Notification.permission==="granted"&&LS("shiba_notify"))b.textContent="通知提醒已开启";
+}
+function enableNotify(){
+ if(!("Notification" in window)){alert("这个浏览器不支持通知");return}
+ Notification.requestPermission().then(p=>{if(p==="granted"){SS("shiba_notify",1);notify("ShibaGo 通知已开启","到了提醒时间会在这里通知你");renderRem()}else alert("没有开启通知权限，可以在手机设置里开启")});
+}
+function notify(title,body){
+ if(Notification.permission!=="granted")return;
+ if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(title,{body,icon:"icon-192.png",badge:"icon-192.png"}));
+ else try{new Notification(title,{body,icon:"icon-192.png"})}catch(e){}
+}
+function checkNotify(){
+ if(!LS("shiba_notify")||!("Notification" in window)||Notification.permission!=="granted")return;
+ const n=new Date(),f=LS("shiba_fired")||{};
+ REM.forEach((x,i)=>{if(x.a<=n&&n<x.b&&!f["r"+i]){notify("ShibaGo 提醒",x.t);f["r"+i]=1}});
+ S.forEach((r,i)=>{const d=T(r[0],r[1])-n;if(d>0&&d<=15*6e4&&!f["s"+i]){notify("15 分钟后："+r[3],r[1]+(r[5]&&r[5]!=="—"?"｜"+r[5]:""));f["s"+i]=1}});
+ SS("shiba_fired",f);
+}
+
+/* ===== 实时天气 ===== */
+const CITY={广州:[23.13,113.26],佛山:[23.02,113.12],顺德:[22.84,113.29]};
+const DAYCITY={"12":"广州","13":"广州","14":"广州","15":"佛山","16":"广州","17":"顺德","18":"广州","19":"广州","20":"广州"};
+let wxCity=DAYCITY[DAYS[cur]]||"广州",WX=LS("shiba_wx")||{};
+function wcode(c){if(c===0)return["晴","w-sun"];if(c<=2)return[c===1?"晴间多云":"多云","w-pc"];if(c===3)return["阴","w-cloud"];if(c<=48)return["雾","w-fog"];if(c<=57)return["毛毛雨","w-rain"];if(c<=65)return[c===61?"小雨":c===63?"中雨":"大雨","w-rain"];if(c<=67)return["冻雨","w-rain"];if(c<=77)return["雪","w-cloud"];if(c<=82)return[c===82?"强阵雨":"阵雨","w-rain"];return["雷雨","w-storm"]}
+const wic=id=>`<svg><use href="#${id}"/></svg>`;
+async function loadWx(){
+ try{await Promise.all(Object.entries(CITY).map(async([k,[la,lo]])=>{
+  const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FShanghai&forecast_days=16`);
+  if(!r.ok)throw 0;WX[k]=await r.json()}));WX._t=Date.now();SS("shiba_wx",WX)}catch(e){}
+ renderWx();
+}
+function renderWx(){
+ document.getElementById("wxCity").innerHTML=Object.keys(CITY).map(c=>`<button class="${c===wxCity?"on":""}" onclick="wxCity='${c}';renderWx()">${c}</button>`).join("");
+ const d=WX[wxCity];
+ if(!d||!d.current){document.getElementById("wxNow").innerHTML=`<div style="font-size:13px;color:var(--muted)">暂时拿不到天气，连上网络后会自动更新</div>`;return}
+ const c=d.current,[tx,ico]=wcode(c.weather_code),dl=d.daily,today=new Date(Date.now()+8*36e5).toISOString().slice(0,10),k=Math.max(0,dl.time.indexOf(today));
+ const rp=dl.precipitation_probability_max[k]??0,mn=dl.temperature_2m_min[k],mx=dl.temperature_2m_max[k];
+ document.getElementById("wxNow").innerHTML=`${wic(ico)}<div><div class="temp">${Math.round(c.temperature_2m)}°</div><div class="desc">${wxCity} · ${tx}｜体感 ${Math.round(c.apparent_temperature)}°｜湿度 ${c.relative_humidity_2m}%<br>今天 ${Math.round(mn)}° – ${Math.round(mx)}°｜降雨概率 ${rp}%</div></div>`;
+ const tips=[];
+ if(rp>=50)tips.push("降雨概率高，出门记得带伞");else if(rp>=30)tips.push("可能有雨，建议带折叠伞");
+ if(mn<=12)tips.push("早晚偏冷，带件外套");else if(mn<=16)tips.push("早晚有点凉，可带件薄外套");
+ if(mx>=28)tips.push("白天较热，多喝水");
+ const adv=document.getElementById("wxAdv");adv.style.display=tips.length?"block":"none";adv.textContent=tips.join("；");
+ wxTip=tips.length?`${wxCity}今天：${tips.join("；")}`:"";
+ let row="";
+ DAYS.forEach(dd=>{const cy=DAYCITY[dd],w=WX[cy];if(!w||!w.daily)return;const j=w.daily.time.indexOf("2026-12-"+dd);
+  if(j<0){row+=`<div class="d">12/${dd}${wic("w-cloud")}<b>—</b><span class="rp">${cy}<br>未到预报</span></div>`;return}
+  const[t2,i2]=wcode(w.daily.weather_code[j]);
+  row+=`<div class="d">12/${dd}${wic(i2)}<b>${Math.round(w.daily.temperature_2m_min[j])}°/${Math.round(w.daily.temperature_2m_max[j])}°</b><span class="rp">${cy} · ${t2}<br>雨 ${w.daily.precipitation_probability_max[j]??"-"}%</span></div>`});
+ document.getElementById("wxTrip").innerHTML=row;
+ document.getElementById("wxUpd").textContent=WX._t?`更新于 ${fmt(new Date(WX._t))}｜资料来源 Open-Meteo`:"";
+ renderRem();
+}
+
+/* ===== 汇率转换 ===== */
+let FX=LS("shiba_fx")||{r:null,t:0},fxDir=1;
+async function loadFx(force){
+ if(!force&&FX.r&&Date.now()-FX.t<6*36e5){renderFx();return}
+ try{const r=await fetch("https://open.er-api.com/v6/latest/MYR");const j=await r.json();if(j.rates&&j.rates.CNY){FX={r:j.rates.CNY,t:Date.now()};SS("shiba_fx",FX)}else throw 0}catch(e){if(force)alert("更新失败，请检查网络")}
+ renderFx();
+}
+const rate=()=>FX.r||1.6;
+function fxCalc(from){
+ const A=document.getElementById("fxA"),B=document.getElementById("fxB"),r=fxDir===1?rate():1/rate();
+ if(from==="B"){const v=parseFloat(B.value);A.value=isNaN(v)?"":(v/r).toFixed(2)}
+ else{const v=parseFloat(A.value);B.value=isNaN(v)?"":(v*r).toFixed(2)}
+}
+function fxSwap(){fxDir*=-1;const A=document.getElementById("fxA"),B=document.getElementById("fxB"),t=A.value;A.value=B.value;renderFx()}
+function renderFx(){
+ const m="马币 MYR (RM)",c="人民币 CNY (¥)";
+ document.getElementById("fxL1").textContent=fxDir===1?m:c;document.getElementById("fxL2").textContent=fxDir===1?c:m;
+ const q=fxDir===1?[10,50,100,500,1000]:[10,50,100,200,500];
+ document.getElementById("fxQuick").innerHTML=q.map(v=>`<button onclick="document.getElementById('fxA').value=${v};fxCalc('A')">${fxDir===1?"RM":"¥"}${v}</button>`).join("");
+ document.getElementById("fxRate").textContent=FX.r?`RM1 = ¥${FX.r.toFixed(4)}｜¥1 = RM${(1/FX.r).toFixed(4)}｜${fmt(new Date(FX.t))} 更新`:"还没联网取得汇率，暂用参考值 RM1 = ¥1.60";
+ fxCalc("A");
+}
+document.getElementById("fxA").addEventListener("input",()=>fxCalc("A"));
+document.getElementById("fxB").addEventListener("input",()=>fxCalc("B"));
+
 renderHome();renderDays();renderFood();renderTrip();
+renderWx();renderFx();renderRem();
+loadWx();loadFx();checkNotify();
+setInterval(()=>{renderRem();checkNotify()},60000);
+setInterval(loadWx,30*60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){renderRem();checkNotify();loadWx();loadFx()}});
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js")}
 </script>
 </body>
