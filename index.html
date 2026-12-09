@@ -554,7 +554,7 @@ ${TRANS.map(t=>`<div class="card"><div class="wrow"><b style="font-size:14px">${
 <li><span><b>1号线</b>往西塱，2站到<b>公园前</b></span></li>
 <li><span>站内换乘<b>2号线</b>往广州南站，坐到终点</span></li></ol></details>
 <div style="text-align:center;margin:18px 0 6px"><button class="copy" style="padding:6px 14px" onclick="if(confirm('清除所有打勾记录？')){['shiba_done','shiba_ck','shiba_klia','shiba_fired'].forEach(k=>localStorage.removeItem(k));location.reload()}">清除所有打勾记录</button></div>
-<div style="text-align:center"><img src="logo.png" alt="" style="width:70px"><div style="font-size:11px;color:var(--muted)">一路平安 · Have a nice trip</div></div>`;
+<div style="text-align:center"><img src="logo.png" alt="" style="width:70px"><div style="font-size:11px;color:var(--muted)">一路平安 · Have a nice trip · 黎哲铭出品</div></div>`;
 }
 function kt(i){klia[i]=!klia[i];SS("shiba_klia",klia);const b=document.querySelector('#tickets .steps').children[i].querySelector('.chk');b.classList.toggle('on',klia[i]);b.textContent=klia[i]?'✓':''}
 function ck(i){cks[i]=!cks[i];SS("shiba_ck",cks);renderTrip();renderHome();jump('s-check',false)}
