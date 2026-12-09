@@ -83,7 +83,7 @@ details.card summary::after{content:"＋";float:right;color:var(--muted)}details
 .chip.on{background:var(--brown);color:var(--cream)}.chip.on b{color:var(--cream)}
 .dayhead{background:var(--brown);color:var(--cream);border-radius:18px;padding:16px;margin-bottom:12px;position:relative;overflow:hidden}
 .dayhead h3{font-size:19px;letter-spacing:1px}.dayhead p{font-size:12px;opacity:.85;margin-top:4px}
-.dayhead img{position:absolute;right:-6px;bottom:-14px;width:84px}
+.dayhead img{position:absolute;right:4px;bottom:-4px;width:88px}
 .bar{height:6px;background:rgba(246,238,223,.25);border-radius:4px;overflow:hidden;margin-top:10px;width:70%}.bar div{height:100%;background:var(--cream)}
 .it{display:flex;gap:10px;background:var(--white);border-radius:14px;padding:12px;margin-bottom:8px;box-shadow:0 2px 6px rgba(90,52,24,.05);align-items:flex-start}
 .it .tm{flex:0 0 50px;text-align:center;font-weight:900;font-size:13px;border-right:1.5px dashed var(--line);padding-right:8px;line-height:1.3}
@@ -171,7 +171,8 @@ details.card summary::after{content:"＋";float:right;color:var(--muted)}details
 .stop .acts button{background:var(--cream);color:var(--brown)}
 .mapw{position:relative;margin-bottom:12px}
 #mapBox{position:relative;height:330px;border-radius:18px;overflow:hidden;background:#EAE4D8;touch-action:none;box-shadow:0 2px 8px rgba(90,52,24,.08);user-select:none;-webkit-user-select:none}
-#mapBox .mbg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:var(--muted);line-height:1.7;padding:20px}
+#mapBox .mbg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:12px;color:var(--muted);line-height:1.7;padding:20px}
+#mapBox .mbg img{width:110px;margin-bottom:6px;opacity:.9}
 #mapBox .mlayer{position:absolute;inset:0}
 #mapBox .mt{position:absolute;width:256px;height:256px;pointer-events:none;-webkit-user-drag:none}
 #mapBox .mline{position:absolute;left:0;top:0;pointer-events:none}
@@ -186,6 +187,18 @@ details.card summary::after{content:"＋";float:right;color:var(--muted)}details
 #mPop div{flex:1;min-width:0}#mPop b{font-size:14px;display:block}#mPop small{font-size:11px;color:var(--muted)}
 #mPop a{background:var(--brown);color:var(--cream);text-decoration:none;border-radius:14px;padding:6px 12px;font-size:12px;font-weight:800}
 .stop{cursor:pointer}
+/* 柴犬 */
+.rm{position:relative;overflow:hidden}
+.rm .rdog{position:absolute;right:12px;bottom:6px;width:72px;pointer-events:none}
+.tool{position:relative}
+.wx,.fx{position:relative}
+.wx .pdog,.fx .pdog{position:absolute;right:10px;bottom:8px;width:60px;opacity:.95;pointer-events:none}
+.fx .rate{padding-right:64px}
+.banner{position:relative;overflow:hidden}
+.banner img.bdog{width:92px;margin:-10px -6px -18px 0}
+.empty{text-align:center;padding:18px 10px;color:var(--muted);font-size:13px}
+.empty img{width:120px;display:block;margin:0 auto 6px}
+.ptitle img{object-fit:contain}
 nav{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));background:var(--white);display:flex;border-radius:26px;box-shadow:0 6px 20px rgba(90,52,24,.15);z-index:20;padding:6px 4px}
 nav button{flex:1;border:none;background:none;padding:6px 0 4px;font-size:11px;color:#B9A896;font-family:inherit;font-weight:700}
 nav button svg{display:block;margin:0 auto 2px}
@@ -236,6 +249,7 @@ nav button.on{color:var(--brown)}
  </div>
 
  <div class="rm">
+  <img class="rdog" src="shiba-walk.png" alt="">
   <h3>智能提醒<small>Smart Reminder</small></h3>
   <div class="nx" id="rmNext"></div>
   <ul id="rmList"></ul>
@@ -263,7 +277,7 @@ nav button.on{color:var(--brown)}
    <div class="box"><small id="fxL2"></small><input id="fxB" type="number" inputmode="decimal"></div>
   </div>
   <div class="quick" id="fxQuick"></div>
-  <div class="rate"><span id="fxRate"></span><button class="copy" style="flex:0 0 auto" onclick="loadFx(true)">更新汇率</button></div>
+  <img class="pdog" src="shiba-lie.png" alt=""><div class="rate"><span id="fxRate"></span><button class="copy" style="flex:0 0 auto" onclick="loadFx(true)">更新汇率</button></div>
  </div>
 
  <div class="duo">
@@ -273,7 +287,7 @@ nav button.on{color:var(--brown)}
  </div>
  <button class="banner" onclick="go('plan')">
   <div><h3>今日行程</h3><div class="it2">Today's Plan</div><p id="todayTxt"></p></div>
-  <svg class="i"><use href="#i-sun"/></svg>
+  <img class="bdog" src="shiba-happy.png" alt="">
  </button>
  <div class="grid3">
   <button class="tile" onclick="go('trip');jump('s-flight')"><svg class="i"><use href="#i-plane"/></svg><b>机票</b><small>FLIGHT</small></button>
@@ -297,13 +311,13 @@ nav button.on{color:var(--brown)}
 </section>
 
 <section class="page" id="p-plan">
- <div class="ptitle"><img src="logo.png" alt=""><h2>每日行程<small>Daily Plan</small></h2></div>
+ <div class="ptitle"><img src="shiba-walk.png" alt=""><h2>每日行程<small>Daily Plan</small></h2></div>
  <div class="days" id="days"></div>
  <div id="dayview"></div>
 </section>
 
 <section class="page" id="p-food">
- <div class="ptitle"><img src="logo.png" alt=""><h2>美食门票<small>Food & Tickets</small></h2></div>
+ <div class="ptitle"><img src="shiba-lie.png" alt=""><h2>美食门票<small>Food & Tickets</small></h2></div>
  <input class="search" id="q" placeholder="搜索店名 / 景点 / 菜名">
  <div class="filters" id="ff"></div>
  <div class="filters" id="fd"></div>
@@ -311,15 +325,15 @@ nav button.on{color:var(--brown)}
 </section>
 
 <section class="page" id="p-trip">
- <div class="ptitle"><img src="logo.png" alt=""><h2>出行资料<small>Flight · Train · Hotel</small></h2></div>
+ <div class="ptitle"><img src="shiba-wave.png" alt=""><h2>出行资料<small>Flight · Train · Hotel</small></h2></div>
  <div id="tickets"></div>
 </section>
  <section class="page" id="p-map">
- <div class="ptitle"><img src="logo.png" alt=""><h2>地图导航<small>Map & Navigation</small></h2></div>
+ <div class="ptitle"><img src="shiba-map.png" alt=""><h2>地图导航<small>Map & Navigation</small></h2></div>
  <div class="mhome"><svg><use href="#i-bed"/></svg><div><b>回酒店</b><small>亚朵酒店 · 越秀区东华南路163号</small></div><a href="javascript:void(0)" onclick="nav('广州北京路步行街东山口地铁站亚朵酒店','广州')">高德导航</a></div>
  <div class="days" id="mDays"></div>
  <div class="mapw">
-  <div id="mapBox"><div class="mbg">地图需要网络才能显示<br>没有网络时，下面的地点清单和导航仍可用</div><div class="mlayer"></div></div>
+  <div id="mapBox"><div class="mbg"><img src="shiba-map.png" alt="">地图需要网络才能显示<br>没有网络时，下面的地点清单和导航仍可用</div><div class="mlayer"></div></div>
   <div class="mctl"><button type="button" onclick="mapZoom(1)">+</button><button type="button" onclick="mapZoom(-1)">−</button><button type="button" onclick="mapFit();mapDraw()"><svg><use href="#i-fit"/></svg></button><button type="button" onclick="mapLocate()"><svg><use href="#i-loc"/></svg></button></div>
   <div id="mPop" class="hide"></div>
  </div>
@@ -524,7 +538,7 @@ function renderHome(){
 function renderDays(){
  document.getElementById("days").innerHTML=DAYS.map((d,i)=>`<button class="chip ${i===cur?"on":""}" onclick="cur=${i};renderDays()">${OVERVIEW[i][2].slice(0,2)}<b>${d}</b>周${OVERVIEW[i][1]}</button>`).join("");
  const o=OVERVIEW[cur],items=S.map((r,i)=>[r,i]).filter(x=>x[0][0]===DAYS[cur]),n=items.filter(x=>done[x[1]]).length;
- document.getElementById("dayview").innerHTML=`<div class="dayhead"><h3>Day ${cur+1}｜${o[3]}</h3><p>12月${DAYS[cur]}日 星期${o[1]} · ${o[2]} · 节奏：${o[4]}</p><p>完成 ${n}/${items.length} · 点项目看详情</p><div class="bar"><div style="width:${items.length?n/items.length*100:0}%"></div></div><img src="logo.png" alt=""></div>`+
+ document.getElementById("dayview").innerHTML=`<div class="dayhead"><h3>Day ${cur+1}｜${o[3]}</h3><p>12月${DAYS[cur]}日 星期${o[1]} · ${o[2]} · 节奏：${o[4]}</p><p>完成 ${n}/${items.length} · 点项目看详情</p><div class="bar"><div style="width:${items.length?n/items.length*100:0}%"></div></div><img src="${["12","20"].includes(DAYS[cur])?"shiba-sleep.png":["15","17"].includes(DAYS[cur])?"shiba-walk.png":"shiba-happy.png"}" alt=""></div>`+
  items.map(([r,i])=>{const bk=r[7];const bt=bk?`<span class="tag ${/必须|准时/.test(bk)?"must":/已订|确认/.test(bk)?"ok":""}">${bk}</span>`:"";
  return `<div class="it ${done[i]?"done":""}"><div class="tm">${r[1]}${r[2]?"<small>"+r[2]+"</small>":""}</div>
  <div class="bd" onclick="this.parentNode.classList.toggle('open')"><div class="ti">${r[3]}</div><div style="margin-top:4px"><span class="tag">${r[4]}</span>${bt}</div>
@@ -548,7 +562,7 @@ function renderFood(){
  <div class="kv"><span>时间：</span>${f[5]}</div>
  <div class="kv"><span>建议：</span>${f[6]}</div>
  <div class="kv"><span>位置：</span>${f[7]}</div>
- <div class="fbtns"><a href="${amap(nm)}" target="_blank">${ic("i-pin")}高德导航</a><a href="https://www.dianping.com/search/keyword/0/0_${encodeURIComponent(nm)}" target="_blank">${ic("i-star")}大众点评</a></div></div>`}).join("")||`<div class="card" style="text-align:center">没有找到结果</div>`;
+ <div class="fbtns"><a href="${amap(nm)}" target="_blank">${ic("i-pin")}高德导航</a><a href="https://www.dianping.com/search/keyword/0/0_${encodeURIComponent(nm)}" target="_blank">${ic("i-star")}大众点评</a></div></div>`}).join("")||`<div class="card empty"><img src="shiba-sleep.png" alt="">没有找到结果，换个关键字试试</div>`;
 }
 document.getElementById("q").addEventListener("input",renderFood);
 
@@ -607,7 +621,7 @@ ${TRANS.map(t=>`<div class="card"><div class="wrow"><b style="font-size:14px">${
 <li><span><b>1号线</b>往西塱，2站到<b>公园前</b></span></li>
 <li><span>站内换乘<b>2号线</b>往广州南站，坐到终点</span></li></ol></details>
 <div style="text-align:center;margin:18px 0 6px"><button class="copy" style="padding:6px 14px" onclick="if(confirm('清除所有打勾记录？')){['shiba_done','shiba_ck','shiba_klia','shiba_fired'].forEach(k=>localStorage.removeItem(k));location.reload()}">清除所有打勾记录</button></div>
-<div style="text-align:center"><img src="logo.png" alt="" style="width:70px"><div style="font-size:11px;color:var(--muted)">一路平安 · Have a nice trip · 黎哲铭出品</div></div>`;
+<div style="text-align:center"><img src="shiba-sleep.png" alt="" style="width:110px"><div style="font-size:11px;color:var(--muted)">一路平安 · Have a nice trip</div></div>`;
 }
 function kt(i){klia[i]=!klia[i];SS("shiba_klia",klia);const b=document.querySelector('#tickets .steps').children[i].querySelector('.chk');b.classList.toggle('on',klia[i]);b.textContent=klia[i]?'✓':''}
 function ck(i){cks[i]=!cks[i];SS("shiba_ck",cks);renderTrip();renderHome();jump('s-check',false)}
